@@ -4,6 +4,12 @@
 @font-face { font-family: 'DejaVu Sans'; font-weight: bold; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') }
 @font-face { font-family: 'DejaVu Serif'; font-style: italic; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSerif-Italic.ttf') }
 @page { size: 148mm 210mm; margin: 0 }
+@page a4p { size: 210mm 297mm; margin: 0 }
+@page a4l { size: 297mm 210mm; margin: 0 }
+.a4p { page: a4p; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff }
+.a4l { page: a4l; width: 297mm; height: 210mm; position: relative; overflow: hidden; break-after: page; background: #fff; display: flex }
+.a4l > .page { break-after: auto; flex: none }
+.qte { color: #c65a35; font-weight: bold }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }
 body { font-family: 'Work Sans', sans-serif; color: #241a18 }
@@ -25,7 +31,7 @@ body { font-family: 'Work Sans', sans-serif; color: #241a18 }
   <text data-c="99.2126" data-max="184" y="51.8740" font-family="Anton" font-size="17" fill="#123a52">LE KIT APÉRO</text>
   <text data-c="99.2126" data-max="184" y="67.7481" font-family="Anton" font-size="14" fill="#c65a35">DE PROVENCE</text>
   <text data-c="99.2126" data-max="186" y="84.1890" font-family="Fraunces" font-style="italic" font-weight="400" style="font-variation-settings:'opsz' 9" font-size="7.4" fill="#6d6252">crackers, anchoïade, tapenade &amp; confit d'oignon</text>
-  <text data-c="99.2126" data-ls="2.2" data-dash="6.24,9.07,91.5228,#c65a35" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="#c65a35">À PARTAGER</text>
+  <text data-c="99.2126" data-ls="2.2" data-max="150" data-dash="6.24,9.07,91.5228,#c65a35" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="#c65a35">À PARTAGER</text>
   <text data-c="99.2126" data-ls="1.1" y="110.2" font-family="Work Sans" font-size="5.2" letter-spacing="1.1" fill="#123a52">VENCE · CÔTE D'AZUR</text>
 </svg>
   <div style="height:31.131446190476197mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2mm;padding:0 9mm">
@@ -47,7 +53,7 @@ body { font-family: 'Work Sans', sans-serif; color: #241a18 }
 </div></div></div>
 </section>
 <section class="page">
-  <div style="height:39.55545257142857pt;background:#123a52;display:flex;align-items:center;justify-content:center;gap:5mm;color:#f6efdd"><i style="width:10mm;border-top:.3mm solid #f6efdd"></i><span style="font-size:16.068571428571428pt;letter-spacing:5.074285714285714pt">DANS LA BOÎTE</span><i style="width:10mm;border-top:.3mm solid #f6efdd"></i></div><div style="height:2.9966257714285716pt;background:#f4b32c"></div>
+  <div style="height:39.55545257142857pt;background:#123a52;display:flex;align-items:center;justify-content:center;gap:5mm;color:#f6efdd"><i style="width:10mm;border-top:.3mm solid #f6efdd"></i><span style="font-size:16.068571428571428pt;letter-spacing:5.074285714285714pt;white-space:nowrap">DANS LA BOÎTE</span><i style="width:10mm;border-top:.3mm solid #f6efdd"></i></div><div style="height:2.9966257714285716pt;background:#f4b32c"></div>
   <div style="text-align:center;padding-top:6mm">
   <div class="anton" style="font-size:27.200000000000003pt;color:#123a52">LE KIT APÉRO</div>
   <div class="anton" style="font-size:22.400000000000002pt;color:#c65a35">DE PROVENCE</div>

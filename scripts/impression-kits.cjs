@@ -45,7 +45,7 @@ function recto(o, largeurMm = 70) {
   <text data-c="${cx}" data-max="184" y="51.8740" font-family="Anton" font-size="${o.t1 || 17}" fill="${K.navy}">${esc(o.l1)}</text>
   <text data-c="${cx}" data-max="184" y="67.7481" font-family="Anton" font-size="${o.t2 || 14}" fill="${K.ochre}">${esc(o.l2)}</text>
   <text data-c="${cx}" data-max="186" y="84.1890" font-family="Fraunces" font-style="italic" font-weight="400" style="font-variation-settings:'opsz' 9" font-size="7.4" fill="${K.brun}">${esc(o.ital)}</text>
-  <text data-c="${cx}" data-ls="2.2" data-dash="6.24,9.07,91.5228,${K.ochre}" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="${K.ochre}">${esc(o.tag)}</text>
+  <text data-c="${cx}" data-ls="2.2" data-max="150" data-dash="6.24,9.07,91.5228,${K.ochre}" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="${K.ochre}">${esc(o.tag)}</text>
   ${o.boite
     // visuel de boîte : ni date, ni poids, ni carré jaune ; « VENCE · CÔTE D'AZUR » centré
     ? `<text data-c="${cx}" data-ls="1.1" y="110.2" font-family="Work Sans" font-size="5.2" letter-spacing="1.1" fill="${K.navy}">VENCE · CÔTE D'AZUR</text>`
@@ -81,9 +81,9 @@ const ING_PISSA = `<b>Ingrédients :</b> oignons, huile d'olive vierge extra, hu
 const KITS = {
   pissa: {
     titre: "Kit Pissaladière",
-    recto: { l1: "LA PISSALADIÈRE", l2: "DE MA’", ital: "le kit pour la faire chez toi", tag: "À FAIRE SOI-MÊME" },
-    contenu: ["1 pot d'oignons confits aux anchois", "1 pot d'anchois", "1 petit pot d'olives", "1 sachet de thym"],
-    verso: { citation: CITATION_PISSA, ingredients: `<b>Pot d'oignons confits</b> — ${ING_PISSA.replace("<b>Ingrédients :</b> ", "")}`, consTitre: "À conserver au frais.", cons: "5 jours après ouverture." },
+    recto: { l1: "LA PISSALADIÈRE", l2: "DE MA’", ital: "en famille, entre amis, en amoureux… ou pour soi", tag: "À FAIRE À LA MAISON" },
+    contenu: ["Pot d'oignons confits", "Petit pot d'anchois", "Olives", "Thym ou herbes de Provence"],
+    verso: { citation: CITATION_PISSA, ingredients: "<b>Dans la boîte :</b> un pot d'oignons confits aux anchois, un petit pot d'anchois, des olives, du thym ou des herbes de Provence.", consTitre: "Chez vous :", cons: "farine, sel, poivre, huile d'olive, huile de tournesol." },
   },
   apero: {
     titre: "Kit Apéro Provence",
@@ -106,6 +106,12 @@ const CSS = `
 @font-face { font-family: 'DejaVu Sans'; font-weight: bold; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') }
 @font-face { font-family: 'DejaVu Serif'; font-style: italic; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSerif-Italic.ttf') }
 @page { size: 148mm 210mm; margin: 0 }
+@page a4p { size: 210mm 297mm; margin: 0 }
+@page a4l { size: 297mm 210mm; margin: 0 }
+.a4p { page: a4p; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff }
+.a4l { page: a4l; width: 297mm; height: 210mm; position: relative; overflow: hidden; break-after: page; background: #fff; display: flex }
+.a4l > .page { break-after: auto; flex: none }
+.qte { color: #c65a35; font-weight: bold }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }
 body { font-family: 'Work Sans', sans-serif; color: ${K.ink} }
@@ -162,7 +168,7 @@ const ETAPES = [
   ["Les olives et le thym", "Pose une olive au milieu de chaque losange, puis parsème de thym."],
   ["Au four", "Enfourne 20 à 25 minutes, jusqu'à ce que la pâte soit bien dorée. Se déguste tiède ou froide."],
 ];
-const bandeauHaut = (txt) => `<div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:center;gap:5mm;color:${K.cream}"><i style="width:10mm;border-top:.3mm solid ${K.cream}"></i><span style="font-size:${7.6 * k5}pt;letter-spacing:${2.4 * k5}pt">${txt}</span><i style="width:10mm;border-top:.3mm solid ${K.cream}"></i></div><div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div>`;
+const bandeauHaut = (txt) => `<div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:center;gap:5mm;color:${K.cream}"><i style="width:10mm;border-top:.3mm solid ${K.cream}"></i><span style="font-size:${7.6 * k5}pt;letter-spacing:${(txt.length > 18 ? 1.3 : 2.4) * k5}pt;white-space:nowrap">${txt}</span><i style="width:10mm;border-top:.3mm solid ${K.cream}"></i></div><div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div>`;
 const piedPage = (texte) => `<div class="abs" style="left:0;right:0;bottom:0">
   <div style="display:flex;align-items:center;gap:4mm;padding:3mm 9mm 3.4mm">
     <div style="flex:1">
@@ -340,16 +346,131 @@ const carteMerci = () => `<div style="width:138mm;height:95mm;background:${K.cre
 const pageBandeaux = () => `<section class="page blanc"><div class="abs" style="left:5mm;top:6mm;display:grid;row-gap:8mm">${bandeau()}${bandeau()}${bandeau()}${bandeau()}</div><div class="abs dv" style="left:0;right:0;bottom:3mm;text-align:center;font-size:5.6pt;color:#777">4 bandeaux de boîte 138 × 40 mm · à coller sur la tranche ou en ceinture</div></section>`;
 const pageCartes = () => `<section class="page blanc"><div class="abs" style="left:5mm;top:6mm;display:grid;row-gap:6mm">${carteMerci()}${carteMerci()}</div><div class="abs dv" style="left:0;right:0;bottom:3mm;text-align:center;font-size:5.6pt;color:#777">2 cartes merci A6 · à glisser dans la boîte</div></section>`;
 
+/* ------------------------- ÉTIQUETTE POT 70 x 50 mm (recto / verso) -------------------------
+ * Même étiquette que l'originale (mêmes polices, couleurs, textes), passée de 42,3 à 50 mm de haut :
+ * le bandeau garde sa hauteur, les lignes sont réparties sur la hauteur gagnée.
+ * Recto : « LOT » à remplir à la main (à la place de la date), poids à la main dans l'encart jaune.  */
+const H50 = 50 * MM;
+const Y = (y) => 20.126 + (y - 20.126) * (H50 - 20.126) / (LH - 20.126);
+function recto50() {
+  const cx = LW / 2, r = KITS.pissa;
+  return `<svg viewBox="0 0 ${LW} ${H50}" width="70mm" height="50mm" style="display:block">
+  <rect width="${LW}" height="${H50}" fill="${K.cream}"/>
+  <rect width="${LW}" height="18.70866" fill="${K.navy}"/>
+  <rect y="18.70866" width="${LW}" height="1.417323" fill="${K.yellow}"/>
+  <text data-c="${cx}" data-ls="2.4" data-dash="6.8,11.62,9.355,${K.cream}" y="12.0904" font-family="Work Sans" font-size="7.6" letter-spacing="2.4" fill="${K.cream}">FAIT MAISON</text>
+  <text data-c="${cx}" y="${Y(51.874)}" font-family="Anton" font-size="17" fill="${K.navy}">LA PISSALADIÈRE</text>
+  <text data-c="${cx}" y="${Y(67.748)}" font-family="Anton" font-size="14" fill="${K.ochre}">DE MA’</text>
+  <text data-c="${cx}" y="${Y(84.189)}" font-family="Fraunces" font-style="italic" font-weight="400" style="font-variation-settings:'opsz' 9" font-size="7.4" fill="${K.brun}">oignons confits aux anchois</text>
+  <text data-c="${cx}" data-ls="2.2" data-dash="6.24,9.07,${Y(91.5228)},${K.ochre}" y="${Y(93.8268)}" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="${K.ochre}">PRÊT À L'EMPLOI</text>
+  <text x="13.9061" y="${H50 - 6.236}" font-family="Work Sans" font-size="5" letter-spacing="1.1" fill="${K.navy}">VENCE · CÔTE D'AZUR</text>
+  <text x="96.378" y="${H50 - 8.646}" font-family="DejaVu Sans" font-weight="bold" font-size="5" letter-spacing="0.4" fill="${K.navy}">LOT</text>
+  <line x1="108.5" x2="141" y1="${H50 - 8.3}" y2="${H50 - 8.3}" stroke="${K.navy}" stroke-width=".4"/>
+  <rect x="147.4016" y="${H50 - 23.5}" width="42.5197" height="20.2" rx="1.4103" fill="${K.yellow}"/>
+  <text x="150.6" y="${H50 - 18.2}" font-family="Work Sans" font-size="3.9" letter-spacing=".7" fill="${K.navy}">POIDS NET</text>
+  <text x="184.4" y="${H50 - 6.6}" font-family="DejaVu Sans" font-weight="bold" font-size="6" fill="${K.navy}">g</text>
+</svg>`;
+}
+function verso50() {
+  const o = { citation: CITATION_PISSA, ingredients: ING_PISSA };
+  return `<div class="verso" style="width:${LW}pt;height:${H50}pt">
+  <div style="position:absolute;left:0;top:0;width:${LW}pt;height:18.70866pt;background:${K.navy};display:flex;align-items:center;justify-content:center"><span style="font-family:Anton;font-size:11.4pt;letter-spacing:.8pt;color:${K.cream};line-height:1;padding-left:.7pt">UN PETIT GOÛT DE PROVENCE</span></div>
+  <div style="position:absolute;left:0;top:18.70866pt;width:${LW}pt;height:1.417323pt;background:${K.yellow}"></div>
+  <div style="position:absolute;left:9.8pt;right:10pt;top:${Y(25.7)}pt;font-family:'DejaVu Serif';font-style:italic;font-size:6.68pt;line-height:7.74pt;text-align:justify;color:${K.ink}">${o.citation}</div>
+  <div style="position:absolute;left:9.8pt;right:10pt;top:${Y(60.9)}pt;font-family:'DejaVu Sans';font-size:5.85pt;line-height:7.05pt;text-align:justify;color:${K.ink}">${o.ingredients}</div>
+  <div style="position:absolute;left:9.8pt;width:113pt;top:${Y(84.6)}pt;font-family:'DejaVu Sans';font-size:6pt;line-height:7.1pt;color:${K.ink}"><b style="color:${K.navy}">À conserver au frais.</b> 5 jours après ouverture.</div>
+  <div style="position:absolute;left:125.4pt;top:${H50 - 32}pt;font-family:'DejaVu Sans';font-weight:bold;font-size:5.9pt;color:${K.ochre};letter-spacing:.2pt">FLASH</div>
+  <svg style="position:absolute;left:127pt;top:${H50 - 24}pt" width="27pt" height="11pt" viewBox="0 0 40 16"><path d="M3 2 Q7 12 30 10.6" fill="none" stroke="${K.ochre}" stroke-width="1.4"/><path d="M29 6.6 L37 10.4 L29.6 14.2 Z" fill="${K.ochre}"/></svg>
+  <div style="position:absolute;left:152pt;top:${H50 - 40}pt;width:38.4pt;height:38.4pt">${QR}</div>
+  <div style="position:absolute;left:9.8pt;top:${H50 - 16.7}pt;font-family:'DejaVu Sans';font-weight:bold;font-size:5.5pt;color:${K.navy};letter-spacing:.12pt">ASSOCIATION COMME AVANT</div>
+  <div style="position:absolute;left:9.8pt;top:${H50 - 9.3}pt;font-family:'DejaVu Sans';font-size:4.7pt;color:${K.brun}">Quartier de l'Ara — 06140 Vence — 06 13 54 52 24</div>
+</div>`;
+}
+// Planche A4 : 3 colonnes bord à bord (3 x 70 = 210 mm), 5 rangées de 50 mm, marges haut et bas égales
+const MARGE_A4 = (297 - 5 * 50) / 2; // 23,5 mm
+const plancheA4 = (cellule) => {
+  let out = "";
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) out += `<div class="abs" style="left:${c * 70}mm;top:${MARGE_A4 + r * 50}mm;width:70mm;height:50mm;overflow:hidden">${cellule()}</div>`;
+  return `<section class="a4p">${out}</section>`;
+};
+
+/* ------------------------------ LIVRET A4 plié en deux (4 pages A5) ------------------------------ */
+// Quantités de la pâte : à renseigner ; vide = « ___ » en ocre à l'impression d'essai
+const QTE = { farine: "", olive: "", tournesol: "", sel: "" };
+const q = (k, unite) => QTE[k] ? `${QTE[k]}${unite ? " " + unite : ""}` : `<span class="qte">___${unite ? " " + unite : ""}</span>`;
+const ETAPES_LIVRET = [
+  ["Préchauffez le four", "Réglez le four à 180 °C. Le temps de faire la pâte, il sera monté en température."],
+  ["La pâte", `Dans le saladier, versez la farine (${q("farine", "g")}), l'huile d'olive (${q("olive")}), l'huile de tournesol (${q("tournesol")}) et le sel (${q("sel")}). Pour ceux qui le souhaitent, et c'est mon cas, un peu de poivre. Mélangez, malaxez avec vos mains propres. Une fois la boule homogène, laissez-la reposer.`],
+  ["La plaque", "Prenez votre plaque et posez dessus le papier sulfurisé. Ouvrez votre pot d'oignons."],
+  ["Le façonnage", "Prenez votre pâte et étalez-la sur la plaque, au rouleau ou avec les mains."],
+  ["L'étalage", "Versez le pot d'oignons sur la pâte et étalez de manière homogène. Laissez une bordure d'environ 1,5 cm tout autour, si vous souhaitez avoir un beau « trottoir », comme on dit chez nous."],
+  ["Les anchois et les olives", "Placez les filets d'anchois en diagonale, environ tous les 2 cm. Ouvrez votre pot d'olives et placez une olive à chaque anchois. Parsemez de thym ou d'herbes de Provence."],
+  ["La cuisson", "Placez la plaque dans le four et réglez la minuterie sur environ 35 minutes. Surveillez la cuisson à partir de 25 minutes, toutes les 5 minutes : certains fours chauffent plus vite que d'autres. Eh oui, c'est possible."],
+  ["Sortez la plaque", "Une fois la cuisson faite, sortez la plaque du four. Attention, c'est chaud !"],
+];
+const etape = (i) => { const [t, d] = ETAPES_LIVRET[i]; return `<div style="display:grid;grid-template-columns:10mm 1fr;column-gap:3mm;align-items:start;padding:2.6mm 0;border-bottom:.25mm dashed ${K.ochre}88">
+  <div class="anton" style="font-size:22pt;color:${K.ochre};line-height:.95;text-align:center">${i + 1}</div>
+  <div><div class="anton" style="font-size:13.5pt;color:${K.navy};letter-spacing:.3pt">${t.toUpperCase()}</div><div class="dv" style="font-size:9.5pt;line-height:1.42;margin-top:.6mm">${d}</div></div></div>`; };
+const basDePage = (num) => `<div class="abs" style="left:0;right:0;bottom:0"><div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div><div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:space-between;padding:0 9mm"><span style="font-size:7pt;letter-spacing:2pt;color:${K.cream}">VENCE · CÔTE D'AZUR</span><span class="anton" style="font-size:11pt;color:${K.yellow}">${num}</span></div></div>`;
+const livret1 = () => `<section class="page">
+  ${bandeauHaut("FAIT MAISON")}
+  <div style="text-align:center;padding-top:13mm">
+    <div class="anton" style="font-size:40pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div>
+    <div class="anton" style="font-size:33pt;color:${K.ochre};line-height:1.1">DE MA’</div>
+    <div class="fr" style="font-size:14pt;color:${K.brun};margin-top:3mm">le livret de la recette</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:3mm;color:${K.ochre};margin-top:2.4mm"><i style="width:9mm;border-top:.3mm solid ${K.ochre}"></i><span style="font-size:10pt;letter-spacing:3.4pt">À FAIRE À LA MAISON</span><i style="width:9mm;border-top:.3mm solid ${K.ochre}"></i></div>
+    <div style="display:flex;justify-content:center;margin-top:9mm">${PICTO.etalage.replace('width="17mm" height="17mm"', 'width="62mm" height="62mm"')}</div>
+    <div class="fr" style="font-size:13pt;color:${K.navy};line-height:1.45;margin:4mm 14mm 0">En famille, entre amis, en amoureux,<br>ou tout simplement pour soi.</div>
+  </div>
+  <div class="abs" style="left:0;right:0;bottom:0"><div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div><div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:center"><span class="anton" style="font-size:${11.4 * k5}pt;letter-spacing:${0.8 * k5}pt;color:${K.cream};line-height:1">UN PETIT GOÛT DE PROVENCE</span></div></div>
+</section>`;
+const liste = (titre, items, note) => `<div style="margin-top:4.4mm"><div class="anton" style="font-size:13.5pt;color:${K.navy};letter-spacing:.3pt">${titre}</div>
+  <div class="dv" style="font-size:9.6pt;line-height:1.5;margin-top:1mm">${items.map(([a, b]) => `<div style="display:grid;grid-template-columns:3mm 1fr"><span style="color:${K.ochre}">•</span><span><b>${a}</b>${b ? ` <span style="color:${K.brun}">— ${b}</span>` : ""}</span></div>`).join("")}</div>
+  ${note ? `<div class="fr" style="font-size:9pt;color:${K.brun};margin-top:1mm">${note}</div>` : ""}</div>`;
+const livret2 = () => `<section class="page">
+  ${bandeauHaut("DE QUOI AVEZ-VOUS BESOIN ?")}
+  <div style="margin:2mm 10mm 0">
+    ${liste("LES USTENSILES", [["Un saladier", "pour faire la pâte"], ["Une plaque", "pour aller au four"], ["Un four", "pour y mettre la plaque"], ["Du papier sulfurisé", "pour poser la pâte dessus"], ["Un rouleau à pâtisserie", "avec les mains, c'est possible aussi"]])}
+    ${liste("DANS LE PLACARD", [["De la farine", ""], ["Du sel et du poivre", ""], ["De l'huile d'olive", ""], ["De l'huile de tournesol", ""]], "Théoriquement, on a tout ça à la maison.")}
+    ${liste("DANS VOTRE BOÎTE", [["Le pot d'oignons confits", ""], ["Le petit pot d'anchois", ""], ["Les olives", ""], ["Le thym ou les herbes de Provence", ""]])}
+    <div style="margin-top:3mm">${etape(0)}${etape(1)}</div>
+  </div>
+  ${basDePage(2)}
+</section>`;
+const livret3 = () => `<section class="page">
+  ${bandeauHaut("LES ÉTAPES")}
+  <div style="margin:1.4mm 10mm 0">${[2, 3, 4, 5, 6, 7].map(etape).join("")}</div>
+  ${basDePage(3)}
+</section>`;
+const livret4 = () => `<section class="page">
+  ${bandeauHaut("BON APPÉTIT")}
+  <div style="text-align:center;padding-top:14mm">
+    <div class="anton" style="font-size:30pt;color:${K.navy};line-height:1.05">PRÊT À VOUS</div>
+    <div class="anton" style="font-size:30pt;color:${K.ochre};line-height:1.05">RÉGALER</div>
+    <div class="fr" style="font-size:13.5pt;color:${K.brun};line-height:1.5;margin:7mm 14mm 0">Fermez les yeux, sentez les odeurs…<br>vous êtes dans un petit coin de Provence qu'on appelle <span style="color:${K.navy}">Vence</span>.</div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:3mm;color:${K.ochre};margin-top:7mm"><i style="width:9mm;border-top:.3mm solid ${K.ochre}"></i><span style="font-size:10pt;letter-spacing:3pt">BON APPÉTIT ET À BIENTÔT</span><i style="width:9mm;border-top:.3mm solid ${K.ochre}"></i></div>
+    <div class="dv" style="font-size:9pt;margin-top:3mm">Passez un bon moment.</div>
+  </div>
+  <div class="abs" style="left:0;right:0;bottom:${(18.70866 + 1.417323) * k5}pt;display:grid;grid-template-columns:1fr 30mm;align-items:center;column-gap:5mm;padding:0 12mm 9mm">
+    <div><div class="dv" style="font-weight:bold;font-size:10pt;color:${K.ochre}">FLASH</div><div class="dv" style="font-size:8.6pt;line-height:1.4;margin-top:1mm">Nos confitures, nos gourmandises et nos autres kits sur la boutique.</div>
+      <div class="dv" style="font-weight:bold;font-size:9pt;color:${K.navy};margin-top:4mm">ASSOCIATION COMME AVANT</div><div class="dv" style="font-size:7.2pt;color:${K.brun};margin-top:.6mm">Quartier de l'Ara — 06140 Vence — 06 13 54 52 24</div></div>
+    <div style="width:30mm;height:30mm">${QR}</div>
+  </div>
+  <div class="abs" style="left:0;right:0;bottom:0"><div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div><div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:center"><span class="anton" style="font-size:${11.4 * k5}pt;letter-spacing:${0.8 * k5}pt;color:${K.cream};line-height:1">UN PETIT GOÛT DE PROVENCE</span></div></div>
+</section>`;
+// Imposition pour une feuille A4 recto verso pliée en deux : recto = [4 | 1], verso = [2 | 3]
+const a4l = (g, d) => `<section class="a4l">${g}${d}</section>`;
+
 const guide = () => `<section class="page">
   ${bandeauHaut("PLAQUETTE D'IMPRESSION")}
   ${titreBloc("LES KITS", "DE MA’", "Pissaladière · Apéro Provence · Gourmandise", "FORMAT A5")}
   <div style="margin:7mm 11mm 0" class="dv">
     <table style="width:100%;border-collapse:collapse;font-size:8.4pt">
       <tr class="anton" style="color:${K.ochre};font-size:9pt;letter-spacing:.4pt"><td style="padding:1.4mm 0;width:10mm">PAGE</td><td>PIÈCE</td><td style="width:36mm">OÙ</td></tr>
-      ${[["2", "Pissaladière · dessus de boîte", "Couvercle"], ["3", "Pissaladière · mode préparatoire", "Intérieur de la boîte"], ["4", "Pissaladière · 6 étiquettes de pot + languette", "Pot"], ["5", "Pissaladière · 8 versos de pot", "Arrière du pot"], ["6", "Charte du kit", "Référence"], ["7", "12 étiquettes composants", "Anchois, olives, thym"], ["8", "12 pastilles de fermeture", "Boîte, sachet"], ["9", "4 bandeaux de boîte", "Tranche ou ceinture"], ["10", "2 cartes merci", "Dans la boîte"], ["11-12", "Apéro Provence", "Couvercle, intérieur"], ["13-14", "Gourmandise", "Couvercle, intérieur"]].map(([p, t, o]) => `<tr style="border-top:.25mm dashed ${K.ochre}88"><td style="padding:1.6mm 0;font-weight:bold;color:${K.navy}">${p}</td><td style="font-weight:bold">${t}</td><td style="color:${K.brun}">${o}</td></tr>`).join("")}
+      ${[["2", "Pissaladière · dessus de boîte", "Couvercle"], ["3-6", "Livret de la recette (4 pages)", "Dans la boîte"], ["7", "Charte du kit", "Référence"], ["8", "12 étiquettes composants", "Anchois, olives, thym"], ["9", "12 pastilles de fermeture", "Boîte, sachet"], ["10", "4 bandeaux de boîte", "Tranche ou ceinture"], ["11", "2 cartes merci", "Dans la boîte"], ["12-13", "Apéro Provence", "Couvercle, intérieur"], ["14-15", "Gourmandise", "Couvercle, intérieur"]].map(([p, t, o]) => `<tr style="border-top:.25mm dashed ${K.ochre}88"><td style="padding:1.6mm 0;font-weight:bold;color:${K.navy}">${p}</td><td style="font-weight:bold">${t}</td><td style="color:${K.brun}">${o}</td></tr>`).join("")}
     </table>
     <div class="anton" style="color:${K.navy};font-size:12pt;margin-top:6mm">POUR IMPRIMER</div>
-    <div style="font-size:8.4pt;line-height:1.45;margin-top:1.4mm">Papier autocollant A5 (ou A4 coupé en deux). Imprimer à <b>100 % / taille réelle</b>, jamais « ajuster à la page ». Les pages 4 et 5 gardent la taille exacte de ton étiquette (70 × 42,3 mm). Faire un essai sur papier ordinaire et scanner le QR avant le tirage.</div>
+    <div style="font-size:8.4pt;line-height:1.45;margin-top:1.4mm">Papier autocollant A5 (ou A4 coupé en deux). Imprimer à <b>100 % / taille réelle</b>, jamais « ajuster à la page ». Étiquettes de pot 70 × 50 mm : fichier « etiquettes-pot-70x50-A4 » (planche A4, 15 par page). Livret : fichier « livret-pissaladiere-A4-plie » (A4 recto verso, plié en deux). Faire un essai sur papier ordinaire et scanner le QR avant le tirage.</div>
   </div>
   <div class="abs dv" style="left:0;right:0;bottom:9mm;text-align:center;font-size:7pt;color:${K.brun};letter-spacing:.2em">PAGE GUIDE · NE PAS IMPRIMER SUR AUTOCOLLANT</div>
 </section>`;
@@ -361,7 +482,11 @@ const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charse
   await initQR();
   fs.mkdirSync(OUT, { recursive: true });
   const sets = {
-    "kit-pissaladiere": ["Kit Pissaladière de Ma' · A5", [dessus(KITS.pissa), interieurPissa(), potAvecLanguette(), potVersos(), charte(), etiquettesComposants(), planchePastilles(), pageBandeaux(), pageCartes()]],
+    "kit-pissaladiere": ["Kit Pissaladière de Ma' · A5", [dessus(KITS.pissa), livret1(), livret2(), livret3(), livret4(), charte(), etiquettesComposants(), planchePastilles(), pageBandeaux(), pageCartes()]],
+    "boite-pissaladiere-A5": ["Boîte La Pissaladière de Ma' · A5", [dessus(KITS.pissa)]],
+    "livret-pissaladiere-A5": ["Livret La Pissaladière de Ma' · A5", [livret1(), livret2(), livret3(), livret4()]],
+    "livret-pissaladiere-A4-plie": ["Livret La Pissaladière de Ma' · A4 plié", [a4l(livret4(), livret1()), a4l(livret2(), livret3())]],
+    "etiquettes-pot-70x50-A4": ["Étiquettes pot 70 x 50 · planche A4", [plancheA4(recto50), plancheA4(verso50)]],
     "kit-apero-provence": ["Kit Apéro Provence · A5", [dessus(KITS.apero), interieurIdees("apero")]],
     "kit-gourmandise": ["Kit Gourmandise · A5", [dessus(KITS.gourmandise), interieurIdees("gourmandise")]],
   };

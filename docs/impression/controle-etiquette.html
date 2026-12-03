@@ -4,6 +4,12 @@
 @font-face { font-family: 'DejaVu Sans'; font-weight: bold; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') }
 @font-face { font-family: 'DejaVu Serif'; font-style: italic; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSerif-Italic.ttf') }
 @page { size: 70mm 84.59999032380968mm; margin: 0 }
+@page a4p { size: 210mm 297mm; margin: 0 }
+@page a4l { size: 297mm 210mm; margin: 0 }
+.a4p { page: a4p; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff }
+.a4l { page: a4l; width: 297mm; height: 210mm; position: relative; overflow: hidden; break-after: page; background: #fff; display: flex }
+.a4l > .page { break-after: auto; flex: none }
+.qte { color: #c65a35; font-weight: bold }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }
 body { font-family: 'Work Sans', sans-serif; color: #241a18 }
@@ -24,7 +30,7 @@ body { font-family: 'Work Sans', sans-serif; color: #241a18 }
   <text data-c="99.2126" data-max="184" y="51.8740" font-family="Anton" font-size="17" fill="#123a52">LA PISSALADIÈRE</text>
   <text data-c="99.2126" data-max="184" y="67.7481" font-family="Anton" font-size="14" fill="#c65a35">DE MA’</text>
   <text data-c="99.2126" data-max="186" y="84.1890" font-family="Fraunces" font-style="italic" font-weight="400" style="font-variation-settings:'opsz' 9" font-size="7.4" fill="#6d6252">oignons confits aux anchois</text>
-  <text data-c="99.2126" data-ls="2.2" data-dash="6.24,9.07,91.5228,#c65a35" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="#c65a35">PRÊT À L'EMPLOI</text>
+  <text data-c="99.2126" data-ls="2.2" data-max="150" data-dash="6.24,9.07,91.5228,#c65a35" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="#c65a35">PRÊT À L'EMPLOI</text>
   <text x="13.9061" y="113.6693" font-family="Work Sans" font-size="5" letter-spacing="1.1" fill="#123a52">VENCE · CÔTE D'AZUR</text>
   <text x="96.3780" y="111.2598" font-family="DejaVu Sans" font-weight="bold" font-size="5" letter-spacing="0.4" fill="#123a52">FAB. 08/08/26</text>
   <rect x="147.4016" y="98.6457" width="42.5197" height="17.5748" rx="1.4103" fill="#f4b32c"/>
