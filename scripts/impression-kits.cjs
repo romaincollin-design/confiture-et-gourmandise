@@ -1,12 +1,10 @@
-/* Plaquette d'impression des kits (étiquettes A5, étapes, pot avec languette).
+/* Plaquette d'impression des kits Comme Avant, d'après l'étiquette « La Pissaladière de Ma' »
+ * (etiquettes-ma-recto-verso-08-08-26.pdf : 70 x 42,3 mm, 3 x 7 par A4, Anton / Fraunces / Work Sans / DejaVu,
+ * bleu nuit #123a52, crème #f6efdd, ocre #c65a35, jaune #f4b32c). Mesures relevées dans le PDF d'origine (en points).
  *
- * Génère docs/impression/*.html (sources modifiables) et *.pdf (prêts à imprimer).
- * Prérequis (hors app, rien n'est ajouté à package.json) :
- *   npm i --no-save qrcode            (playwright est déjà présent dans l'environnement)
- * Lancer :  NODE_PATH=$(npm root) node scripts/impression-kits.cjs
- *
- * Charte reprise de app/boutique-ui.js : palette C, polices Pacifico + Raleway,
- * pictogrammes Illu / ING_SVG lus directement dans le fichier (pas de copie).
+ * Sortie : docs/impression/*.html (sources) et *.pdf (prêts à imprimer, pages A5).
+ * Prérequis hors app : npm i --no-save qrcode (playwright est déjà présent).
+ * Lancer : NODE_PATH=$(npm root) node scripts/impression-kits.cjs
  */
 const fs = require("fs");
 const path = require("path");
@@ -16,330 +14,271 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "..");
 const OUT = path.join(ROOT, "docs", "impression");
 const SITE = "https://confiture-et-gourmandise.vercel.app/";
-const SITE_COURT = "confiture-et-gourmandise.vercel.app";
-const TEL = "06 13 54 52 24";
+const FAB = ""; // date de fabrication imprimée (ex. "08/08/26") ; vide = à remplir à la main
 
-// Mesures du pot (à ajuster à ton bocal : tour du bocal, hauteur de l'étiquette, languette)
-const POT = { largeur: 190, hauteur: 58, langW: 24, langH: 30 };
+// Couleurs et dimensions de l'étiquette d'origine
+const K = { navy: "#123a52", cream: "#f6efdd", ochre: "#c65a35", yellow: "#f4b32c", brun: "#6d6252", ink: "#241a18" };
+const LW = 198.4252, LH = 119.9055; // étiquette en points (70 x 42,3 mm)
+const MM = 72 / 25.4;
+// Languette (pot) : largeur, longueur, bout jaune qui se colle sur la pastille de l'opercule (mm)
+const TAB = { w: 16, h: 20, bout: 10 };
 
-const C = { cream: "#EFE7D5", paper: "#FBF6EA", ink: "#241F17", soft: "#8C8068", jam: "#7A2B33", caramel: "#B5722B" };
-
-/* ------------------------- pictogrammes : lus dans boutique-ui.js ------------------------- */
-const SRC = fs.readFileSync(path.join(ROOT, "app", "boutique-ui.js"), "utf8");
-const ING = JSON.parse(SRC.match(/^const ING_SVG = (\{.*\});$/m)[1]);
-const HL = "rgba(255,255,255,.30)";
-const LEAF = '<path d="M23 8 Q21 3 16 4 Q18 9 23 10 Z" fill="#6f8f3a"/>';
-function illu(k, col, s = 46) {
-  const m = SRC.match(new RegExp('if \\(k === "' + k + '"\\) return wrap\\(<>([\\s\\S]*?)</>\\);'));
-  if (!m) throw new Error("Illu introuvable : " + k);
-  let b = m[1];
-  if (k === "orange") b = b.replace(/\{\[0, 1, 2, 3, 4, 5\][\s\S]*?\/>\)\}/, [0, 1, 2, 3, 4, 5].map((i) => `<line x1="23" y1="26" x2="${23 + 12 * Math.cos((i * 60 - 90) * Math.PI / 180)}" y2="${26 + 12 * Math.sin((i * 60 - 90) * Math.PI / 180)}"/>`).join(""));
-  if (k === "mure") b = b.replace(/\{\[\[18, 18\][\s\S]*?\/>\)\}/, [[18, 18], [24, 16], [30, 18], [15, 24], [21, 23], [27, 23], [33, 24], [19, 30], [25, 31], [31, 30]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${i % 2 ? "#7B1FA2" : col}"/>`).join(""));
-  b = b.replace(/\{leaf\}/g, LEAF).replace(/\{hl\}/g, '"' + HL + '"')
-    .replace(/(fill|stroke)=\{col\}/g, `$1="${col}"`).replace(/(fill|stroke)=\{hl\}/g, `$1="${HL}"`)
-    .replace(/strokeWidth/g, "stroke-width").replace(/strokeLinecap/g, "stroke-linecap").replace(/strokeLinejoin/g, "stroke-linejoin")
-    .replace(/<g\s*>\{?/g, "<g>").replace(/<\/?>/g, "");
-  if (/\{|\}/.test(b)) throw new Error("JSX restant dans " + k);
-  return `<svg width="${s}" height="${s}" viewBox="0 0 46 46" style="display:block">${b}</svg>`;
-}
-const ing = (k, s = 34) => ING[k].replace(/width="34" height="34"/, `width="${s}" height="${s}"`);
-const jar = (body, lid = "#123a52", s = 46) => `<svg width="${s}" height="${s}" viewBox="0 0 46 46" style="display:block"><rect x="13" y="6" width="20" height="5" rx="2" fill="${lid}"/><path d="M12 11 h22 v24 q0 5 -5 5 h-12 q-5 0 -5 -5 z" fill="${body}"/><path d="M15 12 h3 v26 h-1.4 q-1.6 0 -1.6 -2 z" fill="rgba(255,255,255,.22)"/><rect x="12" y="17" width="22" height="16" rx="1.5" fill="#f6efdd"/><rect x="14.6" y="21.5" width="16.8" height="2.5" rx="1" fill="${lid}"/><rect x="16.4" y="25.6" width="13.2" height="1.5" rx=".75" fill="#c65a35"/><rect x="17.4" y="28.6" width="11.2" height="1" rx=".5" fill="${lid}" opacity=".6"/></svg>`;
-const crackers = (s = 46) => `<svg width="${s}" height="${s}" viewBox="0 0 46 46" style="display:block"><g transform="rotate(-10 23 23)"><rect x="8" y="12" width="21" height="21" rx="3" fill="#E0AE55"/><rect x="10" y="14" width="17" height="17" rx="2" fill="#E9CE94"/><g fill="#B98A3E"><circle cx="14" cy="18" r="1"/><circle cx="19" cy="22" r="1"/><circle cx="23" cy="17" r="1"/><circle cx="15" cy="26" r="1"/><circle cx="23" cy="27" r="1"/></g></g><g transform="rotate(14 32 28)"><rect x="22" y="19" width="19" height="19" rx="3" fill="#D79B45"/><rect x="24" y="21" width="15" height="15" rx="2" fill="#E6C27F"/><g fill="#B98A3E"><circle cx="28" cy="25" r="1"/><circle cx="34" cy="28" r="1"/><circle cx="29" cy="32" r="1"/></g></g></svg>`;
-const orangettes = (s = 46) => `<svg width="${s}" height="${s}" viewBox="0 0 46 46" style="display:block"><g stroke-linecap="round" fill="none"><path d="M12 36 Q10 22 20 11" stroke="#4A2A18" stroke-width="6"/><path d="M12 36 Q11.4 31 12.6 26" stroke="#E07A1F" stroke-width="6"/><path d="M26 38 Q24 24 33 14" stroke="#4A2A18" stroke-width="6"/><path d="M26 38 Q25.4 33 26.6 28" stroke="#E07A1F" stroke-width="6"/><path d="M15 33 Q13.6 24 18.5 15" stroke="rgba(255,255,255,.25)" stroke-width="1.6"/></g></svg>`;
-
-// pictogrammes lucide (traits) utilisés dans les pastilles de durée
-const LU = {
-  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-  scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/>',
-};
-const lu = (k, s = 5, col = "currentColor") => `<svg width="${s}mm" height="${s}mm" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block">${LU[k]}</svg>`;
-
-/* ------------------------------------ QR code ------------------------------------ */
+/* ---------------------------------- QR ---------------------------------- */
 let QR = "";
 async function initQR() {
-  const svg = await QRCode.toString(SITE, { type: "svg", margin: 0, errorCorrectionLevel: "Q", color: { dark: C.ink, light: "#0000" } });
-  QR = svg.replace(/<svg /, '<svg style="display:block;width:100%;height:100%" ');
+  QR = (await QRCode.toString(SITE, { type: "svg", margin: 1, errorCorrectionLevel: "Q", color: { dark: K.navy, light: K.cream } }))
+    .replace(/<svg /, '<svg style="display:block;width:100%;height:100%" ');
 }
-const qrTile = (mm, bg = "#fff") => `<div class="qr" style="width:${mm}mm;height:${mm}mm;background:${bg};padding:${(mm * 0.07).toFixed(1)}mm;border-radius:2.5mm">${QR}</div>`;
 
-/* ------------------------------------ données des kits ------------------------------------ */
+/* ------------------------------ RECTO (SVG) ------------------------------
+ * Reproduction du recto : bandeau « FAIT MAISON », titre Anton, ligne Fraunces italique,
+ * mention ocre entre tirets, « VENCE · CÔTE D'AZUR », « FAB. », pastille jaune.
+ * Les textes à tirets et à centrer sont posés par le script de mise en page (mesure réelle).  */
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function recto(o, largeurMm = 70) {
+  const cx = LW / 2;
+  return `<svg class="recto" viewBox="0 0 ${LW} ${LH}" width="${largeurMm}mm" height="${(largeurMm * LH) / LW}mm" style="display:block">
+  <rect width="${LW}" height="${LH}" fill="${K.cream}"/>
+  <rect width="${LW}" height="18.70866" fill="${K.navy}"/>
+  <rect y="18.70866" width="${LW}" height="1.417323" fill="${K.yellow}"/>
+  <text data-c="${cx}" data-ls="2.4" data-dash="6.8,11.62,9.355,${K.cream}" y="12.0904" font-family="Work Sans" font-size="7.6" letter-spacing="2.4" fill="${K.cream}">FAIT MAISON</text>
+  <text data-c="${cx}" data-max="184" y="51.8740" font-family="Anton" font-size="${o.t1 || 17}" fill="${K.navy}">${esc(o.l1)}</text>
+  <text data-c="${cx}" data-max="184" y="67.7481" font-family="Anton" font-size="${o.t2 || 14}" fill="${K.ochre}">${esc(o.l2)}</text>
+  <text data-c="${cx}" data-max="186" y="84.1890" font-family="Fraunces" font-style="italic" font-weight="400" style="font-variation-settings:'opsz' 9" font-size="7.4" fill="${K.brun}">${esc(o.ital)}</text>
+  <text data-c="${cx}" data-ls="2.2" data-dash="6.24,9.07,91.5228,${K.ochre}" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="${K.ochre}">${esc(o.tag)}</text>
+  <text x="13.9061" y="113.6693" font-family="Work Sans" font-size="5" letter-spacing="1.1" fill="${K.navy}">VENCE · CÔTE D'AZUR</text>
+  <text x="96.3780" y="111.2598" font-family="DejaVu Sans" font-weight="bold" font-size="5" letter-spacing="0.4" fill="${K.navy}">FAB. ${o.fab || FAB || "__/__/__"}</text>
+  <rect x="147.4016" y="98.6457" width="42.5197" height="17.5748" rx="1.4103" fill="${K.yellow}"/>
+</svg>`;
+}
+
+/* ------------------------------ VERSO (HTML en points) ------------------------------
+ * Reproduction du verso : bandeau « UN PETIT GOÛT DE PROVENCE », texte justifié DejaVu italique,
+ * ingrédients, conservation, « FLASH » + flèche + QR, association.  */
+function verso(o) {
+  return `<div class="verso" style="width:${LW}pt;height:${LH}pt">
+  <div style="position:absolute;left:0;top:0;width:${LW}pt;height:18.70866pt;background:${K.navy};display:flex;align-items:center;justify-content:center"><span style="font-family:Anton;font-size:11.4pt;letter-spacing:.8pt;color:${K.cream};line-height:1;padding-left:.7pt">${o.bandeau || "UN PETIT GOÛT DE PROVENCE"}</span></div>
+  <div style="position:absolute;left:0;top:18.70866pt;width:${LW}pt;height:1.417323pt;background:${K.yellow}"></div>
+  <div style="position:absolute;left:9.8pt;right:10pt;top:25.7pt;font-family:'DejaVu Serif';font-style:italic;font-size:6.68pt;line-height:7.74pt;text-align:justify;color:${K.ink}">${o.citation}</div>
+  <div style="position:absolute;left:9.8pt;right:10pt;top:${o.topIng || 60.9}pt;font-family:'DejaVu Sans';font-size:5.85pt;line-height:7.05pt;text-align:justify;color:${K.ink}">${o.ingredients}</div>
+  <div style="position:absolute;left:9.8pt;width:${o.larCons || 113}pt;top:84.6pt;font-family:'DejaVu Sans';font-size:6pt;line-height:7.1pt;color:${K.ink}"><b style="color:${K.navy}">${o.consTitre}</b> ${o.cons}</div>
+  <div style="position:absolute;left:125.4pt;top:91.2pt;font-family:'DejaVu Sans';font-weight:bold;font-size:5.9pt;color:${K.ochre};letter-spacing:.2pt">FLASH</div>
+  <svg style="position:absolute;left:127pt;top:99pt" width="27pt" height="11pt" viewBox="0 0 40 16"><path d="M3 2 Q7 12 30 10.6" fill="none" stroke="${K.ochre}" stroke-width="1.4"/><path d="M29 6.6 L37 10.4 L29.6 14.2 Z" fill="${K.ochre}"/></svg>
+  <div style="position:absolute;left:153pt;top:82.8pt;width:36.6pt;height:36.6pt">${QR}</div>
+  <div style="position:absolute;left:9.8pt;top:103.2pt;font-family:'DejaVu Sans';font-weight:bold;font-size:5.5pt;color:${K.navy};letter-spacing:.12pt">ASSOCIATION COMME AVANT</div>
+  <div style="position:absolute;left:9.8pt;top:110.6pt;font-family:'DejaVu Sans';font-size:4.7pt;color:${K.brun}">Quartier de l'Ara — 06140 Vence — 06 13 54 52 24</div>
+</div>`;
+}
+const echelle = (html, k, w = LW, h = LH) => `<div style="width:${w * k}pt;height:${h * k}pt;position:relative;overflow:hidden"><div style="position:absolute;left:0;top:0;transform:scale(${k});transform-origin:0 0">${html}</div></div>`;
+
+/* ------------------------------ contenus des kits ------------------------------ */
+const CITATION_PISSA = `La cuisine, c'est avant tout l'envie de partager. <span style="color:${K.navy}">La Pissaladière de ma'</span>, c'est des odeurs, des souvenirs, du goût… <span style="color:${K.ochre}">Le petit kit de survie du Niçois loin de chez lui</span> — un instant d'ici qu'on partage entre amis.`;
+const ING_PISSA = `<b>Ingrédients :</b> oignons, huile d'olive vierge extra, huile de tournesol, <b>ANCHOIS (POISSON,</b> sel), ail, sel, thym, poivre. Sans conservateur.`;
+
 const KITS = {
   pissa: {
-    qte: "1 kit", nom: "La Pissaladière", pre: "Le kit à faire soi-même", accent: C.jam, hero: () => illu("pissa", "#E0AE55", 290),
-    contenu: [["Pot d'oignons<br>confits 300&nbsp;g", illu("oignon", "#C08A5A", 44)], ["Farine", ing("farine", 44)], ["Huile d'olive", ing("huile", 44)], ["Anchois", ing("anchois", 44)], ["Olives", ing("olive", 44)], ["Thym", ing("thym", 44)]],
+    titre: "Kit Pissaladière",
+    recto: { l1: "LA PISSALADIÈRE", l2: "DE MA’", ital: "le kit pour la faire chez toi", tag: "À FAIRE SOI-MÊME" },
+    contenu: ["1 pot d'oignons confits aux anchois 300 g", "1 pot d'anchois", "1 petit pot d'olives", "1 sachet de thym"],
+    verso: { citation: CITATION_PISSA, ingredients: `<b>Pot d'oignons confits</b> — ${ING_PISSA.replace("<b>Ingrédients :</b> ", "")}`, consTitre: "À conserver au frais.", cons: "5 jours après ouverture." },
   },
   apero: {
-    qte: "1 kit", nom: "Apéro Provence", pre: "Le kit pour trinquer", accent: "#4F6A2A", hero: () => `<div style="position:relative;width:76mm;height:46mm">
-      <div style="position:absolute;left:1mm;top:12mm">${jar("#7a6a45", "#4F6A2A", 125)}</div>
-      <div style="position:absolute;left:21mm;top:2mm">${jar("#3f4a22", "#4F6A2A", 150)}</div>
-      <div style="position:absolute;left:43mm;top:12mm">${crackers(125)}</div></div>`,
-    contenu: [["Crackers", crackers(44)], ["Anchoïade", jar("#7a6a45", "#4F6A2A", 44)], ["Tapenade", jar("#3f4a22", "#4F6A2A", 44)], ["Confit d'oignon", illu("oignon", "#C08A5A", 44)]],
-    idees: [["Crackers", "Croquants, pour tartiner ou tremper."], ["Anchoïade", "Sur un cracker ou avec des légumes crus."], ["Tapenade", "Sur un cracker ou sur du pain grillé."], ["Confit d'oignon", "Avec un fromage de chèvre, ou sur un toast."]],
+    titre: "Kit Apéro Provence",
+    recto: { l1: "LE KIT APÉRO", l2: "DE PROVENCE", ital: "crackers, anchoïade, tapenade & confit d'oignon", tag: "À PARTAGER" },
+    contenu: ["Crackers", "Anchoïade", "Tapenade", "Confit d'oignon"],
+    verso: { citation: `La cuisine, c'est avant tout l'envie de partager. <span style="color:${K.navy}">L'apéro de Provence</span>, c'est le soleil sur la table, les tartines, les olives… <span style="color:${K.ochre}">Un petit goût du Sud à ouvrir entre amis</span> — un instant d'ici qu'on partage.`, ingredients: "<b>Dans le kit :</b> crackers, anchoïade, tapenade, confit d'oignon.", consTitre: "Ingrédients et conservation :", cons: "voir chaque pot." },
   },
   gourmandise: {
-    qte: "1 kit", nom: "Gourmandise", pre: "Le kit des gourmands", accent: "#8A4A1C", hero: () => `<div style="position:relative;width:76mm;height:46mm">
-      <div style="position:absolute;left:0;top:14mm">${illu("loaf", "#8A5320", 125)}</div>
-      <div style="position:absolute;left:19mm;top:2mm">${illu("caramel", "#9A5E1F", 155)}</div>
-      <div style="position:absolute;left:44mm;top:14mm">${illu("orange", "#E07A1F", 125)}</div></div>`,
-    contenu: [["Caramels", illu("caramel", "#9A5E1F", 40)], ["Pain d'épices", illu("loaf", "#8A5320", 40)], ["Orangettes", orangettes(40)], ["Confiture", illu("mure", "#5B2150", 40)], ["Crème de caramel", jar("#B5722B", "#8A4A1C", 40)]],
-    idees: [["Caramels", "À croquer sans modération."], ["Pain d'épices", "En tranches, avec la confiture ou du beurre."], ["Orangettes", "Avec le café, en fin de repas."], ["Confiture", "Sur le pain d'épices, une tartine ou un yaourt."], ["Crème de caramel", "Sur un yaourt, une crêpe, ou à la cuillère."]],
+    titre: "Kit Gourmandise",
+    recto: { l1: "LE KIT", l2: "GOURMANDISE", t2: 15, ital: "caramels, pain d'épices, orangettes, confiture…", tag: "À OFFRIR" },
+    contenu: ["Caramels", "Pain d'épices", "Orangettes", "Confiture", "Crème de caramel"],
+    verso: { citation: `La cuisine, c'est avant tout l'envie de partager. <span style="color:${K.navy}">Le kit Gourmandise</span>, c'est le goûter d'antan, le caramel qui fond… <span style="color:${K.ochre}">De quoi régaler les gourmands</span> — un instant d'ici qu'on partage.`, ingredients: "<b>Dans le kit :</b> caramels, pain d'épices, orangettes, confiture, crème de caramel.", consTitre: "Ingrédients et conservation :", cons: "voir chaque produit." },
   },
 };
 
-/* ------------------------------------ feuille de style ------------------------------------ */
+/* --------------------------------- CSS --------------------------------- */
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Raleway:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,900&family=Work+Sans:wght@400;600&display=swap');
+@font-face { font-family: 'DejaVu Sans'; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans.ttf') }
+@font-face { font-family: 'DejaVu Sans'; font-weight: bold; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') }
+@font-face { font-family: 'DejaVu Serif'; font-style: italic; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSerif-Italic.ttf') }
 @page { size: 148mm 210mm; margin: 0 }
-@page paysage { size: 210mm 148mm; margin: 0 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-body { font-family: 'Raleway', system-ui, sans-serif; color: ${C.ink}; font-variant-numeric: lining-nums tabular-nums }
-.page { width: 148mm; height: 210mm; position: relative; overflow: hidden; break-after: page; background: ${C.paper} }
-.page.paysage { page: paysage; width: 210mm; height: 148mm }
+body { font-family: 'Work Sans', sans-serif; color: ${K.ink} }
+.page { width: 148mm; height: 210mm; position: relative; overflow: hidden; break-after: page; background: ${K.cream} }
+.page.blanc { background: #fff }
 .page:last-child { break-after: auto }
+.verso { position: relative; background: ${K.cream}; overflow: hidden }
 .abs { position: absolute }
-.script { font-family: 'Pacifico', cursive; font-weight: 400 }
-.cap { text-transform: uppercase; letter-spacing: .16em; font-weight: 700 }
-.center { text-align: center }
-.frame { position: absolute; inset: 5mm; border: 1.1mm solid var(--a); border-radius: 5mm }
-.frame2 { position: absolute; inset: 7.6mm; border: .35mm dashed ${C.caramel}; border-radius: 3.4mm }
-.mono { width: 15mm; height: 15mm; border-radius: 50%; background: var(--a); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Pacifico', cursive; font-size: 4.1mm; line-height: 1; white-space: nowrap; padding-top: .6mm }
-.chip { display: flex; flex-direction: column; align-items: center; gap: 1.2mm }
-.chip b { font-size: 2.9mm; line-height: 1.15; font-weight: 700; text-align: center }
-.pastille { display: inline-flex; align-items: center; gap: 1.4mm; white-space: nowrap; background: #fff; border: .3mm solid ${C.caramel}55; border-radius: 99mm; padding: 1.4mm 2.8mm; font-size: 2.8mm; font-weight: 700 }
-.band { position: absolute; left: 0; right: 0; background: var(--a); color: #fff }
-.ligne { display: flex; flex-direction: column; font-size: 2.4mm; white-space: nowrap; font-weight: 600; color: #fff }
-.ligne i { display: block; border-bottom: .3mm solid rgba(255,255,255,.8); height: 5mm }
-.guide { font-size: 3.1mm; line-height: 1.4 }
-.coupe { stroke: #8a8a8a; stroke-width: .25; fill: none }
+.anton { font-family: Anton; font-weight: 400; line-height: 1.05 }
+.fr { font-family: Fraunces; font-style: italic; font-weight: 400; font-variation-settings: 'opsz' 9 }
+.dv { font-family: 'DejaVu Sans' }
+.esp { letter-spacing: .34em; text-transform: uppercase }
 `;
 
-/* ------------------------------------ pages ------------------------------------ */
-// Bloc « étiquette de lot » : mêmes champs et mêmes mots que l'étiquette du bac de l'appli
-// (ticketHTML : Lot, Fabriqué le, À consommer avant le, À conserver à, Quantité), agrandis et à remplir.
-const ligneLot = (lib, valeur = "", gras = true) => `<div style="display:flex;align-items:flex-end;gap:2mm;padding:.5mm 0;border-bottom:.2mm solid #ddd6c6"><span style="font-size:2.9mm;white-space:nowrap">${lib}</span><i style="flex:1;border-bottom:.25mm solid ${C.ink};height:4.4mm"></i>${valeur ? `<b style="font-size:3mm;white-space:nowrap">${valeur}</b>` : ""}</div>`;
-const blocLot = (qte) => `<div style="display:grid;grid-template-columns:34mm 1fr;column-gap:3mm">
-    <div style="border:.5mm solid ${C.ink};border-radius:2mm;padding:2.4mm 3mm;display:flex;flex-direction:column;justify-content:space-between;background:#fff">
-      <div class="cap" style="font-size:2.4mm;color:#6b6355;letter-spacing:.09em">Lot</div>
-      <i style="display:block;border-bottom:.3mm solid ${C.ink};height:9mm"></i>
-    </div>
-    <div style="border:.5mm solid ${C.ink};border-radius:2mm;padding:1.4mm 3mm;background:#fff">
-      ${ligneLot("Fabriqué le")}${ligneLot("À consommer avant le")}${ligneLot("À conserver à", "°C")}${ligneLot("Quantité", qte)}
-    </div>
-  </div>`;
+// Mise en page des textes centrés (mesure réelle, comme le PDF d'origine), tirets et ajustement des titres
+const LAYOUT = `<script>
+document.fonts.ready.then(() => {
+  document.querySelectorAll("svg text[data-c]").forEach((t) => {
+    const ls = parseFloat(t.dataset.ls || 0), max = parseFloat(t.dataset.max || 0);
+    let w = t.getComputedTextLength() - ls;
+    if (max && w > max) { const fs = parseFloat(t.getAttribute("font-size")) * max / w; t.setAttribute("font-size", fs.toFixed(2)); w = t.getComputedTextLength() - ls; }
+    const x = parseFloat(t.dataset.c) - w / 2; t.setAttribute("x", x.toFixed(3));
+    if (t.dataset.dash) {
+      const [gap, len, y, col] = t.dataset.dash.split(",");
+      const mk = (x1, x2) => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); Object.entries({ x1, x2, y1: y, y2: y, stroke: col, "stroke-width": .45 }).forEach(([k, v]) => l.setAttribute(k, v)); t.parentNode.appendChild(l); };
+      mk(x - gap - len, x - gap); mk(x + w + +gap, x + w + +gap + +len);
+    }
+  });
+  document.body.dataset.pret = "1";
+});
+</script>`;
 
-const dessus = (K) => {
-  const n = K.contenu.length;
-  const taille = n === 6 ? 11.5 : n === 5 ? 12.5 : 13.5;
-  return `<section class="page" style="--a:${K.accent}">
-  <div class="frame"></div><div class="frame2"></div>
-  <div class="abs center" style="top:10.5mm;left:0;right:0">
-    <div style="display:flex;align-items:center;justify-content:center;gap:3mm">
-      <div class="mono" style="width:11mm;height:11mm;font-size:3.2mm">C&nbsp;&amp;&nbsp;G</div>
-      <div class="script" style="font-size:8mm;color:var(--a);line-height:1.2">Comme Avant</div>
-    </div>
-    <div class="cap" style="font-size:2.2mm;color:${C.soft};margin-top:1mm">Confitures, gourmandises &amp; produits locaux</div>
-  </div>
-  <div class="abs" style="left:27mm;top:30mm;width:94mm;height:52mm;display:flex;align-items:center;justify-content:center">
-    <div class="abs" style="left:21mm;top:0;width:52mm;height:52mm;border-radius:50%;background:${C.cream};border:.5mm dashed ${C.caramel}"></div>
-    <div style="position:relative;display:flex;align-items:center;justify-content:center;transform:scale(.8)">${K.hero()}</div>
-  </div>
-  <div class="abs center" style="left:0;right:0;top:84mm">
-    <div class="script" style="font-size:${K.nom.length > 14 ? 11 : 12.5}mm;line-height:1.15;color:var(--a)">${K.nom}</div>
-    <div style="margin-top:1.2mm"><span class="cap" style="display:inline-block;background:var(--a);color:#fff;font-size:2.6mm;padding:1.4mm 4mm;border-radius:99mm">${K.pre}</span></div>
-  </div>
-  <div class="abs" style="left:13mm;right:13mm;top:112mm;display:grid;grid-template-columns:repeat(${n},1fr);column-gap:1.4mm;align-items:start">
-    ${K.contenu.map(([l, svg]) => `<div class="chip" style="gap:.8mm"><div style="width:${taille}mm;height:${taille}mm;display:flex;align-items:center;justify-content:center;background:#fff;border:.3mm solid ${C.caramel}40;border-radius:50%">${svg.replace(/width="\d+"( height="\d+")/, `width="${taille - 3}mm"$1`).replace(/height="\d+"/, `height="${taille - 3}mm"`)}</div><b style="font-size:2.4mm">${l}</b></div>`).join("")}
-  </div>
-  <div class="abs" style="left:11mm;right:11mm;top:138mm">${blocLot(K.qte)}</div>
-  <div class="band" style="bottom:5mm;left:5mm;right:5mm;height:27mm;border-radius:0 0 3.6mm 3.6mm;display:flex;align-items:center;gap:4mm;padding:0 6mm">
-    ${qrTile(21)}
-    <div style="flex:1;min-width:0;white-space:nowrap">
-      <div class="script" style="font-size:5.4mm;line-height:1.2">Scanne-moi</div>
-      <div style="font-size:2.9mm;font-weight:600;line-height:1.3">Recettes, produits &amp; commandes</div>
-      <div style="font-size:2.6mm;font-weight:800;margin-top:.6mm">${SITE_COURT}</div>
-      <div style="font-size:2.8mm;font-weight:600">${TEL}</div>
-    </div>
-  </div>
+/* --------------------------------- pages --------------------------------- */
+const k5 = 148 / 70; // agrandissement A5 (largeur 70 mm -> 148 mm)
+
+// Bandeau « dans le kit » entre recto et verso agrandis
+const bandeauKit = (kit) => `<div style="height:${210 - 2 * (LH * k5) / MM}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2mm;padding:0 9mm">
+  <div style="display:flex;align-items:center;gap:3mm;color:${K.ochre}"><i style="width:9mm;border-top:.35mm solid ${K.ochre}"></i><span class="esp" style="font-size:3.1mm">Dans le kit</span><i style="width:9mm;border-top:.35mm solid ${K.ochre}"></i></div>
+  <div class="anton" style="text-align:center;color:${K.navy};font-size:${kit.contenu.length > 4 ? 4.6 : 5}mm;line-height:1.25">${kit.contenu.map((c) => `<span style="white-space:nowrap">${c.toUpperCase()}</span>`).join(`<span style="color:${K.yellow}"> &nbsp;·&nbsp; </span>`)}</div>
+</div>`;
+
+const dessus = (kit) => `<section class="page">
+  ${recto(kit.recto, 148)}
+  ${bandeauKit(kit)}
+  ${echelle(verso(kit.verso), k5)}
 </section>`;
-};
 
-const etapes = [
-  ["Allume le four", "Préchauffe à 200 °C (th. 6-7). Sors une plaque et du papier cuisson."],
-  ["Prépare la pâte", "Dans un saladier, mélange la farine, une cuillère à soupe d'huile d'olive, une pincée de sel et environ 10 cl d'eau tiède. Pétris 5 minutes."],
-  ["Laisse reposer", "Couvre d'un linge propre et attends 30 minutes."],
-  ["Étale", "Étale la pâte en rectangle fin sur le papier cuisson, puis pique-la à la fourchette."],
-  ["Garnis", "Étale tout le pot d'oignons confits. Pose les anchois en croisillons, une olive dans chaque losange, puis parsème de thym."],
-  ["Cuis et déguste", "Enfourne 20 à 25 minutes, jusqu'à ce que les bords soient dorés. Se déguste tiède ou froide, avec un filet d'huile d'olive."],
+// Intérieur : mode préparatoire (Pissaladière) — même bandeaux, mêmes polices, mêmes couleurs
+const ETAPES = [
+  ["Allume le four", "Préchauffe ton four à 200 °C."],
+  ["Prépare la pâte", "Étale une pâte à pain ou à pizza (non fournie) sur une plaque huilée ou du papier cuisson."],
+  ["Les oignons", "Ouvre le pot d'oignons confits et étale-le sur toute la pâte, jusqu'aux bords. Il est prêt à l'emploi."],
+  ["Les anchois", "Dispose les anchois en croisillons, comme une grille, sur les oignons."],
+  ["Les olives et le thym", "Pose une olive au milieu de chaque losange, puis parsème de thym."],
+  ["Au four", "Enfourne 20 à 25 minutes, jusqu'à ce que la pâte soit bien dorée. Se déguste tiède ou froide."],
 ];
-const interieurPissa = () => {
-  const K = KITS.pissa;
-  return `<section class="page" style="--a:${K.accent}">
-  <div class="frame"></div><div class="frame2"></div>
-  <div class="abs" style="left:15mm;right:15mm;top:12mm;display:flex;align-items:center;gap:4mm">
-    <div style="flex:0 0 22mm;height:22mm;background:${C.cream};border-radius:50%;display:flex;align-items:center;justify-content:center">${illu("pissa", "#E0AE55", 64).replace(/width="64" height="64"/, 'width="17mm" height="17mm"')}</div>
-    <div>
-      <div class="cap" style="font-size:2.3mm;color:${C.soft}">Comme Avant · La Pissaladière</div>
-      <div class="script" style="font-size:8.6mm;line-height:1.2;color:var(--a)">Les étapes de la préparation</div>
+const bandeauHaut = (txt) => `<div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:center;gap:5mm;color:${K.cream}"><i style="width:10mm;border-top:.3mm solid ${K.cream}"></i><span style="font-size:${7.6 * k5}pt;letter-spacing:${2.4 * k5}pt">${txt}</span><i style="width:10mm;border-top:.3mm solid ${K.cream}"></i></div><div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div>`;
+const piedPage = (texte) => `<div class="abs" style="left:0;right:0;bottom:0">
+  <div style="display:flex;align-items:center;gap:4mm;padding:3mm 9mm 3.4mm">
+    <div style="flex:1">
+      <div class="dv" style="font-weight:bold;font-size:${6.5 * 1.55}pt;color:${K.navy};letter-spacing:.2pt">ASSOCIATION COMME AVANT</div>
+      <div class="dv" style="font-size:${4.7 * 1.55}pt;color:${K.brun};margin-top:.8mm">Quartier de l'Ara — 06140 Vence — 06 13 54 52 24</div>
+      <div class="dv" style="font-size:${4.9 * 1.55}pt;color:${K.ink};margin-top:1.6mm">${texte}</div>
     </div>
+    <div class="dv" style="font-weight:bold;font-size:10pt;color:${K.ochre};text-align:right;line-height:1.1">FLASH<svg width="16mm" height="6mm" viewBox="0 0 40 16" style="display:block"><path d="M3 2 Q7 12 30 10.6" fill="none" stroke="${K.ochre}" stroke-width="1.4"/><path d="M29 6.6 L37 10.4 L29.6 14.2 Z" fill="${K.ochre}"/></svg></div>
+    <div style="width:22mm;height:22mm">${QR}</div>
   </div>
-  <div class="abs" style="left:15mm;right:15mm;top:38mm;display:flex;gap:2.4mm;justify-content:center;flex-wrap:nowrap">
-    <span class="pastille">${lu("flame", 4.4, K.accent)}Four 200&nbsp;°C</span>
-    <span class="pastille">${lu("clock", 4.4, K.accent)}15&nbsp;min + 30&nbsp;min de repos</span>
-    <span class="pastille">${lu("clock", 4.4, K.accent)}Cuisson 20-25&nbsp;min</span>
+  <div style="height:${1.417323 * k5}pt;background:${K.yellow}"></div>
+  <div style="height:${18.70866 * k5}pt;background:${K.navy};display:flex;align-items:center;justify-content:center"><span class="anton" style="font-size:${11.4 * k5}pt;letter-spacing:${1.05 * k5}pt;color:${K.cream};line-height:1">UN PETIT GOÛT DE PROVENCE</span></div>
+</div>`;
+const titreBloc = (l1, l2, ital, tag) => `<div style="text-align:center;padding-top:6mm">
+  <div class="anton" style="font-size:${17 * 1.6}pt;color:${K.navy}">${l1}</div>
+  <div class="anton" style="font-size:${14 * 1.6}pt;color:${K.ochre}">${l2}</div>
+  <div class="fr" style="font-size:${7.4 * 1.6}pt;color:${K.brun};margin-top:1.6mm">${ital}</div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:3mm;color:${K.ochre};margin-top:1.6mm"><i style="width:7mm;border-top:.3mm solid ${K.ochre}"></i><span style="font-size:${6.4 * 1.6}pt;letter-spacing:${2.2 * 1.6}pt">${tag}</span><i style="width:7mm;border-top:.3mm solid ${K.ochre}"></i></div>
+</div>`;
+
+const interieurPissa = () => `<section class="page">
+  ${bandeauHaut("MODE PRÉPARATOIRE")}
+  ${titreBloc("LA PISSALADIÈRE", "DE MA’", "comme à la maison, en six étapes", "À FAIRE SOI-MÊME")}
+  <div style="margin:4.5mm 10mm 0;display:grid;row-gap:2.4mm">
+    ${ETAPES.map(([t, d], i) => `<div style="display:grid;grid-template-columns:11mm 1fr;column-gap:3mm;align-items:start;padding-bottom:2.4mm;border-bottom:${i < 5 ? `.25mm dashed ${K.ochre}88` : "none"}">
+      <div class="anton" style="font-size:24pt;color:${K.ochre};line-height:.95;text-align:center">${i + 1}</div>
+      <div><div class="anton" style="font-size:13pt;color:${K.navy};letter-spacing:.3pt">${t.toUpperCase()}</div><div class="dv" style="font-size:9.1pt;line-height:1.36;margin-top:.6mm">${d}</div></div></div>`).join("")}
   </div>
-  <div class="abs" style="left:14mm;right:14mm;top:52mm;display:grid;grid-template-rows:repeat(6,1fr);height:112mm;row-gap:1.4mm">
-    ${etapes.map(([t, d], i) => `<div style="display:grid;grid-template-columns:11mm 1fr;column-gap:3.4mm;align-items:start;padding:1.6mm 0;border-bottom:${i < 5 ? `.3mm dashed ${C.caramel}66` : "none"}">
-      <div style="width:10mm;height:10mm;border-radius:50%;background:var(--a);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:4.6mm">${i + 1}</div>
-      <div><div style="font-weight:800;font-size:3.9mm;color:var(--a);line-height:1.2">${t}</div><div style="font-size:3.2mm;line-height:1.38;margin-top:.6mm">${d}</div></div></div>`).join("")}
+  ${piedPage("<b>Dans le kit :</b> oignons confits aux anchois, anchois, olives, thym. <b>À prévoir :</b> une pâte à pain ou à pizza.")}
+</section>`;
+
+const IDEES = {
+  apero: [["Crackers", "Croquants, pour tartiner ou tremper."], ["Anchoïade", "Sur un cracker ou avec des légumes crus."], ["Tapenade", "Sur un cracker ou sur du pain grillé."], ["Confit d'oignon", "Avec un fromage de chèvre, ou sur un toast."]],
+  gourmandise: [["Caramels", "À croquer sans modération."], ["Pain d'épices", "En tranches, avec la confiture ou du beurre."], ["Orangettes", "Avec le café, en fin de repas."], ["Confiture", "Sur le pain d'épices, une tartine ou un yaourt."], ["Crème de caramel", "Sur un yaourt, une crêpe, ou à la cuillère."]],
+};
+const interieurIdees = (cle) => {
+  const kit = KITS[cle], r = kit.recto, idees = IDEES[cle];
+  return `<section class="page">
+  ${bandeauHaut("DANS LA BOÎTE")}
+  ${titreBloc(r.l1, r.l2, "quelques idées pour les déguster", r.tag)}
+  <div style="margin:8mm 12mm 0;display:grid;row-gap:5mm">
+    ${idees.map(([t, d], i) => `<div style="display:grid;grid-template-columns:11mm 1fr;column-gap:3mm;align-items:start;padding-bottom:3mm;border-bottom:${i < idees.length - 1 ? `.25mm dashed ${K.ochre}88` : "none"}">
+      <div class="anton" style="font-size:22pt;color:${K.ochre};line-height:.95;text-align:center">${i + 1}</div>
+      <div><div class="anton" style="font-size:15pt;color:${K.navy};letter-spacing:.3pt">${t.toUpperCase()}</div><div class="dv" style="font-size:10.4pt;line-height:1.4;margin-top:.8mm">${d}</div></div></div>`).join("")}
   </div>
-  <div class="abs" style="left:14mm;right:14mm;top:166mm;font-size:2.9mm;color:${C.soft};font-weight:600;line-height:1.35">À prévoir chez toi : de l'eau, une pincée de sel, un saladier et une plaque de four.</div>
-  <div class="band" style="bottom:5mm;left:5mm;right:5mm;height:27mm;border-radius:0 0 3.6mm 3.6mm;display:flex;align-items:center;gap:5mm;padding:0 8mm">
-    ${qrTile(19)}
-    <div class="script" style="font-size:6.6mm;line-height:1.2;flex:1;white-space:nowrap">Bon appétit&nbsp;!</div>
-    <div style="text-align:right;font-size:2.6mm;font-weight:700;line-height:1.4;white-space:nowrap">${SITE_COURT}<br><span style="font-weight:600;opacity:.95">${TEL}</span></div>
-  </div>
+  ${piedPage("Un instant d'ici qu'on partage entre amis.")}
 </section>`;
 };
 
-const interieurIdees = (K) => {
-  const n = K.idees.length, h = n === 5 ? 21 : 26;
-  return `<section class="page" style="--a:${K.accent}">
-  <div class="frame"></div><div class="frame2"></div>
-  <div class="abs center" style="top:12mm;left:0;right:0">
-    <div class="cap" style="font-size:2.3mm;color:${C.soft}">Comme Avant · ${K.nom}</div>
-    <div class="script" style="font-size:9.4mm;line-height:1.25;color:var(--a);margin-top:1mm">Dans la boîte</div>
-    <div style="font-size:3.3mm;font-weight:600;color:${C.soft};margin-top:.6mm">Quelques idées pour les déguster</div>
-  </div>
-  <div class="abs" style="left:15mm;right:15mm;top:46mm">
-    ${K.idees.map(([t, d], i) => `<div style="display:grid;grid-template-columns:18mm 1fr;column-gap:4mm;align-items:center;height:${h}mm;border-bottom:${i < n - 1 ? `.3mm dashed ${C.caramel}66` : "none"}">
-      <div style="width:17mm;height:17mm;border-radius:50%;background:#fff;border:.3mm solid ${C.caramel}40;display:flex;align-items:center;justify-content:center">${K.contenu[i][1].replace(/width="\d+"/, 'width="12mm"').replace(/height="\d+"/, 'height="12mm"')}</div>
-      <div><div style="font-weight:800;font-size:4.3mm;color:var(--a)">${t}</div><div style="font-size:3.4mm;line-height:1.35;margin-top:.8mm">${d}</div></div></div>`).join("")}
-  </div>
-  <div class="band" style="bottom:5mm;left:5mm;right:5mm;height:27mm;border-radius:0 0 3.6mm 3.6mm;display:flex;align-items:center;gap:5mm;padding:0 8mm">
-    ${qrTile(19)}
-    <div class="script" style="font-size:6.2mm;line-height:1.2;flex:1;white-space:nowrap">Bonne dégustation&nbsp;!</div>
-    <div style="text-align:right;font-size:2.6mm;font-weight:700;line-height:1.4;white-space:nowrap">${SITE_COURT}<br><span style="font-weight:600;opacity:.95">${TEL}</span></div>
-  </div>
+// Planche pot : étiquette d'origine à taille réelle (70 x 42,3 mm) + languette qui se rabat sur la pastille de l'opercule
+const potAvecLanguette = () => {
+  const lw = 70, lh = (70 * LH) / LW, gx = 4, gy = 4, cols = 2, rows = 3;
+  const cellH = TAB.h + lh, x0 = (148 - cols * lw - (cols - 1) * gx) / 2, y0 = (210 - rows * cellH - (rows - 1) * gy) / 2 - 1.5;
+  let out = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = x0 + c * (lw + gx), y = y0 + r * (cellH + gy), tx = x + (lw - TAB.w) / 2;
+    out += `<div class="abs" style="left:${tx}mm;top:${y}mm;width:${TAB.w}mm;height:${TAB.h}mm;background:${K.navy};border-radius:${TAB.w / 2}mm ${TAB.w / 2}mm 0 0;overflow:hidden">
+      <div style="position:absolute;left:0;right:0;top:0;height:${TAB.bout}mm;background:${K.yellow};display:flex;align-items:center;justify-content:center"><span class="anton" style="font-size:6.4pt;color:${K.navy};line-height:1.05;text-align:center">DE<br>MA’</span></div>
+      <div style="position:absolute;left:0;right:0;top:${TAB.bout}mm;bottom:0;display:flex;align-items:center;justify-content:center"><span style="font-size:4.6pt;letter-spacing:1.2pt;color:${K.cream};writing-mode:vertical-rl;transform:rotate(180deg)">FAIT MAISON</span></div>
+    </div>
+    <div class="abs" style="left:${x}mm;top:${y + TAB.h}mm">${recto({ ...KITS.pissa.recto, ital: "oignons confits aux anchois", tag: "PRÊT À L'EMPLOI" })}</div>
+    <svg class="abs" style="left:${x - 1}mm;top:${y - 1}mm;overflow:visible" width="${lw + 2}mm" height="${cellH + 2}mm" viewBox="${-1} ${-1} ${lw + 2} ${cellH + 2}">
+      <path d="M0 ${TAB.h} H${(lw - TAB.w) / 2} V${TAB.w / 2} A${TAB.w / 2} ${TAB.w / 2} 0 0 1 ${(lw + TAB.w) / 2} ${TAB.w / 2} V${TAB.h} H${lw} V${cellH} H0 Z" fill="none" stroke="#9a9a9a" stroke-width=".18" stroke-dasharray=".9 .6"/>
+      <line x1="${(lw - TAB.w) / 2}" x2="${(lw + TAB.w) / 2}" y1="${TAB.h}" y2="${TAB.h}" stroke="${K.cream}" stroke-width=".25" stroke-dasharray=".7 .6"/>
+      <line x1="${(lw - TAB.w) / 2}" x2="${(lw + TAB.w) / 2}" y1="${TAB.bout}" y2="${TAB.bout}" stroke="${K.cream}" stroke-width=".25" stroke-dasharray=".7 .6"/>
+    </svg>`;
+  }
+  return `<section class="page blanc">${out}
+  <div class="abs dv" style="left:${x0}mm;right:${x0}mm;bottom:2mm;font-size:5.6pt;color:#777;text-align:center"><span>Étiquette 70 × 42,3 mm (modèle d'origine) + languette ${TAB.w} × ${TAB.h} mm · découper sur le pointillé gris · plier au bord du couvercle · coller le bout jaune sur la pastille de l'opercule</span></div>
 </section>`;
 };
-
-// Étiquette de pot avec languette (champs de l'étiquette de lot de l'appli) : A5 paysage. Le dessin est en mm (viewBox = mm).
-const potLabel = () => {
-  const K = KITS.pissa, a = K.accent;
-  const { largeur: W, hauteur: H, langW, langH } = POT;
-  const x0 = (210 - W) / 2, yTab = 10, yBody = yTab + langH;
-  const cx = x0 + W / 2, tx = cx - langW / 2;
-  const p1 = x0 + W * 0.30, p2 = x0 + W * 0.70; // séparations des trois faces
-  const contour = `M${x0} ${yBody} H${tx} V${yTab} H${tx + langW} V${yBody} H${x0 + W} V${yBody + H} H${x0} Z`;
-  return `<section class="page paysage" style="--a:${a}">
-  <svg class="abs" style="left:0;top:0" width="210mm" height="148mm" viewBox="0 0 210 148">
-    <defs><clipPath id="cp"><path d="${contour}"/></clipPath></defs>
-    <path d="${contour}" fill="${C.paper}" stroke="none"/>
-    <g clip-path="url(#cp)">
-      <rect x="${tx}" y="${yTab}" width="${langW}" height="${langH + 1}" fill="${a}"/>
-      <rect x="${x0}" y="${yBody}" width="${W}" height="${H}" fill="${C.paper}"/>
-      <rect x="${x0 + 1.4}" y="${yBody + 1.4}" width="${W - 2.8}" height="${H - 2.8}" rx="2.4" fill="none" stroke="${a}" stroke-width=".7"/>
-    </g>
-  </svg>
-  <!-- face avant -->
-  <div class="abs center" style="left:${p1}mm;width:${p2 - p1}mm;top:${yBody}mm;height:${H}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2mm 3mm">
-    <div style="display:flex;align-items:center;gap:2.4mm">
-      <div class="mono" style="width:9mm;height:9mm;font-size:2.5mm">C&nbsp;&amp;&nbsp;G</div>
-      <div class="script" style="font-size:5.6mm;color:var(--a);line-height:1.2">Comme Avant</div>
-    </div>
-    <div style="margin:1.4mm 0 .6mm;display:flex;align-items:center;justify-content:center;width:100%;gap:2mm">
-      <div style="flex:0 0 15mm;height:15mm;border-radius:50%;background:${C.cream};display:flex;align-items:center;justify-content:center">${illu("oignon", "#C08A5A", 46).replace(/width="46" height="46"/, 'width="12mm" height="12mm"')}</div>
-      <div class="script" style="font-size:6.1mm;line-height:1.15;color:${C.ink};text-align:left">Pissaladière<br>de ma mère</div>
-    </div>
-    <div class="cap" style="font-size:2.3mm;color:var(--a);margin-top:.6mm">Oignons confits · 300 g</div>
-    <div style="font-size:2.2mm;color:${C.soft};font-weight:600;margin-top:.8mm">Des goûts et des saveurs d'antan</div>
-  </div>
-  <!-- face gauche : champs de l'étiquette de lot de l'appli (Lot, fabriqué le, DLC, conservation, quantité) -->
-  <div class="abs" style="left:${x0 + 4}mm;width:${p1 - x0 - 8}mm;top:${yBody}mm;height:${H}mm;display:flex;flex-direction:column;justify-content:center;font-size:2.6mm">
-    <div style="border:.4mm solid ${C.ink};border-radius:1.6mm;padding:1.2mm 2mm;background:#fff;margin-bottom:1.4mm;display:flex;align-items:flex-end;gap:2mm"><span class="cap" style="font-size:2.1mm;color:#6b6355;letter-spacing:.09em">Lot</span><i style="flex:1;border-bottom:.3mm solid ${C.ink};height:5mm"></i></div>
-    <div style="border:.4mm solid ${C.ink};border-radius:1.6mm;padding:.6mm 2mm;background:#fff">
-      ${[["Fabriqué le", ""], ["À consommer avant le", ""], ["À conserver à", "°C"], ["Quantité", "300 g"]].map(([l, v]) => `<div style="display:flex;align-items:flex-end;gap:1.4mm;padding:.3mm 0;border-bottom:.15mm solid #ddd6c6"><span style="white-space:nowrap;font-size:2.35mm">${l}</span><i style="flex:1;border-bottom:.2mm solid ${C.ink};height:3.5mm"></i>${v ? `<b style="font-size:2.4mm">${v}</b>` : ""}</div>`).join("")}
-    </div>
-  </div>
-  <!-- face droite : QR -->
-  <div class="abs center" style="left:${p2 + 4}mm;width:${x0 + W - p2 - 8}mm;top:${yBody}mm;height:${H}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4mm">
-    ${qrTile(23, "#fff")}
-    <div class="script" style="font-size:3.8mm;color:var(--a);line-height:1.1">Scanne-moi</div>
-    <div style="font-size:2.3mm;font-weight:700;line-height:1.3">${SITE_COURT}<br>${TEL}</div>
-  </div>
-  <!-- languette -->
-  <div class="abs center" style="left:${tx}mm;width:${langW}mm;top:${yTab}mm;height:${langH}mm;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:2.6mm 1mm 2.4mm">
-    <div class="script" style="font-size:3.9mm;line-height:1.15">Comme<br>Avant</div>
-    <div class="cap" style="font-size:1.8mm;letter-spacing:.12em;line-height:1.4;opacity:.92">Pastille<br>de l'opercule</div>
-  </div>
-  <!-- traits de découpe et de pli -->
-  <svg class="abs" style="left:0;top:0;pointer-events:none" width="210mm" height="148mm" viewBox="0 0 210 148">
-    <path d="${contour}" class="coupe" stroke-dasharray="1.2 .8"/>
-    <line x1="${tx - 1.5}" y1="${yBody}" x2="${tx + langW + 1.5}" y2="${yBody}" stroke="#fff" stroke-width=".4" stroke-dasharray="1 .9"/>
-    <line x1="${p1}" y1="${yBody + 3}" x2="${p1}" y2="${yBody + H - 3}" stroke="${C.caramel}" stroke-width=".25" stroke-dasharray=".7 1" opacity=".6"/>
-    <line x1="${p2}" y1="${yBody + 3}" x2="${p2}" y2="${yBody + H - 3}" stroke="${C.caramel}" stroke-width=".25" stroke-dasharray=".7 1" opacity=".6"/>
-  </svg>
-  <div class="abs" style="left:${tx + langW + 3}mm;top:${yTab + 4}mm;font-size:2.7mm;color:${C.soft};font-weight:600;line-height:1.35">Découpe suivant le trait gris pointillé.<br>Plie la languette sur le trait blanc.</div>
-  <!-- mode d'emploi -->
-  <div class="abs" style="left:${x0}mm;width:${W}mm;top:${yBody + H + 9}mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm">
-    ${[["Colle l'étiquette", `Fais le tour du bocal (${W / 10} cm). Le bord droit recouvre le bord gauche de quelques millimètres.`], ["Rabats la languette", `Elle passe par-dessus le bord du couvercle (${langH} mm de long).`], ["Scelle sur la pastille", "Colle le bout de la languette sur la pastille de l'opercule : le pot est fermé, et on voit s'il a été ouvert."]].map(([t, d], i) => `<div style="display:grid;grid-template-columns:8mm 1fr;column-gap:2.4mm"><div style="width:7.4mm;height:7.4mm;border-radius:50%;background:var(--a);color:#fff;font-weight:800;font-size:3.6mm;display:flex;align-items:center;justify-content:center">${i + 1}</div><div><div style="font-weight:800;font-size:3.1mm;color:var(--a)">${t}</div><div style="font-size:2.7mm;line-height:1.35;margin-top:.5mm">${d}</div></div></div>`).join("")}
-  </div>
-  <div class="abs" style="left:${x0}mm;width:${W}mm;bottom:4mm;font-size:2.4mm;color:${C.soft};font-weight:600;display:flex;justify-content:space-between"><span>Étiquette pot · ${W} × ${H} mm + languette ${langW} × ${langH} mm</span><span>Mesure ton bocal avant le tirage en série</span></div>
-</section>`;
+const potVersos = () => {
+  const lw = 70, lh = (70 * LH) / LW, gx = 4, gy = 4, cols = 2, rows = 4;
+  const x0 = (148 - cols * lw - gx) / 2, y0 = (210 - rows * lh - (rows - 1) * gy) / 2;
+  let out = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out += `<div class="abs" style="left:${x0 + c * (lw + gx)}mm;top:${y0 + r * (lh + gy)}mm;outline:.18mm dashed #9a9a9a">${echelle(verso({ citation: CITATION_PISSA, ingredients: ING_PISSA, consTitre: "À conserver au frais.", cons: "5 jours après ouverture." }), 70 * MM / LW)}</div>`;
+  return `<section class="page blanc">${out}</section>`;
 };
 
-const couverture = () => `<section class="page" style="--a:${C.jam}">
-  <div class="frame"></div><div class="frame2"></div>
-  <div class="abs center" style="top:13mm;left:0;right:0">
-    <div class="mono" style="margin:0 auto 3mm">C&nbsp;&amp;&nbsp;G</div>
-    <div class="script" style="font-size:9.6mm;color:var(--a);line-height:1.2">Plaquette d'impression</div>
-    <div class="cap" style="font-size:2.4mm;color:${C.soft};margin-top:2.6mm">Comme Avant · Kits · Étiquettes A5</div>
-  </div>
-  <div class="abs" style="left:14mm;right:14mm;top:54mm">
-    <table style="width:100%;border-collapse:collapse;font-size:3.2mm">
-      <tr style="color:var(--a);font-weight:800;font-size:2.7mm;text-transform:uppercase;letter-spacing:.1em"><td style="padding:1.4mm 0;width:11mm">Page</td><td>Pièce</td><td style="width:44mm">Où ça se colle</td></tr>
-      ${[["2", "Pissaladière · dessus de boîte", "Couvercle"], ["3", "Pissaladière · étapes", "Intérieur de la boîte"], ["4", "Pissaladière · étiquette de pot + languette", "Pot d'oignons (A5 paysage)"], ["5", "Apéro Provence · dessus de boîte", "Couvercle"], ["6", "Apéro Provence · dans la boîte", "Intérieur de la boîte"], ["7", "Gourmandise · dessus de boîte", "Couvercle"], ["8", "Gourmandise · dans la boîte", "Intérieur de la boîte"]].map(([p, t, o]) => `<tr style="border-top:.3mm dashed ${C.caramel}66"><td style="padding:1.7mm 0;font-weight:800">${p}</td><td style="font-weight:700">${t}</td><td style="color:${C.soft}">${o}</td></tr>`).join("")}
+const guide = () => `<section class="page">
+  ${bandeauHaut("PLAQUETTE D'IMPRESSION")}
+  ${titreBloc("LES KITS", "DE MA’", "Pissaladière · Apéro Provence · Gourmandise", "FORMAT A5")}
+  <div style="margin:7mm 11mm 0" class="dv">
+    <table style="width:100%;border-collapse:collapse;font-size:8.4pt">
+      <tr class="anton" style="color:${K.ochre};font-size:9pt;letter-spacing:.4pt"><td style="padding:1.4mm 0;width:10mm">PAGE</td><td>PIÈCE</td><td style="width:36mm">OÙ</td></tr>
+      ${[["2", "Pissaladière · dessus de boîte", "Couvercle"], ["3", "Pissaladière · mode préparatoire", "Intérieur de la boîte"], ["4", "Pissaladière · 6 étiquettes de pot + languette", "Pot 300 g"], ["5", "Pissaladière · 8 versos de pot", "Arrière du pot"], ["6", "Apéro Provence · dessus de boîte", "Couvercle"], ["7", "Apéro Provence · dans la boîte", "Intérieur"], ["8", "Gourmandise · dessus de boîte", "Couvercle"], ["9", "Gourmandise · dans la boîte", "Intérieur"]].map(([p, t, o]) => `<tr style="border-top:.25mm dashed ${K.ochre}88"><td style="padding:1.6mm 0;font-weight:bold;color:${K.navy}">${p}</td><td style="font-weight:bold">${t}</td><td style="color:${K.brun}">${o}</td></tr>`).join("")}
     </table>
+    <div class="anton" style="color:${K.navy};font-size:12pt;margin-top:6mm">POUR IMPRIMER</div>
+    <div style="font-size:8.4pt;line-height:1.45;margin-top:1.4mm">Papier autocollant A5 (ou A4 coupé en deux). Imprimer à <b>100 % / taille réelle</b>, jamais « ajuster à la page ». Les pages 4 et 5 gardent la taille exacte de ton étiquette (70 × 42,3 mm). Faire un essai sur papier ordinaire et scanner le QR avant le tirage.</div>
   </div>
-  <div class="abs guide" style="left:14mm;right:14mm;top:112mm">
-    <div style="font-weight:800;color:var(--a);font-size:3.6mm;margin-bottom:1.4mm">Pour imprimer</div>
-    <div style="display:grid;grid-template-columns:5mm 1fr;row-gap:1.3mm">
-      <b>1.</b><span>Papier <b>autocollant A5</b> (ou A4 coupé en deux). Imprime à <b>100 % / taille réelle</b>, jamais « ajuster à la page ».</span>
-      <b>2.</b><span>Une imprimante de bureau laisse 3 à 5 mm de blanc sur les bords : les dessins sont prévus pour (cadre à 5 mm).</span>
-      <b>3.</b><span>Fais un essai sur papier ordinaire, puis scanne le QR code avec ton téléphone avant le tirage en série.</span>
-      <b>4.</b><span>Les cadres portent la couleur du kit : bordeaux, vert olive, caramel.</span>
-    </div>
-  </div>
-  <div class="abs" style="left:14mm;right:14mm;top:158mm;background:#fff;border:.3mm solid ${C.caramel}66;border-radius:3mm;padding:3mm 4mm;font-size:2.9mm;line-height:1.4">
-    <div style="font-weight:800;color:var(--a);font-size:3.3mm;margin-bottom:.8mm">À valider avant le tirage</div>
-    Composition de chaque kit, recette (quantité d'eau, temps de repos et de cuisson). Les cases Lot, Fabriqué le, À consommer avant le, À conserver à et Quantité reprennent l'étiquette de lot de l'appli : elles se remplissent à la main. Ingrédients et allergènes à ajouter si besoin.
-  </div>
-  <div class="abs center cap" style="bottom:11mm;left:0;right:0;font-size:2.4mm;color:${C.soft}">Page guide · ne pas imprimer sur autocollant</div>
+  <div class="abs dv" style="left:0;right:0;bottom:9mm;text-align:center;font-size:7pt;color:${K.brun};letter-spacing:.2em">PAGE GUIDE · NE PAS IMPRIMER SUR AUTOCOLLANT</div>
 </section>`;
 
-/* ------------------------------------ assemblage ------------------------------------ */
-const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${titre}</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>${CSS}</style></head><body>${pages.join("\n")}</body></html>`;
+/* --------------------------------- assemblage --------------------------------- */
+const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${titre}</title><style>${CSS}</style></head><body>${pages.join("\n")}${LAYOUT}</body></html>`;
 
 (async () => {
   await initQR();
   fs.mkdirSync(OUT, { recursive: true });
   const sets = {
-    "kit-pissaladiere": ["Kit Pissaladière · impression A5", [dessus(KITS.pissa), interieurPissa(), potLabel()]],
-    "kit-apero-provence": ["Kit Apéro Provence · impression A5", [dessus(KITS.apero), interieurIdees(KITS.apero)]],
-    "kit-gourmandise": ["Kit Gourmandise · impression A5", [dessus(KITS.gourmandise), interieurIdees(KITS.gourmandise)]],
+    "kit-pissaladiere": ["Kit Pissaladière de Ma' · A5", [dessus(KITS.pissa), interieurPissa(), potAvecLanguette(), potVersos()]],
+    "kit-apero-provence": ["Kit Apéro Provence · A5", [dessus(KITS.apero), interieurIdees("apero")]],
+    "kit-gourmandise": ["Kit Gourmandise · A5", [dessus(KITS.gourmandise), interieurIdees("gourmandise")]],
   };
-  sets["plaquette-complete"] = ["Plaquette d'impression · Comme Avant", [couverture(), ...sets["kit-pissaladiere"][1], ...sets["kit-apero-provence"][1], ...sets["kit-gourmandise"][1]]];
+  sets["plaquette-complete"] = ["Plaquette d'impression · Kits de Ma'", [guide(), ...sets["kit-pissaladiere"][1], ...sets["kit-apero-provence"][1], ...sets["kit-gourmandise"][1]]];
   const browser = await chromium.launch();
   const page = await browser.newPage();
   for (const [nom, [titre, pages]] of Object.entries(sets)) {
     const f = path.join(OUT, nom + ".html");
     fs.writeFileSync(f, doc(titre, pages));
     await page.goto("file://" + f, { waitUntil: "networkidle" });
-    await page.evaluate(() => document.fonts.ready);
+    await page.waitForSelector("body[data-pret]");
     await page.pdf({ path: path.join(OUT, nom + ".pdf"), preferCSSPageSize: true, printBackground: true });
     console.log("ok", nom);
   }
+  // Contrôle : le recto et le verso d'origine refaits à l'identique, à la même échelle, pour comparaison image contre image
+  fs.writeFileSync(path.join(OUT, "controle-etiquette.html"), doc("Contrôle", [`<section class="page blanc" style="width:70mm;height:${(70 * LH) / LW * 2}mm">${recto({ ...KITS.pissa.recto, ital: "oignons confits aux anchois", tag: "PRÊT À L'EMPLOI", fab: "08/08/26" })}${echelle(verso({ citation: CITATION_PISSA, ingredients: ING_PISSA, consTitre: "À conserver au frais.", cons: "5 jours après ouverture." }), 70 * MM / LW)}</section>`]).replace("@page { size: 148mm 210mm", `@page { size: 70mm ${((70 * LH) / LW) * 2}mm`));
+  await page.goto("file://" + path.join(OUT, "controle-etiquette.html"), { waitUntil: "networkidle" });
+  await page.waitForSelector("body[data-pret]");
+  await page.pdf({ path: path.join(OUT, "controle-etiquette.pdf"), preferCSSPageSize: true, printBackground: true });
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });
