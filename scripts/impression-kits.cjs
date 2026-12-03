@@ -46,9 +46,12 @@ function recto(o, largeurMm = 70) {
   <text data-c="${cx}" data-max="184" y="67.7481" font-family="Anton" font-size="${o.t2 || 14}" fill="${K.ochre}">${esc(o.l2)}</text>
   <text data-c="${cx}" data-max="186" y="84.1890" font-family="Fraunces" font-style="italic" font-weight="400" style="font-variation-settings:'opsz' 9" font-size="7.4" fill="${K.brun}">${esc(o.ital)}</text>
   <text data-c="${cx}" data-ls="2.2" data-dash="6.24,9.07,91.5228,${K.ochre}" y="93.8268" font-family="Work Sans" font-size="6.4" letter-spacing="2.2" fill="${K.ochre}">${esc(o.tag)}</text>
-  <text x="13.9061" y="113.6693" font-family="Work Sans" font-size="5" letter-spacing="1.1" fill="${K.navy}">VENCE · CÔTE D'AZUR</text>
+  ${o.boite
+    // visuel de boîte : ni date, ni poids, ni carré jaune ; « VENCE · CÔTE D'AZUR » centré
+    ? `<text data-c="${cx}" data-ls="1.1" y="110.2" font-family="Work Sans" font-size="5.2" letter-spacing="1.1" fill="${K.navy}">VENCE · CÔTE D'AZUR</text>`
+    : `<text x="13.9061" y="113.6693" font-family="Work Sans" font-size="5" letter-spacing="1.1" fill="${K.navy}">VENCE · CÔTE D'AZUR</text>
   <text x="96.3780" y="111.2598" font-family="DejaVu Sans" font-weight="bold" font-size="5" letter-spacing="0.4" fill="${K.navy}">FAB. ${o.fab || FAB || "__/__/__"}</text>
-  <rect x="147.4016" y="98.6457" width="42.5197" height="17.5748" rx="1.4103" fill="${K.yellow}"/>
+  <rect x="147.4016" y="98.6457" width="42.5197" height="17.5748" rx="1.4103" fill="${K.yellow}"/>`}
 </svg>`;
 }
 
@@ -79,7 +82,7 @@ const KITS = {
   pissa: {
     titre: "Kit Pissaladière",
     recto: { l1: "LA PISSALADIÈRE", l2: "DE MA’", ital: "le kit pour la faire chez toi", tag: "À FAIRE SOI-MÊME" },
-    contenu: ["1 pot d'oignons confits aux anchois 300 g", "1 pot d'anchois", "1 petit pot d'olives", "1 sachet de thym"],
+    contenu: ["1 pot d'oignons confits aux anchois", "1 pot d'anchois", "1 petit pot d'olives", "1 sachet de thym"],
     verso: { citation: CITATION_PISSA, ingredients: `<b>Pot d'oignons confits</b> — ${ING_PISSA.replace("<b>Ingrédients :</b> ", "")}`, consTitre: "À conserver au frais.", cons: "5 jours après ouverture." },
   },
   apero: {
@@ -145,7 +148,7 @@ const bandeauKit = (kit) => `<div style="height:${210 - 2 * (LH * k5) / MM}mm;di
 </div>`;
 
 const dessus = (kit) => `<section class="page">
-  ${recto(kit.recto, 148)}
+  ${recto({ ...kit.recto, boite: true }, 148)}
   ${bandeauKit(kit)}
   ${echelle(verso(kit.verso), k5)}
 </section>`;
@@ -180,15 +183,31 @@ const titreBloc = (l1, l2, ital, tag) => `<div style="text-align:center;padding-
   <div style="display:flex;align-items:center;justify-content:center;gap:3mm;color:${K.ochre};margin-top:1.6mm"><i style="width:7mm;border-top:.3mm solid ${K.ochre}"></i><span style="font-size:${6.4 * 1.6}pt;letter-spacing:${2.2 * 1.6}pt">${tag}</span><i style="width:7mm;border-top:.3mm solid ${K.ochre}"></i></div>
 </div>`;
 
+// Proposition « mode préparatoire » : 4 étapes (pâte, façonnage, étalage, mise au four), pictos dans la charte
+const PICTO = {
+  pate: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><path d="M30 6 l10 22" stroke="${K.ochre}" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="41.5" cy="31" rx="3.4" ry="5" fill="${K.ochre}" transform="rotate(-24 41.5 31)"/><path d="M16 30 Q32 14 48 30 Z" fill="${K.cream}" stroke="#e3d7bb" stroke-width="1"/><path d="M8 30 H56 Q54 52 32 54 Q10 52 8 30 Z" fill="${K.navy}"/><path d="M11 34 H53" stroke="${K.yellow}" stroke-width="2.4"/><rect x="14" y="40" width="5" height="9" rx="2.5" fill="rgba(255,255,255,.16)"/></svg>`,
+  faconnage: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><path d="M8 42 Q8 36 16 36 H48 Q56 36 56 42 Q56 48 48 48 H16 Q8 48 8 42 Z" fill="#ead7ab"/><path d="M12 42 H52" stroke="#d9bf86" stroke-width="1.2" stroke-dasharray="3 3"/><g transform="rotate(-14 32 26)"><rect x="12" y="20" width="40" height="11" rx="5.5" fill="${K.ochre}"/><rect x="15" y="22" width="34" height="3" rx="1.5" fill="rgba(255,255,255,.25)"/><rect x="2" y="23" width="11" height="5" rx="2.5" fill="${K.navy}"/><rect x="51" y="23" width="11" height="5" rx="2.5" fill="${K.navy}"/></g></svg>`,
+  etalage: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><rect x="6" y="16" width="52" height="34" rx="5" fill="#e0ae55"/><rect x="10" y="20" width="44" height="26" rx="3" fill="#e9ce94"/><g stroke="#cda663" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M13 26 q8 -2 18 0 t20 0"/><path d="M13 38 q9 2 18 0 t20 0"/></g><g stroke="${K.navy}" stroke-width="2.4" stroke-linecap="round"><line x1="15" y1="21" x2="26" y2="45"/><line x1="26" y1="21" x2="37" y2="45"/><line x1="37" y1="21" x2="48" y2="45"/><line x1="26" y1="21" x2="15" y2="45"/><line x1="37" y1="21" x2="26" y2="45"/><line x1="48" y1="21" x2="37" y2="45"/></g><g fill="#2b2620"><circle cx="20.5" cy="33" r="2.4"/><circle cx="31.5" cy="27" r="2.4"/><circle cx="31.5" cy="39" r="2.4"/><circle cx="42.5" cy="33" r="2.4"/></g><g fill="#6f8f3a"><circle cx="17" cy="27" r="1"/><circle cx="46" cy="40" r="1"/><circle cx="40" cy="24" r="1"/></g></svg>`,
+  four: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><rect x="8" y="10" width="48" height="46" rx="5" fill="${K.navy}"/><rect x="8" y="10" width="48" height="9" rx="4" fill="#1c516f"/><circle cx="16" cy="14.5" r="2" fill="${K.yellow}"/><circle cx="23" cy="14.5" r="2" fill="${K.yellow}"/><rect x="34" y="12.5" width="16" height="4" rx="2" fill="${K.cream}" opacity=".85"/><rect x="14" y="24" width="36" height="26" rx="3" fill="${K.yellow}"/><rect x="17" y="27" width="30" height="20" rx="2" fill="#f7c75a"/><path d="M22 44 q3 -6 0 -11 M32 44 q3 -6 0 -11 M42 44 q3 -6 0 -11" stroke="${K.ochre}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+};
+const ETAPES4 = [
+  ["pate", "La pâte", "Dans un saladier : 250 g de farine, 1 sachet de levure de boulanger, 1 pincée de sel, 2 cuillères à soupe d'huile d'olive et 15 cl d'eau tiède. Pétris 5 minutes, puis laisse lever 1 heure sous un linge."],
+  ["faconnage", "Le façonnage", "Huile une plaque. Étale la pâte du bout des doigts en un rectangle fin, 3 à 4 mm, en relevant un peu les bords."],
+  ["etalage", "L'étalage", "Étale tout le pot d'oignons confits jusqu'aux bords. Pose les anchois en croisillons, une olive dans chaque losange, puis parsème de thym."],
+  ["four", "La mise au four", "Four préchauffé à 220 °C : 20 à 25 minutes, jusqu'à ce que la pâte soit dorée. Un filet d'huile d'olive, et à table, tiède ou froide."],
+];
 const interieurPissa = () => `<section class="page">
   ${bandeauHaut("MODE PRÉPARATOIRE")}
-  ${titreBloc("LA PISSALADIÈRE", "DE MA’", "comme à la maison, en six étapes", "À FAIRE SOI-MÊME")}
-  <div style="margin:4.5mm 10mm 0;display:grid;row-gap:2.4mm">
-    ${ETAPES.map(([t, d], i) => `<div style="display:grid;grid-template-columns:11mm 1fr;column-gap:3mm;align-items:start;padding-bottom:2.4mm;border-bottom:${i < 5 ? `.25mm dashed ${K.ochre}88` : "none"}">
-      <div class="anton" style="font-size:24pt;color:${K.ochre};line-height:.95;text-align:center">${i + 1}</div>
-      <div><div class="anton" style="font-size:13pt;color:${K.navy};letter-spacing:.3pt">${t.toUpperCase()}</div><div class="dv" style="font-size:9.1pt;line-height:1.36;margin-top:.6mm">${d}</div></div></div>`).join("")}
+  ${titreBloc("LA PISSALADIÈRE", "DE MA’", "la pâte, le façonnage, l'étalage, le four", "À FAIRE SOI-MÊME")}
+  <div style="margin:5mm 9mm 0;display:grid;grid-template-columns:1fr 1fr;column-gap:4mm;row-gap:4mm">
+    ${ETAPES4.map(([k, t, d], i) => `<div style="background:#fbf6ea;border:.3mm solid ${K.navy}22;border-top:1.4mm solid ${i % 2 ? K.ochre : K.navy};border-radius:2mm;padding:2.6mm 3mm 3mm">
+      <div style="display:grid;grid-template-columns:1fr 17mm;align-items:center">
+        <div><div class="anton" style="font-size:22pt;color:${K.ochre};line-height:1">${i + 1}</div><div class="anton" style="font-size:13pt;color:${K.navy};letter-spacing:.3pt;line-height:1.1;margin-top:.6mm">${t.toUpperCase()}</div></div>
+        ${PICTO[k]}
+      </div>
+      <div class="dv" style="font-size:8.2pt;line-height:1.36;margin-top:1.8mm">${d}</div></div>`).join("")}
   </div>
-  ${piedPage("<b>Dans le kit :</b> oignons confits aux anchois, anchois, olives, thym. <b>À prévoir :</b> une pâte à pain ou à pizza.")}
+  ${piedPage("<b>Dans le kit :</b> oignons confits aux anchois, anchois, olives, thym. <b>À prévoir :</b> farine, levure de boulanger, huile d'olive, sel.")}
 </section>`;
 
 const IDEES = {
