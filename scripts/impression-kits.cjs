@@ -475,6 +475,36 @@ Object.assign(PICTO, {
   minuteur: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><rect x="27" y="4" width="10" height="6" rx="2" fill="${K.ochre}"/><rect x="30" y="9" width="4" height="5" fill="${K.navy}"/><circle cx="32" cy="36" r="24" fill="${K.navy}"/><circle cx="32" cy="36" r="19.5" fill="${K.cream}"/><path d="M32 36 L32 16.5 A19.5 19.5 0 1 1 15.1 45.75 Z" fill="${K.yellow}"/><circle cx="32" cy="36" r="12.5" fill="${K.cream}"/><text x="32" y="41.4" text-anchor="middle" font-family="Anton" font-size="15" fill="${K.navy}">35</text></svg>`,
   sortie: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><g stroke="${K.ochre}" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M20 26 q4 -6 0 -11 q-4 -5 0 -10"/><path d="M32 26 q4 -6 0 -11 q-4 -5 0 -10"/><path d="M44 26 q4 -6 0 -11 q-4 -5 0 -10"/></g>${mini}</svg>`,
 });
+// La pissaladière, redessinée : croûte dorée et son « trottoir », oignons confits, filets d'anchois en losanges, olives, thym
+const pissaArt = (() => {
+  const X0 = 30, Y0 = 30, W = 140, H = 90, pas = 35, run = 52;
+  let anch = "", oliv = "";
+  for (let k = -2; k < 6; k++) {
+    const a = X0 - 12 + pas * k, b = X0 + 23 + pas * k;
+    anch += `<path d="M${a} ${Y0 - 2} Q${a + run * 0.42} ${Y0 + H * 0.5 - 5} ${a + run} ${Y0 + H + 2}"/><path d="M${b + run} ${Y0 - 2} Q${b + run * 0.58} ${Y0 + H * 0.5 - 5} ${b} ${Y0 + H + 2}"/>`;
+  }
+  for (let k = -2; k < 6; k++) for (const t of [0.17, 0.5, 0.83]) {
+    const dec = t === 0.5 ? 0 : pas / 2, x = X0 + 5.5 + pas * k + dec + 17.5, y = Y0 + H * t;
+    if (x > X0 + 9 && x < X0 + W - 9) oliv += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx=".8" cy="1.4" rx="6.2" ry="5.6" fill="#00000026"/><ellipse rx="6" ry="5.4" fill="#1d1a1c"/><ellipse rx="2.1" ry="1.7" fill="#3b3336"/><ellipse cx="-2.4" cy="-2.2" rx="1.7" ry="1" fill="#ffffff55" transform="rotate(-30 -2.4 -2.2)"/></g>`;
+  }
+  return `<defs><clipPath id="pz"><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="9"/></clipPath></defs>
+  <path d="M10 22 L186 14 L194 132 L16 140 Z" fill="#fbf6ea" stroke="#e3d7bb" stroke-width="1.2"/>
+  <rect x="18" y="20" width="164" height="112" rx="17" fill="#00000018" transform="translate(1.5 3)"/>
+  <rect x="17" y="18" width="166" height="114" rx="18" fill="#d39a45"/>
+  <rect x="20" y="21" width="160" height="108" rx="15.5" fill="#e6b867"/>
+  <g fill="#c98a3a" opacity=".75"><ellipse cx="34" cy="26" rx="7" ry="2"/><ellipse cx="150" cy="25.4" rx="9" ry="2"/><ellipse cx="24.6" cy="80" rx="2" ry="9"/><ellipse cx="175.6" cy="60" rx="2" ry="8"/><ellipse cx="80" cy="125" rx="10" ry="2"/><ellipse cx="160" cy="124.6" rx="6" ry="2"/></g>
+  <rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="9" fill="#c98a33"/>
+  <g clip-path="url(#pz)">
+    <g fill="none" stroke-linecap="round"><g stroke="#e0aa55" stroke-width="2.6" opacity=".9"><path d="M28 44 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M28 66 q12 8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M28 88 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M28 108 q12 8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></g>
+    <g stroke="#a86c22" stroke-width="1.6" opacity=".7"><path d="M34 55 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M30 77 q10 6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M36 99 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g></g>
+    <g fill="none" stroke-linecap="round"><g stroke="#00000022" stroke-width="6.4" transform="translate(.8 1.6)">${anch}</g><g stroke="#7b4634" stroke-width="5.6">${anch}</g><g stroke="#b9826c" stroke-width="1.5" opacity=".9">${anch}</g></g>
+    ${oliv}
+    <g fill="#5f7f33"><ellipse cx="52" cy="50" rx="3.2" ry="1.2" transform="rotate(-35 52 50)"/><ellipse cx="55.5" cy="52" rx="3.2" ry="1.2" transform="rotate(25 55.5 52)"/><ellipse cx="121" cy="103" rx="3.2" ry="1.2" transform="rotate(40 121 103)"/><ellipse cx="124" cy="100.4" rx="3.2" ry="1.2" transform="rotate(-20 124 100.4)"/><ellipse cx="148" cy="47" rx="3.2" ry="1.2" transform="rotate(15 148 47)"/><ellipse cx="86" cy="106" rx="3.2" ry="1.2" transform="rotate(-50 86 106)"/><ellipse cx="100" cy="42" rx="3.2" ry="1.2" transform="rotate(60 100 42)"/></g>
+  </g>
+  <rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="9" fill="none" stroke="#a86c22" stroke-width="1" opacity=".5"/>`;
+})();
+PICTO.etalage = `<svg viewBox="0 0 200 150" width="17mm" height="17mm">${pissaArt}</svg>`;
+PICTO.sortie = `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><g stroke="${K.ochre}" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M20 22 q4 -5 0 -9 q-4 -4 0 -9"/><path d="M32 22 q4 -5 0 -9 q-4 -4 0 -9"/><path d="M44 22 q4 -5 0 -9 q-4 -4 0 -9"/></g><g transform="translate(3.5 22.5) scale(.285)">${pissaArt.replace(/pz/g, "pz2")}</g></svg>`;
 const pic = (k, mm) => PICTO[k].replace('width="17mm" height="17mm"', `width="${mm}mm" height="${mm}mm"`);
 const bH = (txt, h = 13) => `<div style="height:${h}mm;background:${K.navy};display:flex;align-items:center;justify-content:center;gap:5mm;color:${K.cream}"><i style="width:12mm;border-top:.3mm solid ${K.cream}"></i><span style="font-size:${h * 0.86}pt;letter-spacing:${h * 0.27}pt;white-space:nowrap">${txt}</span><i style="width:12mm;border-top:.3mm solid ${K.cream}"></i></div><div style="height:1mm;background:${K.yellow}"></div>`;
 const bB = (h = 13, txt = "UN PETIT GOÛT DE PROVENCE") => `<div class="abs" style="left:0;right:0;bottom:0"><div style="height:1mm;background:${K.yellow}"></div><div style="height:${h}mm;background:${K.navy};display:flex;align-items:center;justify-content:center"><span class="anton" style="font-size:${h * 1.72}pt;letter-spacing:${h * 0.12}pt;color:${K.cream};line-height:1">${txt}</span></div></div>`;
@@ -557,7 +587,7 @@ const fP1 = () => `<section class="page">${bH("FAIT MAISON", 14)}
     <div class="anton" style="font-size:54pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div>
     <div class="anton" style="font-size:44pt;color:${K.ochre};line-height:1.08">DE MA’</div>
     <div class="fr" style="font-size:16pt;color:${K.brun};margin-top:3mm">la box du petit Niçois</div>
-    <div style="display:flex;justify-content:center;margin-top:5mm">${pic("etalage", 74)}</div>
+    <div style="display:flex;justify-content:center;margin-top:5mm">${pic("etalage", 92).replace('height="92mm"', 'height="69mm"')}</div>
     <div class="fr" style="font-size:14.5pt;color:${K.brun};line-height:1.4;margin-top:1mm">à préparer à la maison, à partager entre amis…<br>ou simplement solo, pour se régaler</div>
     <div style="margin-top:4.5mm">${tirets("SUIVEZ LES ÉTAPES", 11, 9)}</div>
     <div class="anton" style="font-size:16pt;color:${K.navy};letter-spacing:.6pt;margin-top:2mm">UN RÉGAL ASSURÉ</div>
