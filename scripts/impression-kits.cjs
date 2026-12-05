@@ -591,7 +591,6 @@ const fP1 = () => `<section class="page">${bH("FAIT MAISON", 14)}
     <div style="width:18mm;height:1.2mm;background:${K.yellow};margin:13mm 0"></div>
     <div class="fr" style="font-size:15pt;color:${K.brun};line-height:1.45">à préparer à la maison,<br>à partager entre amis…<br>ou simplement solo, pour se régaler</div>
     <div style="margin-top:12mm">${tirets("SUIVEZ LES ÉTAPES", 11, 9)}</div>
-    <div class="anton" style="font-size:17pt;color:${K.navy};letter-spacing:.6pt;margin-top:2.4mm">UN RÉGAL ASSURÉ</div>
   </div>${bB(14)}</section>`;
 // Intérieur en 5 temps : gros chiffre, titre, filet jaune, lignes illustrées (pas de cadres)
 const sec = (n, titre, sous, contenu) => `<div style="display:grid;grid-template-columns:21mm minmax(0,1fr);column-gap:2mm;align-items:start">
