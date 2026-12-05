@@ -559,29 +559,49 @@ const fP1 = () => `<section class="page">${bH("FAIT MAISON", 14)}
     <div style="margin-top:4.5mm">${tirets("SUIVEZ LES ÉTAPES", 11, 9)}</div>
     <div class="anton" style="font-size:16pt;color:${K.navy};letter-spacing:.6pt;margin-top:2mm">UN RÉGAL ASSURÉ</div>
   </div>${bB(14)}</section>`;
-const fP2 = () => `<section class="page">${bH("DE QUOI AVEZ-VOUS BESOIN ?", 11)}
-  <div style="margin:4.5mm 8mm 0;display:grid;grid-template-columns:minmax(0,1fr);row-gap:3.2mm">
-    ${besoinP("LES USTENSILES", [pic("pate", 9), pic("faconnage", 9), pic("four", 9), pic("plaque", 9)], [["Un saladier", "pour faire la pâte"], ["Une plaque", "pour aller au four"], ["Un four", "pour y mettre la plaque"], ["Du papier sulfurisé", "pour la pâte"], ["Un rouleau à pâtisserie", "avec les mains, c'est possible aussi"]], "", 2)}
-    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:3.2mm">
-      ${besoinP("DANS LE PLACARD", [ing("farine", 6), ing("sel", 6), ing("poivre", 6), ing("huile", 6)], [["De la farine", ""], ["Du sel et du poivre", ""], ["De l'huile d'olive", ""], ["De l'huile de tournesol", ""]], "Théoriquement, on a tout ça à la maison.")}
-      ${besoinP("DANS VOTRE BOX", [pic("pot", 6), ing("anchois", 6), ing("olive", 6), ing("thym", 6)], [["Le pot d'oignons confits", ""], ["Le petit pot d'anchois", ""], ["Les olives", ""], ["Le thym ou les herbes de Provence", ""]], "Le reste se trouve dans votre box.")}
-    </div>
-    <div style="display:flex;align-items:center;gap:3mm;color:${K.ochre};margin-top:1mm"><i style="flex:1;border-top:.3mm solid ${K.ochre}"></i><span style="font-size:9.5pt;letter-spacing:3pt">LES ÉTAPES</span><i style="flex:1;border-top:.3mm solid ${K.ochre}"></i></div>
-    ${carte(0, true)}${carte(1, true)}
+// Intérieur en 5 temps : gros chiffre, titre, filet jaune, lignes illustrées (pas de cadres)
+const sec = (n, titre, sous, contenu) => `<div style="display:grid;grid-template-columns:21mm minmax(0,1fr);column-gap:2mm;align-items:start">
+  <div class="anton" style="font-size:74pt;color:${K.ochre};line-height:.86;text-align:center">${n}</div>
+  <div><div style="display:flex;align-items:baseline;gap:3mm"><span class="anton" style="font-size:22pt;color:${K.navy};letter-spacing:.4pt;line-height:1">${titre}</span><span style="font-size:7.4pt;letter-spacing:2.4pt;color:${K.ochre};white-space:nowrap">${sous}</span></div>
+    <div style="width:16mm;height:1.1mm;background:${K.yellow};margin:1.6mm 0 3mm"></div>${contenu}</div></div>`;
+const ligne = (k, lead, txt, mm = 19) => `<div style="display:grid;grid-template-columns:${mm}mm minmax(0,1fr);column-gap:4mm;align-items:center;margin-bottom:3mm">${pic(k, mm)}<div class="dv" style="font-size:9.3pt;line-height:1.42"><b style="color:${K.navy}">${lead}</b> ${txt}</div></div>`;
+const colonne = (titre, pictos, items) => `<div><div style="display:flex;gap:1mm;height:8mm;align-items:center">${pictos.join("")}</div>
+  <div style="font-size:7.2pt;letter-spacing:1.8pt;color:${K.ochre};margin:1.4mm 0 1mm;white-space:nowrap">${titre}</div>
+  <div class="dv" style="font-size:9pt;line-height:1.6">${items.map((a) => `<div>${a}</div>`).join("")}</div></div>`;
+const sep = `<div style="border-top:.25mm dashed ${K.ochre}88"></div>`;
+const fP2 = () => `<section class="page">${bH("AVANT DE COMMENCER", 11)}
+  <div style="margin:4mm 9mm 0 6mm;height:180mm;display:flex;flex-direction:column;justify-content:space-evenly">
+    ${sec(1, "CE QU'IL VOUS FAUT", "", `<div style="display:grid;grid-template-columns:1.1fr 1fr 1.2fr;column-gap:3mm">
+      ${colonne("LES USTENSILES", [pic("pate", 8), pic("faconnage", 8), pic("four", 8)], ["Un saladier", "Une plaque et un four", "Du papier sulfurisé", "Un rouleau… ou vos mains"])}
+      ${colonne("DANS LE PLACARD", [ing("farine", 7.5), ing("sel", 7.5), ing("poivre", 7.5), ing("huile", 7.5)], ["De la farine", "Du sel, du poivre", "De l'huile d'olive", "De l'huile de tournesol"])}
+      ${colonne("DANS VOTRE BOX", [pic("pot", 7.5), ing("anchois", 7.5), ing("olive", 7.5), ing("thym", 7.5)], ["Le pot d'oignons confits", "Le petit pot d'anchois", "Les olives", "Le thym ou les herbes de Provence"])}
+    </div><div class="fr" style="font-size:10pt;color:${K.brun};margin-top:3mm">Théoriquement, on a tout ça à la maison. Le reste se trouve dans votre box.</div>`)}
+    ${sep}
+    ${sec(2, "LA PRÉPARATION", "LE FOUR · LA PÂTE", `
+      ${ligne("four", "Préchauffez le four à 180 °C.", "Le temps de faire la pâte, il sera monté en température.", 22)}
+      ${ligne("pate", "La pâte.", `Dans le saladier, versez la farine (${q("farine", "g")}), l'huile d'olive (${q("olive")}), l'huile de tournesol (${q("tournesol")}) et le sel (${q("sel")}). Pour ceux qui le souhaitent, et c'est mon cas, un peu de poivre. Mélangez, malaxez avec vos mains propres. Une fois la boule homogène, laissez-la reposer.`, 22)}`)}
   </div>${bB(9, "MADE IN VENCE")}</section>`;
-const fP3 = () => `<section class="page">${bH("LES ÉTAPES", 11)}
-  <div style="margin:4.5mm 8mm 0;display:grid;grid-template-columns:1fr 1fr;column-gap:3.2mm;row-gap:3.2mm;grid-auto-rows:57mm">${[2, 3, 4, 5, 6, 7].map((i) => carte(i, false)).join("")}</div>
-  ${bB(9, "PRÊT À VOUS RÉGALER · BON APPÉTIT")}</section>`;
+const fP3 = () => `<section class="page">${bH("À VOUS DE JOUER", 11)}
+  <div style="margin:4mm 9mm 0 6mm;height:180mm;display:flex;flex-direction:column;justify-content:space-evenly">
+    ${sec(3, "LE FAÇONNAGE", "LA MISE EN PLACE", `
+      ${ligne("faconnage", "La pâte.", "Posez le papier sulfurisé sur la plaque et étalez la pâte dessus, au rouleau ou avec les mains.")}
+      ${ligne("oignons", "Les oignons.", "Versez le pot et étalez de manière homogène. Laissez une bordure d'environ 1,5 cm pour avoir un beau « trottoir », comme on dit chez nous.")}
+      ${ligne("etalage", "Les anchois et les olives.", "Posez les filets d'anchois en diagonale, environ tous les 2 cm, et une olive à chaque anchois. Parsemez de thym ou d'herbes de Provence.")}`)}
+    ${sep}
+    ${sec(4, "LA CUISSON", "ENVIRON 35 MINUTES", `
+      ${ligne("minuteur", "Enfournez et réglez la minuterie sur 35 minutes.", "Surveillez à partir de 25 minutes, toutes les 5 minutes : certains fours chauffent plus vite que d'autres. Eh oui, c'est possible. Sortez la plaque : attention, c'est chaud !", 22)}`)}
+    ${sep}
+    ${sec(5, "LA DÉGUSTATION", "", `<div style="display:grid;grid-template-columns:minmax(0,1fr) 20mm;column-gap:4mm;align-items:center"><div class="fr" style="font-size:11.5pt;color:${K.brun};line-height:1.42">Fermez les yeux, sentez les odeurs… vous êtes dans un petit coin de Provence qu'on appelle <span style="color:${K.navy}">Vence</span>. Passez un bon moment.</div>${pic("sortie", 20)}</div>`)}
+  </div>${bB(9, "PRÊT À VOUS RÉGALER")}</section>`;
 const fP4 = () => `<section class="page">${bH("UN PETIT GOÛT DE PROVENCE", 14)}
-  <div style="padding:13mm 14mm 0">
-    <div style="font-family:'DejaVu Serif';font-style:italic;font-size:15.5pt;line-height:1.45;text-align:justify;color:${K.ink}">${CITATION_PISSA}</div>
-    <div class="fr" style="font-size:13.5pt;color:${K.brun};line-height:1.45;margin-top:9mm;text-align:center">Fermez les yeux, sentez les odeurs…<br>vous êtes dans un petit coin de Provence<br>qu'on appelle <span style="color:${K.navy}">Vence</span>.</div>
-    <div style="margin-top:6mm">${tirets("BON APPÉTIT ET À BIENTÔT", 10.5, 8)}</div>
+  <div style="padding:18mm 15mm 0">
+    <div style="font-family:'DejaVu Serif';font-style:italic;font-size:17pt;line-height:1.5;text-align:left;color:${K.ink}">${CITATION_PISSA}</div>
+    <div style="margin-top:12mm">${tirets("BON APPÉTIT ET À BIENTÔT", 10.5, 8)}</div>
   </div>
-  <div class="abs" style="left:14mm;right:14mm;bottom:26mm;display:grid;grid-template-columns:1fr 34mm;column-gap:6mm;align-items:end">
+  <div class="abs" style="left:15mm;right:15mm;bottom:28mm;display:grid;grid-template-columns:1fr 36mm;column-gap:6mm;align-items:end">
     <div><div class="dv" style="font-weight:bold;font-size:11pt;color:${K.ochre}">FLASH</div><div class="dv" style="font-size:8.8pt;line-height:1.4;margin-top:1mm">Nos confitures, nos gourmandises et nos autres box sur la boutique.</div>
       <div class="dv" style="font-weight:bold;font-size:10pt;color:${K.navy};margin-top:5mm">ASSOCIATION COMME AVANT</div><div class="dv" style="font-size:8pt;color:${K.brun};margin-top:.6mm">Quartier de l'Ara — 06140 Vence — 06 13 54 52 24</div></div>
-    <div style="width:34mm;height:34mm">${QR}</div>
+    <div style="width:36mm;height:36mm">${QR}</div>
   </div>${bB(14, "MADE IN VENCE")}</section>`;
 const a5l = (h) => `<section class="a5l">${h}</section>`;
 // A4 portrait plié en deux par le milieu (pli en haut) : extérieur = dos (tête en bas) + devanture ; intérieur = recette
