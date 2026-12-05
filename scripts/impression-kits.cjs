@@ -475,18 +475,17 @@ Object.assign(PICTO, {
   minuteur: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><rect x="27" y="4" width="10" height="6" rx="2" fill="${K.ochre}"/><rect x="30" y="9" width="4" height="5" fill="${K.navy}"/><circle cx="32" cy="36" r="24" fill="${K.navy}"/><circle cx="32" cy="36" r="19.5" fill="${K.cream}"/><path d="M32 36 L32 16.5 A19.5 19.5 0 1 1 15.1 45.75 Z" fill="${K.yellow}"/><circle cx="32" cy="36" r="12.5" fill="${K.cream}"/><text x="32" y="41.4" text-anchor="middle" font-family="Anton" font-size="15" fill="${K.navy}">35</text></svg>`,
   sortie: `<svg viewBox="0 0 64 64" width="17mm" height="17mm"><g stroke="${K.ochre}" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M20 26 q4 -6 0 -11 q-4 -5 0 -10"/><path d="M32 26 q4 -6 0 -11 q-4 -5 0 -10"/><path d="M44 26 q4 -6 0 -11 q-4 -5 0 -10"/></g>${mini}</svg>`,
 });
-// La pissaladière, redessinée : croûte dorée et son « trottoir », oignons confits, filets d'anchois en losanges, olives, thym
+// La pissaladière, redessinée : croûte dorée et son « trottoir », oignons confits, filets d'anchois en diagonale, une olive à chaque anchois, thym
 const pissaArt = (() => {
-  const X0 = 30, Y0 = 30, W = 140, H = 90, pas = 35, run = 52;
+  const X0 = 30, Y0 = 30, W = 140, H = 90;
+  // filets d'anchois posés en diagonale, parallèles, une olive à chaque anchois (pas de croisillons)
   let anch = "", oliv = "";
-  for (let k = -2; k < 6; k++) {
-    const a = X0 - 12 + pas * k, b = X0 + 23 + pas * k;
-    anch += `<path d="M${a} ${Y0 - 2} Q${a + run * 0.42} ${Y0 + H * 0.5 - 5} ${a + run} ${Y0 + H + 2}"/><path d="M${b + run} ${Y0 - 2} Q${b + run * 0.58} ${Y0 + H * 0.5 - 5} ${b} ${Y0 + H + 2}"/>`;
-  }
-  for (let k = -2; k < 6; k++) for (const t of [0.17, 0.5, 0.83]) {
-    const dec = t === 0.5 ? 0 : pas / 2, x = X0 + 5.5 + pas * k + dec + 17.5, y = Y0 + H * t;
-    if (x > X0 + 9 && x < X0 + W - 9) oliv += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cx=".8" cy="1.4" rx="6.2" ry="5.6" fill="#00000026"/><ellipse rx="6" ry="5.4" fill="#1d1a1c"/><ellipse rx="2.1" ry="1.7" fill="#3b3336"/><ellipse cx="-2.4" cy="-2.2" rx="1.7" ry="1" fill="#ffffff55" transform="rotate(-30 -2.4 -2.2)"/></g>`;
-  }
+  const filet = `<path d="M-16 0 Q-8 -4.2 5 -3 Q14 -1.6 17 0 Q14 1.8 5 3 Q-8 4.2 -16 0 Z"/>`;
+  [[46, 0, 5], [75, 15, 4], [104, 0, 5]].forEach(([y, dec, n]) => { for (let k = 0; k < n; k++) {
+    const x = X0 + 14 + dec + 27 * k;
+    anch += `<g transform="translate(${x} ${y}) rotate(-38)"><g transform="translate(.8 1.6)" fill="#00000022">${filet}</g><g fill="#8a4f3a">${filet}</g><path d="M-13 0 Q-2 -1.6 14 0" fill="none" stroke="#c08f7a" stroke-width="1.1" stroke-linecap="round"/><path d="M-9 1.9 Q0 2.6 9 1.6" fill="none" stroke="#6b3a2a" stroke-width=".7" stroke-linecap="round" opacity=".7"/></g>`;
+    oliv += `<g transform="translate(${x + 9.5} ${y + 7.5})"><ellipse cx=".8" cy="1.4" rx="5.4" ry="4.9" fill="#00000026"/><ellipse rx="5.2" ry="4.7" fill="#1d1a1c"/><ellipse rx="1.8" ry="1.5" fill="#3b3336"/><ellipse cx="-2.1" cy="-1.9" rx="1.5" ry=".9" fill="#ffffff55" transform="rotate(-30 -2.1 -1.9)"/></g>`;
+  } });
   return `<defs><clipPath id="pz"><rect x="${X0}" y="${Y0}" width="${W}" height="${H}" rx="9"/></clipPath></defs>
   <path d="M10 22 L186 14 L194 132 L16 140 Z" fill="#fbf6ea" stroke="#e3d7bb" stroke-width="1.2"/>
   <rect x="18" y="20" width="164" height="112" rx="17" fill="#00000018" transform="translate(1.5 3)"/>
@@ -497,7 +496,7 @@ const pissaArt = (() => {
   <g clip-path="url(#pz)">
     <g fill="none" stroke-linecap="round"><g stroke="#e0aa55" stroke-width="2.6" opacity=".9"><path d="M28 44 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M28 66 q12 8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M28 88 q12 -8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/><path d="M28 108 q12 8 24 0 t24 0 t24 0 t24 0 t24 0 t24 0"/></g>
     <g stroke="#a86c22" stroke-width="1.6" opacity=".7"><path d="M34 55 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M30 77 q10 6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/><path d="M36 99 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"/></g></g>
-    <g fill="none" stroke-linecap="round"><g stroke="#00000022" stroke-width="6.4" transform="translate(.8 1.6)">${anch}</g><g stroke="#7b4634" stroke-width="5.6">${anch}</g><g stroke="#b9826c" stroke-width="1.5" opacity=".9">${anch}</g></g>
+    ${anch}
     ${oliv}
     <g fill="#5f7f33"><ellipse cx="52" cy="50" rx="3.2" ry="1.2" transform="rotate(-35 52 50)"/><ellipse cx="55.5" cy="52" rx="3.2" ry="1.2" transform="rotate(25 55.5 52)"/><ellipse cx="121" cy="103" rx="3.2" ry="1.2" transform="rotate(40 121 103)"/><ellipse cx="124" cy="100.4" rx="3.2" ry="1.2" transform="rotate(-20 124 100.4)"/><ellipse cx="148" cy="47" rx="3.2" ry="1.2" transform="rotate(15 148 47)"/><ellipse cx="86" cy="106" rx="3.2" ry="1.2" transform="rotate(-50 86 106)"/><ellipse cx="100" cy="42" rx="3.2" ry="1.2" transform="rotate(60 100 42)"/></g>
   </g>
@@ -582,15 +581,17 @@ const besoinP = (titre, pictos, items, note, cols = 1) => `<div style="backgroun
 const rond = (contenu, d, fond = "#fbf6ea", bord = `.3mm solid ${K.navy}33`) => `<div style="width:${d}mm;height:${d}mm;border-radius:50%;background:${fond};border:${bord};display:flex;align-items:center;justify-content:center;flex:none">${contenu}</div>`;
 const pilule = (txt, fond, pt = 10) => `<span style="display:inline-block;background:${fond};color:${K.cream};font-size:${pt}pt;letter-spacing:${pt * 0.3}pt;padding:1.6mm 5mm 1.5mm;border-radius:99mm;white-space:nowrap">${txt}</span>`;
 const TEMPS = [["pot", "IL VOUS FAUT"], ["pate", "PRÉPARATION"], ["faconnage", "FAÇONNAGE"], ["minuteur", "CUISSON"], ["sortie", "DÉGUSTATION"]];
+// Couverture sans visuel : tout en typographie, comme l'étiquette
 const fP1 = () => `<section class="page">${bH("FAIT MAISON", 14)}
-  <div style="text-align:center;padding-top:12mm">
-    <div class="anton" style="font-size:54pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div>
-    <div class="anton" style="font-size:44pt;color:${K.ochre};line-height:1.08">DE MA’</div>
-    <div class="fr" style="font-size:16pt;color:${K.brun};margin-top:3mm">la box du petit Niçois</div>
-    <div style="display:flex;justify-content:center;margin-top:5mm">${pic("etalage", 92).replace('height="92mm"', 'height="69mm"')}</div>
-    <div class="fr" style="font-size:14.5pt;color:${K.brun};line-height:1.4;margin-top:1mm">à préparer à la maison, à partager entre amis…<br>ou simplement solo, pour se régaler</div>
-    <div style="margin-top:4.5mm">${tirets("SUIVEZ LES ÉTAPES", 11, 9)}</div>
-    <div class="anton" style="font-size:16pt;color:${K.navy};letter-spacing:.6pt;margin-top:2mm">UN RÉGAL ASSURÉ</div>
+  <div style="height:${210 - 30}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div class="anton" style="font-size:58pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div>
+    <div class="anton" style="font-size:48pt;color:${K.ochre};line-height:1.08">DE MA’</div>
+    <div class="fr" style="font-size:18pt;color:${K.brun};margin-top:5mm">la box du petit Niçois</div>
+    <div style="margin-top:4mm">${tirets("MADE IN VENCE", 11, 10)}</div>
+    <div style="width:18mm;height:1.2mm;background:${K.yellow};margin:13mm 0"></div>
+    <div class="fr" style="font-size:15pt;color:${K.brun};line-height:1.45">à préparer à la maison,<br>à partager entre amis…<br>ou simplement solo, pour se régaler</div>
+    <div style="margin-top:12mm">${tirets("SUIVEZ LES ÉTAPES", 11, 9)}</div>
+    <div class="anton" style="font-size:17pt;color:${K.navy};letter-spacing:.6pt;margin-top:2.4mm">UN RÉGAL ASSURÉ</div>
   </div>${bB(14)}</section>`;
 // Intérieur en 5 temps : gros chiffre, titre, filet jaune, lignes illustrées (pas de cadres)
 const sec = (n, titre, sous, contenu) => `<div style="display:grid;grid-template-columns:21mm minmax(0,1fr);column-gap:2mm;align-items:start">
