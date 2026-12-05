@@ -5,6 +5,9 @@
 @font-face { font-family: 'DejaVu Serif'; font-style: italic; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSerif-Italic.ttf') }
 @page { size: 70mm 84.59999032380968mm; margin: 0 }
 @page a4p { size: 210mm 297mm; margin: 0 }
+@page a5l { size: 210mm 148mm; margin: 0 }
+.a5l { page: a5l; width: 210mm; height: 148mm; position: relative; overflow: hidden; break-after: page; background: #f6efdd }
+.pan { width: 210mm; height: 148mm; position: relative; overflow: hidden; background: #f6efdd }
 @page a4l { size: 297mm 210mm; margin: 0 }
 .a4p { page: a4p; width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff }
 .a4l { page: a4l; width: 297mm; height: 210mm; position: relative; overflow: hidden; break-after: page; background: #fff; display: flex }
