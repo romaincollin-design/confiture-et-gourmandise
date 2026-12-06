@@ -108,6 +108,8 @@ const CSS = `
 @page { size: 148mm 210mm; margin: 0 }
 @page a4p { size: 210mm 297mm; margin: 0 }
 @page a5l { size: 210mm 148mm; margin: 0 }
+@page ancho { size: 40mm 15mm; margin: 0 }
+.ancho { page: ancho; width: 40mm; height: 15mm; overflow: hidden; break-after: page }
 .a5l { page: a5l; width: 210mm; height: 148mm; position: relative; overflow: hidden; break-after: page; background: #f6efdd }
 .pan { width: 210mm; height: 148mm; position: relative; overflow: hidden; background: #f6efdd }
 @page a4l { size: 297mm 210mm; margin: 0 }
@@ -648,6 +650,37 @@ const a5l = (h) => `<section class="a5l">${h}</section>`;
 // A4 portrait plié en deux par le milieu (pli en haut) : extérieur = dos (tête en bas) + devanture ; intérieur = recette
 const a4plie = (haut, bas, retourne) => `<section class="a4p"><div class="pan abs" style="left:0;top:0;height:148.5mm;${retourne ? "transform:rotate(180deg);" : ""}">${haut}</div><div class="pan abs" style="left:0;top:148.5mm;height:148.5mm">${bas}</div></section>`;
 
+/* ------------------- ANCHOIS DE PROFIL (pastille capuchon 40 x 15 mm, noir et blanc, trait enfantin) ------------------- */
+const ANCHOIS = `<svg viewBox="0 0 400 150" width="40mm" height="15mm" style="display:block">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 79 C52 55 112 45 196 47 C252 49 296 58 322 69 C300 82 258 95 198 99 C118 104 58 99 24 79 Z" stroke-width="6" fill="#fff"/>
+    <path d="M29 76 C60 57 116 49 194 51 C250 53 292 61 316 70" stroke-width="1.6"/>
+    <path d="M318 70 L368 34 C360 52 357 64 362 72 C356 82 360 96 371 108 Z" stroke-width="6" fill="#fff"/>
+    <path d="M330 69 L356 52 M332 72 L358 92" stroke-width="2.2"/>
+    <path d="M182 49 C188 36 196 28 208 24 C210 34 214 42 226 50" stroke-width="5" fill="#fff"/>
+    <path d="M196 40 L200 48 M206 33 L210 48" stroke-width="2"/>
+    <path d="M160 101 C164 110 170 116 180 118 C180 110 184 104 190 100" stroke-width="4.6" fill="#fff"/>
+    <path d="M262 92 C268 100 276 104 286 104 C284 98 286 92 292 87" stroke-width="4.2" fill="#fff"/>
+    <path d="M28 80 C44 84 60 86 78 86" stroke-width="4.6"/>
+    <path d="M94 55 C104 66 106 84 96 97" stroke-width="4.6"/>
+    <path d="M102 60 C109 69 110 81 104 91" stroke-width="2"/>
+    <circle cx="62" cy="68" r="11" stroke-width="4.6" fill="#fff"/>
+    <circle cx="64.5" cy="68.5" r="5" fill="#000" stroke="none"/>
+    <circle cx="66.5" cy="66" r="1.6" fill="#fff" stroke="none"/>
+    <path d="M118 73 C140 69 150 77 172 73 C194 69 206 77 228 73 C250 69 262 76 284 72 C296 70 304 71 312 70" stroke-width="3.2" stroke-dasharray="14 9"/>
+    <g fill="#000" stroke="none"><circle cx="140" cy="60" r="2.2"/><circle cx="165" cy="58" r="2.2"/><circle cx="240" cy="62" r="2.2"/><circle cx="152" cy="88" r="2.2"/><circle cx="218" cy="88" r="2.2"/><circle cx="268" cy="66" r="2"/></g>
+  </g>
+</svg>`;
+const anchoisSeul = () => `<section class="ancho" style="display:flex;align-items:center;justify-content:center;background:#fff">${ANCHOIS}</section>`;
+// Planche A4 : 4 colonnes x 16 rangées de pastilles 40 x 15 mm (64), trait de coupe gris
+const anchoisPlanche = () => {
+  const cols = 4, rows = 16, w = 40, h = 15, gx = 6, gy = 2.6;
+  const x0 = (210 - cols * w - (cols - 1) * gx) / 2, y0 = (297 - rows * h - (rows - 1) * gy) / 2;
+  let out = "";
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out += `<div class="abs" style="left:${x0 + c * (w + gx)}mm;top:${y0 + r * (h + gy)}mm;width:${w}mm;height:${h}mm;outline:.15mm dashed #aaa;border-radius:2mm">${ANCHOIS}</div>`;
+  return `<section class="a4p">${out}</section>`;
+};
+
 const guide = () => `<section class="page">
   ${bandeauHaut("PLAQUETTE D'IMPRESSION")}
   ${titreBloc("LES KITS", "DE MA’", "Pissaladière · Apéro Provence · Gourmandise", "FORMAT A5")}
@@ -674,6 +707,8 @@ const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charse
     "livret-pissaladiere-A5": ["Fascicule La Pissaladière de Ma' · 4 pages A5", [fP1(), fP2(), fP3(), fP4()]],
     "livret-pissaladiere-A4-plie": ["Fascicule La Pissaladière de Ma' · A4 plié en deux", [a4l(fP4(), fP1()), a4l(fP2(), fP3())]],
     "etiquettes-pot-70x50-A4": ["Étiquettes pot 70 x 50 · planche A4", [plancheA4(recto50), plancheA4(verso50)]],
+    "anchois-capuchon-40x15": ["Anchois · pastille capuchon 40 x 15 mm", [anchoisSeul()]],
+    "anchois-capuchon-planche-A4": ["Anchois · planche A4 de 64 pastilles 40 x 15 mm", [anchoisPlanche()]],
     "etiquettes-70x50-RECTO-A4": ["Étiquettes 70 x 50 · planche RECTO", [plancheA4(recto50)]],
     "etiquettes-70x50-VERSO-A4": ["Étiquettes 70 x 50 · planche VERSO", [plancheA4(verso50)]],
     "kit-apero-provence": ["Kit Apéro Provence · A5", [dessus(KITS.apero), interieurIdees("apero")]],
