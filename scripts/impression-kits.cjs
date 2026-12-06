@@ -748,6 +748,30 @@ const colisA = () => `<section class="a5l" style="background:${K.cream}">
   </div>
 </section>`;
 
+// Proposition retenue : étiquette d'expédition, couleurs de la charte (bleu nuit, ocre)
+const enBleu = (h) => h.split(ROUGE).join(K.navy);
+const ligneA = (lib) => `<div style="display:grid;grid-template-columns:31mm minmax(0,1fr);align-items:end;column-gap:3mm"><span class="anton" style="font-size:12pt;color:${K.navy};letter-spacing:1.4pt">${lib}</span><span style="border-bottom:.35mm dotted ${K.navy};height:8mm"></span></div>`;
+const colisFinal = () => `<section class="a5l" style="background:${K.cream}">
+  <div style="height:11mm;background:${K.navy};display:flex;align-items:center;padding:0 9mm;color:${K.cream}"><span style="${TW};font-size:11pt;letter-spacing:.6pt">N° MA-06140-PISSA</span></div><div style="height:1.1mm;background:${K.yellow}"></div>
+  <div class="abs" style="left:10mm;top:19mm;width:118mm;display:grid;row-gap:3mm">${ligneA("EXPÉDITEUR")}${ligneA("DESTINATAIRE")}</div>
+  <div class="abs" style="left:10mm;top:46mm;width:136mm">
+    <div class="anton" style="font-size:12pt;color:${K.navy};letter-spacing:1.4pt">DESTINATION</div>
+    <div class="fr" style="font-size:30pt;color:${K.ochre};line-height:1.05;margin-top:.6mm">le goût de la Provence</div>
+  </div>
+  <div class="abs" style="left:10mm;top:70mm;width:136mm;border:.45mm solid ${K.navy};border-radius:2mm;background:#fbf6ea;padding:3mm 4.4mm">
+    <div style="display:flex;align-items:baseline;gap:3mm"><span class="anton" style="font-size:12pt;color:${K.navy};letter-spacing:1.4pt">TRANSPORTEUR</span><span class="anton" style="font-size:19pt;color:${K.navy}">LA PISSALADIÈRE <span style="color:${K.ochre}">DE MA’</span></span></div>
+    <div style="${TW};font-size:10pt;color:${K.ink};margin-top:1.4mm">Transporte le goût, les odeurs et la chaleur de la Provence.</div>
+  </div>
+  <div class="abs" style="left:10mm;top:99mm;width:88mm">
+    <div class="anton" style="font-size:12pt;color:${K.navy};letter-spacing:1.4pt">CONTENU</div>
+    <div style="${TW};font-size:10.4pt;line-height:1.45;margin-top:.8mm">Un petit carnet de voyage, de préparation pour un décollage vers le soleil azuréen.</div>
+    <div style="margin-top:3mm">${codeBarres(66, 11)}</div>
+  </div>
+  <div class="abs" style="right:10mm;top:16mm">${timbre(40, "f")}</div>
+  <div class="abs" style="right:38mm;top:38mm">${enBleu(oblit(30, "f", -13, false))}</div>
+  <div class="abs" style="right:10mm;top:105mm">${enBleu(cachet(["FRAGILE", "TRANSPORT DE GOÛT ET DE SAVEURS"], -6, 25))}</div>
+</section>`;
+
 // Proposition B : enveloppe « par avion »
 const liseré = (cote) => `<div class="abs" style="${cote};background:repeating-linear-gradient(45deg,${ROUGE} 0 6mm,${K.cream} 6mm 9mm,${K.navy} 9mm 15mm,${K.cream} 15mm 18mm)"></div>`;
 const colisB = () => `<section class="a5l" style="background:${K.cream}">
@@ -813,6 +837,7 @@ const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charse
     "etiquettes-pot-70x50-A4": ["Étiquettes pot 70 x 50 · planche A4", [plancheA4(recto50), plancheA4(verso50)]],
     "anchois-capuchon-40x15": ["Anchois · pastille capuchon 40 x 15 mm", [anchoisSeul()]],
     "anchois-capuchon-planche-A4": ["Anchois · planche A4 de 64 pastilles 40 x 15 mm", [anchoisPlanche()]],
+    "boite-colis-A5": ["Box La Pissaladière de Ma' · étiquette colis A5 horizontal", [colisFinal()]],
     "propositions-boite-colis-A5": ["Propositions box colis · A5 horizontal", [colisA(), colisB(), colisC()]],
     "etiquettes-70x50-RECTO-A4": ["Étiquettes 70 x 50 · planche RECTO", [plancheA4(recto50)]],
     "etiquettes-70x50-VERSO-A4": ["Étiquettes 70 x 50 · planche VERSO", [plancheA4(verso50)]],
