@@ -101,6 +101,7 @@ const KITS = {
 
 /* --------------------------------- CSS --------------------------------- */
 const CSS = `
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,900&family=Work+Sans:wght@400;600&display=swap');
 @font-face { font-family: 'DejaVu Sans'; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans.ttf') }
 @font-face { font-family: 'DejaVu Sans'; font-weight: bold; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') }
@@ -651,25 +652,31 @@ const a5l = (h) => `<section class="a5l">${h}</section>`;
 const a4plie = (haut, bas, retourne) => `<section class="a4p"><div class="pan abs" style="left:0;top:0;height:148.5mm;${retourne ? "transform:rotate(180deg);" : ""}">${haut}</div><div class="pan abs" style="left:0;top:148.5mm;height:148.5mm">${bas}</div></section>`;
 
 /* ------------------- ANCHOIS DE PROFIL (pastille capuchon 40 x 15 mm, noir et blanc, trait enfantin) ------------------- */
+const A_CORPS = "M24 79 C52 55 112 45 196 47 C252 49 296 58 322 69 C300 82 258 95 198 99 C118 104 58 99 24 79 Z";
+const A_QUEUE = "M318 70 L368 34 C360 52 357 64 362 72 C356 82 360 96 371 108 Z";
+const A_DORSALE = "M182 49 C188 36 196 28 208 24 C210 34 214 42 226 50 Z";
+const A_VENTRALE = "M160 101 C164 110 170 116 180 118 C180 110 184 104 190 100 Z";
+const A_ANALE = "M262 92 C268 100 276 104 286 104 C284 98 286 92 292 87 Z";
+const A_FORMES = [A_CORPS, A_QUEUE, A_DORSALE, A_VENTRALE, A_ANALE];
+const A_DETAILS = `<path d="M28 80 C44 84 60 86 78 86"/><path d="M94 55 C104 66 106 84 96 97"/><circle cx="62" cy="68" r="11"/>`;
 const ANCHOIS = `<svg viewBox="0 0 400 150" width="40mm" height="15mm" style="display:block">
+  <defs><clipPath id="anchoisInt">${A_FORMES.map((d) => `<path d="${d}"/>`).join("")}</clipPath></defs>
+  ${A_FORMES.map((d) => `<path d="${d}" fill="#fff"/>`).join("")}
+  <g clip-path="url(#anchoisInt)" fill="none" stroke="${K.ochre}" stroke-linecap="round" stroke-linejoin="round" opacity=".55" style="mix-blend-mode:multiply">
+    <g stroke-width="17" transform="translate(2.5 3)">${A_FORMES.map((d) => `<path d="${d}"/>`).join("")}</g>
+    <g stroke-width="10" transform="translate(2 2.5)">${A_DETAILS}</g>
+  </g>
   <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M24 79 C52 55 112 45 196 47 C252 49 296 58 322 69 C300 82 258 95 198 99 C118 104 58 99 24 79 Z" stroke-width="6" fill="#fff"/>
-    <path d="M29 76 C60 57 116 49 194 51 C250 53 292 61 316 70" stroke-width="1.6"/>
-    <path d="M318 70 L368 34 C360 52 357 64 362 72 C356 82 360 96 371 108 Z" stroke-width="6" fill="#fff"/>
     <path d="M330 69 L356 52 M332 72 L358 92" stroke-width="2.2"/>
-    <path d="M182 49 C188 36 196 28 208 24 C210 34 214 42 226 50" stroke-width="5" fill="#fff"/>
     <path d="M196 40 L200 48 M206 33 L210 48" stroke-width="2"/>
-    <path d="M160 101 C164 110 170 116 180 118 C180 110 184 104 190 100" stroke-width="4.6" fill="#fff"/>
-    <path d="M262 92 C268 100 276 104 286 104 C284 98 286 92 292 87" stroke-width="4.2" fill="#fff"/>
-    <path d="M28 80 C44 84 60 86 78 86" stroke-width="4.6"/>
-    <path d="M94 55 C104 66 106 84 96 97" stroke-width="4.6"/>
     <path d="M102 60 C109 69 110 81 104 91" stroke-width="2"/>
-    <circle cx="62" cy="68" r="11" stroke-width="4.6" fill="#fff"/>
+    <g stroke-width="4.6">${A_DETAILS}</g>
     <circle cx="64.5" cy="68.5" r="5" fill="#000" stroke="none"/>
     <circle cx="66.5" cy="66" r="1.6" fill="#fff" stroke="none"/>
     <path d="M118 73 C140 69 150 77 172 73 C194 69 206 77 228 73 C250 69 262 76 284 72 C296 70 304 71 312 70" stroke-width="3.2" stroke-dasharray="14 9"/>
     <g fill="#000" stroke="none"><circle cx="140" cy="60" r="2.2"/><circle cx="165" cy="58" r="2.2"/><circle cx="240" cy="62" r="2.2"/><circle cx="152" cy="88" r="2.2"/><circle cx="218" cy="88" r="2.2"/><circle cx="268" cy="66" r="2"/></g>
   </g>
+  <g fill="none" stroke="${K.navy}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${A_FORMES.map((d) => `<path d="${d}"/>`).join("")}</g>
 </svg>`;
 const anchoisSeul = () => `<section class="ancho" style="display:flex;align-items:center;justify-content:center;background:#fff">${ANCHOIS}</section>`;
 // Planche A4 : 4 colonnes x 16 rangées de pastilles 40 x 15 mm (64), trait de coupe gris
@@ -680,6 +687,103 @@ const anchoisPlanche = () => {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) out += `<div class="abs" style="left:${x0 + c * (w + gx)}mm;top:${y0 + r * (h + gy)}mm;width:${w}mm;height:${h}mm;outline:.15mm dashed #aaa;border-radius:2mm">${ANCHOIS}</div>`;
   return `<section class="a4p">${out}</section>`;
 };
+
+/* ------------------- PROPOSITIONS « COLIS » pour l'étiquette de box (A5 horizontal) ------------------- */
+const ROUGE = "#c4302b";
+const TW = "font-family:'Special Elite',monospace";
+// Timbre : bord dentelé, soleil, mer, « PROVENCE »
+const timbre = (w = 30, id = "t") => { const h = w * 1.2, r = 1.15; let dents = "";
+  for (let x = 2.3; x < w; x += 2.3) dents += `<circle cx="${x}" cy="0" r="${r}"/><circle cx="${x}" cy="${h}" r="${r}"/>`;
+  for (let y = 2.3; y < h; y += 2.3) dents += `<circle cx="0" cy="${y}" r="${r}"/><circle cx="${w}" cy="${y}" r="${r}"/>`;
+  return `<svg viewBox="-1 -1 ${w + 2} ${h + 2}" width="${w}mm" height="${h}mm" style="display:block;filter:drop-shadow(.3mm .4mm 0 #0002)">
+  <defs><mask id="m${id}"><rect x="0" y="0" width="${w}" height="${h}" fill="#fff"/><g fill="#000">${dents}</g></mask></defs>
+  <g mask="url(#m${id})"><rect width="${w}" height="${h}" fill="#fff"/></g>
+  <rect x="2.6" y="2.6" width="${w - 5.2}" height="${h - 5.2}" fill="${K.navy}"/>
+  <circle cx="${w / 2}" cy="${h * 0.42}" r="${w * 0.17}" fill="${K.yellow}"/>
+  <g stroke="${K.yellow}" stroke-width=".8" stroke-linecap="round">${[...Array(12)].map((_, k) => { const a = k * Math.PI / 6, c = w / 2, d = h * 0.42, r1 = w * 0.22, r2 = w * 0.29; return `<line x1="${c + r1 * Math.cos(a)}" y1="${d + r1 * Math.sin(a)}" x2="${c + r2 * Math.cos(a)}" y2="${d + r2 * Math.sin(a)}"/>`; }).join("")}</g>
+  <rect x="2.6" y="${h * 0.58}" width="${w - 5.2}" height="${h * 0.42 - 2.6}" fill="#1c516f"/>
+  <path d="M2.6 ${h * 0.64} q${w * 0.1} -2 ${w * 0.2} 0 t${w * 0.2} 0 t${w * 0.2} 0 t${w * 0.2} 0" stroke="${K.cream}" stroke-width=".6" fill="none"/>
+  <path d="M2.6 ${h * 0.7} q${w * 0.1} -2 ${w * 0.2} 0 t${w * 0.2} 0 t${w * 0.2} 0 t${w * 0.2} 0" stroke="${K.cream}" stroke-width=".6" fill="none" opacity=".7"/>
+  <text x="${w / 2}" y="${h * 0.86}" text-anchor="middle" font-family="Anton" font-size="${w * 0.17}" fill="${K.cream}" letter-spacing=".4">PROVENCE</text>
+  <text x="4" y="7.6" font-family="Anton" font-size="${w * 0.14}" fill="${K.cream}">06</text>
+  <text x="${w - 4}" y="7.6" text-anchor="end" font-family="Work Sans" font-size="${w * 0.07}" fill="${K.cream}" letter-spacing=".3">VENCE</text>
+  </svg>`; };
+// Tampon rond rouge (oblitération) + ondes
+const oblit = (d = 34, id = "o", rot = -12, ondes = true) => `<svg viewBox="0 0 ${ondes ? d * 2.2 : d} ${d}" width="${ondes ? d * 2.2 : d}mm" height="${d}mm" style="display:block;transform:rotate(${rot}deg);opacity:.86">
+  <defs><path id="c${id}" d="M${d / 2} ${d / 2} m-${d * 0.36} 0 a${d * 0.36} ${d * 0.36} 0 1 1 ${d * 0.72} 0 a${d * 0.36} ${d * 0.36} 0 1 1 -${d * 0.72} 0"/></defs>
+  <g fill="none" stroke="${ROUGE}"><circle cx="${d / 2}" cy="${d / 2}" r="${d * 0.47}" stroke-width="1.1"/><circle cx="${d / 2}" cy="${d / 2}" r="${d * 0.27}" stroke-width=".7"/></g>
+  <text font-family="Work Sans" font-weight="600" font-size="${d * 0.11}" letter-spacing="${d * 0.03}" fill="${ROUGE}"><textPath href="#c${id}">VENCE · ALPES-MARITIMES · 06140 ·</textPath></text>
+  <text x="${d / 2}" y="${d / 2 - 0.6}" text-anchor="middle" font-family="Anton" font-size="${d * 0.13}" fill="${ROUGE}">MADE IN</text>
+  <text x="${d / 2}" y="${d / 2 + d * 0.13}" text-anchor="middle" font-family="Anton" font-size="${d * 0.13}" fill="${ROUGE}">VENCE</text>
+  ${ondes ? `<g fill="none" stroke="${ROUGE}" stroke-width="1" stroke-linecap="round">${[0.3, 0.42, 0.54, 0.66].map((t) => `<path d="M${d * 0.98} ${d * t} q${d * 0.15} -${d * 0.06} ${d * 0.3} 0 t${d * 0.3} 0 t${d * 0.3} 0 t${d * 0.25} 0"/>`).join("")}</g>` : ""}
+</svg>`;
+// Tampon rectangulaire rouge
+const cachet = (lignes, rot = -7, pt = 13) => `<div style="display:inline-block;transform:rotate(${rot}deg);border:.9mm solid ${ROUGE};outline:.35mm solid ${ROUGE};outline-offset:.8mm;padding:1.4mm 3.4mm;color:${ROUGE};text-align:center;opacity:.88">${lignes.map((l, n) => `<div class="anton" style="font-size:${n ? pt * 0.62 : pt}pt;letter-spacing:${n ? 1.6 : 1}pt;line-height:1.15">${l}</div>`).join("")}</div>`;
+const codeBarres = (w = 58, h = 11) => { let x = 0, out = "", k = 7; while (x < w) { k = (k * 37 + 11) % 97; const b = 0.3 + (k % 4) * 0.28; out += `<rect x="${x.toFixed(2)}" width="${b.toFixed(2)}" height="${h}"/>`; x += b + 0.3 + ((k >> 2) % 3) * 0.3; } return `<svg viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm" style="display:block"><g fill="${K.ink}">${out}</g></svg>`; };
+const champ = (lib, n = 2, w = "100%") => `<div style="width:${w}"><div class="anton" style="font-size:10pt;color:${K.navy};letter-spacing:1.2pt">${lib}</div>${[...Array(n)].map(() => `<div style="border-bottom:.3mm dotted ${K.navy};height:7mm"></div>`).join("")}</div>`;
+const logoMa = (t1 = 30, t2 = 25) => `<div class="anton" style="font-size:${t1}pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div><div class="anton" style="font-size:${t2}pt;color:${K.ochre};line-height:1.05">DE MA’</div>`;
+const FONT_COLIS = "@import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');";
+
+// Proposition A : étiquette d'expédition
+const colisA = () => `<section class="a5l" style="background:${K.cream}">
+  <div style="height:12mm;background:${K.navy};display:flex;align-items:center;justify-content:space-between;padding:0 8mm;color:${K.cream}"><span style="font-size:9.5pt;letter-spacing:3pt">COLIS · FAIT MAISON</span><span style="${TW};font-size:10pt">N° MA-06140-PISSA</span></div><div style="height:1mm;background:${K.yellow}"></div>
+  <div style="display:grid;grid-template-columns:1fr 44mm;column-gap:6mm;padding:6mm 9mm 0">
+    <div style="display:grid;row-gap:4mm">
+      <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:6mm">${champ("EXPÉDITEUR")}${champ("DESTINATAIRE")}</div>
+      <div style="border:.4mm solid ${K.navy};border-radius:1.6mm;padding:2.6mm 4mm;background:#fbf6ea">
+        <div style="display:grid;grid-template-columns:30mm 1fr;row-gap:1.6mm;align-items:baseline">
+          <span class="anton" style="font-size:10pt;color:${K.navy};letter-spacing:1.2pt">DESTINATION</span><span class="fr" style="font-size:14pt;color:${K.ochre}">le goût de la Provence</span>
+          <span class="anton" style="font-size:10pt;color:${K.navy};letter-spacing:1.2pt">TRANSPORTEUR</span><span class="anton" style="font-size:13pt;color:${K.navy}">LA PISSALADIÈRE DE MA’</span>
+        </div>
+        <div style="${TW};font-size:8.6pt;color:${K.ink};margin-top:2mm;line-height:1.4">Transporte le goût, les odeurs et la chaleur de la Provence.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center">${timbre(30, "a")}</div>
+  </div>
+  <div class="abs" style="left:116mm;top:9mm">${oblit(30, "a", -14)}</div>
+  <div style="display:grid;grid-template-columns:1fr auto;column-gap:6mm;align-items:end;padding:4mm 9mm 0">
+    <div><div class="anton" style="font-size:10pt;color:${K.navy};letter-spacing:1.2pt">CONTENU</div><div style="${TW};font-size:9.4pt;line-height:1.45;margin-top:.8mm">Un petit carnet de voyage, de préparation pour un décollage vers le soleil azuréen.</div>
+      <div style="margin-top:2.4mm">${codeBarres()}</div></div>
+    ${cachet(["FRAGILE", "FAIT MAISON · À OUVRIR AVEC GOURMANDISE"], -6, 15)}
+  </div>
+</section>`;
+
+// Proposition B : enveloppe « par avion »
+const liseré = (cote) => `<div class="abs" style="${cote};background:repeating-linear-gradient(45deg,${ROUGE} 0 6mm,${K.cream} 6mm 9mm,${K.navy} 9mm 15mm,${K.cream} 15mm 18mm)"></div>`;
+const colisB = () => `<section class="a5l" style="background:${K.cream}">
+  ${liseré("left:0;right:0;top:0;height:5mm")}${liseré("left:0;right:0;bottom:0;height:5mm")}${liseré("left:0;top:0;bottom:0;width:5mm")}${liseré("right:0;top:0;bottom:0;width:5mm")}
+  <div class="abs" style="left:12mm;top:11mm">${logoMa(26, 21)}<div class="fr" style="font-size:11pt;color:${K.brun};margin-top:1mm">la box du petit Niçois</div></div>
+  <div class="abs" style="right:12mm;top:10mm">${timbre(28, "b")}</div>
+  <div class="abs" style="right:28mm;top:16mm">${oblit(27, "b", -10)}</div>
+  <div class="abs" style="left:12mm;top:44mm;background:${K.navy};color:${K.cream};padding:1.6mm 4mm;border-radius:1mm"><span class="anton" style="font-size:12pt;letter-spacing:1.6pt">PAR AVION</span> <span style="font-size:8pt;letter-spacing:1.6pt;margin-left:2mm">VERS LE SOLEIL AZURÉEN</span></div>
+  <div class="abs" style="left:12mm;top:58mm;width:70mm">${champ("DE LA PART DE", 2)}</div>
+  <div class="abs" style="left:96mm;top:58mm;width:100mm">${champ("POUR", 1)}<div style="margin-top:4mm"><div class="anton" style="font-size:10pt;color:${K.navy};letter-spacing:1.2pt">DESTINATION</div><div class="fr" style="font-size:17pt;color:${K.ochre};margin-top:.6mm">le goût de la Provence</div></div></div>
+  <div class="abs" style="left:12mm;bottom:12mm;width:110mm;${TW};font-size:9pt;line-height:1.45;color:${K.ink}">Acheminé par <b>La Pissaladière de Ma’</b>, qui transporte le goût, les odeurs et la chaleur de la Provence. À l'intérieur : votre carnet de voyage.</div>
+  <div class="abs" style="right:14mm;bottom:12mm">${cachet(["MADE IN VENCE", "06140 · CÔTE D'AZUR"], 5, 14)}</div>
+</section>`;
+
+// Proposition C : carte d'embarquement
+const colisC = () => `<section class="a5l" style="background:${K.cream}">
+  <div class="abs" style="left:7mm;right:7mm;top:9mm;bottom:9mm;background:#fbf6ea;border-radius:4mm;box-shadow:0 .6mm 0 #0002;display:grid;grid-template-columns:1fr 50mm;overflow:hidden">
+    <div style="position:relative">
+      <div style="height:13mm;background:${K.navy};display:flex;align-items:center;justify-content:space-between;padding:0 6mm;color:${K.cream}"><span class="anton" style="font-size:13pt;letter-spacing:1pt">CARTE D'EMBARQUEMENT</span><span style="font-size:8.6pt;letter-spacing:2.4pt">VOL MA’ 06</span></div><div style="height:1mm;background:${K.yellow}"></div>
+      <div style="display:grid;grid-template-columns:1fr 14mm 1fr;align-items:center;padding:4mm 6mm 0">
+        <div><div style="font-size:7pt;letter-spacing:2pt;color:${K.brun}">DÉPART</div><div class="anton" style="font-size:24pt;color:${K.navy};line-height:1">VENCE</div><div style="${TW};font-size:8pt">votre cuisine</div></div>
+        <svg viewBox="0 0 40 20" width="14mm" height="7mm"><path d="M2 12 H30" stroke="${K.ochre}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M28 6 L38 12 L28 18 L31 12 Z" fill="${K.ochre}"/></svg>
+        <div style="text-align:right"><div style="font-size:7pt;letter-spacing:2pt;color:${K.brun}">DESTINATION</div><div class="anton" style="font-size:16pt;color:${K.ochre};line-height:1.05">LE GOÛT DE<br>LA PROVENCE</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:6mm;padding:3mm 6mm 0">${champ("PASSAGER", 1)}${champ("OFFERT PAR", 1)}</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);column-gap:3mm;padding:4mm 6mm 0">${[["TRANSPORTEUR", "LA PISSA DE MA’"], ["PORTE", "180 °C"], ["DURÉE", "35 MIN"], ["SIÈGE", "À TABLE"]].map(([a, b]) => `<div><div style="font-size:6.6pt;letter-spacing:1.6pt;color:${K.brun}">${a}</div><div class="anton" style="font-size:11.5pt;color:${K.navy}">${b}</div></div>`).join("")}</div>
+      <div style="${TW};font-size:9.6pt;line-height:1.45;padding:4.4mm 6mm 0;color:${K.ink}">Le goût, les odeurs et la chaleur de la Provence. Carnet de voyage à bord pour un décollage vers le soleil azuréen.</div>
+    </div>
+    <div style="border-left:.6mm dashed ${K.brun}88;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6mm 3mm 5mm">
+      <div style="text-align:center">${logoMa(14, 12)}</div>
+      ${timbre(24, "c")}
+      <div>${codeBarres(40, 9)}</div>
+    </div>
+  </div>
+  <div class="abs" style="left:22mm;top:104mm">${cachet(["EMBARQUEMENT IMMÉDIAT", "MADE IN VENCE"], -6, 15)}</div>
+</section>`;
 
 const guide = () => `<section class="page">
   ${bandeauHaut("PLAQUETTE D'IMPRESSION")}
@@ -709,6 +813,7 @@ const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charse
     "etiquettes-pot-70x50-A4": ["Étiquettes pot 70 x 50 · planche A4", [plancheA4(recto50), plancheA4(verso50)]],
     "anchois-capuchon-40x15": ["Anchois · pastille capuchon 40 x 15 mm", [anchoisSeul()]],
     "anchois-capuchon-planche-A4": ["Anchois · planche A4 de 64 pastilles 40 x 15 mm", [anchoisPlanche()]],
+    "propositions-boite-colis-A5": ["Propositions box colis · A5 horizontal", [colisA(), colisB(), colisC()]],
     "etiquettes-70x50-RECTO-A4": ["Étiquettes 70 x 50 · planche RECTO", [plancheA4(recto50)]],
     "etiquettes-70x50-VERSO-A4": ["Étiquettes 70 x 50 · planche VERSO", [plancheA4(verso50)]],
     "kit-apero-provence": ["Kit Apéro Provence · A5", [dessus(KITS.apero), interieurIdees("apero")]],
