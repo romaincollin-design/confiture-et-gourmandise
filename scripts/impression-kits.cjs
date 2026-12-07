@@ -356,11 +356,11 @@ const pageCartes = () => `<section class="page blanc"><div class="abs" style="le
  * Même étiquette que l'originale (mêmes polices, couleurs, textes), passée de 42,3 à 50 mm de haut :
  * le bandeau garde sa hauteur, les lignes sont réparties sur la hauteur gagnée.
  * Recto : « LOT » à remplir à la main (à la place de la date), poids à la main dans l'encart jaune.  */
-const H50 = 50 * MM;
+const H50 = 51 * MM; // étiquette de la planche : 70 x 51 mm
 const Y = (y) => 20.126 + (y - 20.126) * (H50 - 20.126) / (LH - 20.126);
 function recto50() {
   const cx = LW / 2, r = KITS.pissa;
-  return `<svg viewBox="0 0 ${LW} ${H50}" width="70mm" height="50mm" style="display:block">
+  return `<svg viewBox="0 0 ${LW} ${H50}" width="70mm" height="51mm" style="display:block">
   <rect width="${LW}" height="${H50}" fill="${K.cream}"/>
   <rect width="${LW}" height="18.70866" fill="${K.navy}"/>
   <rect y="18.70866" width="${LW}" height="1.417323" fill="${K.yellow}"/>
@@ -393,10 +393,10 @@ function verso50() {
 </div>`;
 }
 // Planche A4 : 3 colonnes bord à bord (3 x 70 = 210 mm), 5 rangées de 50 mm, marges haut et bas égales
-const HAUT_A4 = 21.5, PAS_A4 = (297 - 2 * HAUT_A4) / 5; // planche prédécoupée 3 x 5 : marges haut et bas 21,5 mm, pas de 50,8 mm
+const HAUT_A4 = 21, PAS_A4 = 51; // planche prédécoupée 3 x 5 : marges haut et bas 21 mm, étiquettes 70 x 51 mm (21 + 5 x 51 + 21 = 297)
 const plancheA4 = (cellule) => {
   let out = "";
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) out += `<div class="abs" style="left:${c * 70}mm;top:${HAUT_A4 + r * PAS_A4}mm;width:70mm;height:${PAS_A4 + 0.05}mm;overflow:hidden;background:${K.cream}">${cellule()}</div>`;
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) out += `<div class="abs" style="left:${c * 70}mm;top:${HAUT_A4 + r * PAS_A4}mm;width:70mm;height:${PAS_A4}mm;overflow:hidden;background:${K.cream}">${cellule()}</div>`;
   return `<section class="a4p">${out}</section>`;
 };
 
@@ -517,7 +517,7 @@ const panBoite = () => `${bH("FAIT MAISON", 16)}
   <div style="text-align:center;padding-top:11mm">
     <div class="anton" style="font-size:76pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div>
     <div class="anton" style="font-size:62pt;color:${K.ochre};line-height:1.08">DE MA’</div>
-    <div class="fr" style="font-size:25pt;color:${K.brun};margin-top:5mm">la box du petit Niçois</div>
+    <div class="fr" style="font-size:25pt;color:${K.brun};margin-top:5mm">petit kit de cuisine</div>
     <div style="margin-top:4.5mm">${tirets("MADE IN VENCE", 15, 16)}</div>
   </div>
   ${bB(16)}`;
@@ -589,7 +589,7 @@ const fP1 = () => `<section class="page">${bH("FAIT MAISON", 14)}
   <div style="height:${210 - 30}mm;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
     <div class="anton" style="font-size:58pt;color:${K.navy};line-height:1">LA PISSALADIÈRE</div>
     <div class="anton" style="font-size:48pt;color:${K.ochre};line-height:1.08">DE MA’</div>
-    <div class="fr" style="font-size:18pt;color:${K.brun};margin-top:5mm">la box du petit Niçois</div>
+    <div class="fr" style="font-size:18pt;color:${K.brun};margin-top:5mm">petit kit de cuisine</div>
     <div style="margin-top:4mm">${tirets("MADE IN VENCE", 11, 10)}</div>
     <div style="width:18mm;height:1.2mm;background:${K.yellow};margin:13mm 0"></div>
     <div class="fr" style="font-size:15pt;color:${K.brun};line-height:1.45">à préparer à la maison,<br>à partager entre amis…<br>ou simplement solo, pour se régaler</div>
@@ -776,7 +776,7 @@ const colisFinal = () => `<section class="a5l" style="background:${K.cream}">
 const liseré = (cote) => `<div class="abs" style="${cote};background:repeating-linear-gradient(45deg,${ROUGE} 0 6mm,${K.cream} 6mm 9mm,${K.navy} 9mm 15mm,${K.cream} 15mm 18mm)"></div>`;
 const colisB = () => `<section class="a5l" style="background:${K.cream}">
   ${liseré("left:0;right:0;top:0;height:5mm")}${liseré("left:0;right:0;bottom:0;height:5mm")}${liseré("left:0;top:0;bottom:0;width:5mm")}${liseré("right:0;top:0;bottom:0;width:5mm")}
-  <div class="abs" style="left:12mm;top:11mm">${logoMa(26, 21)}<div class="fr" style="font-size:11pt;color:${K.brun};margin-top:1mm">la box du petit Niçois</div></div>
+  <div class="abs" style="left:12mm;top:11mm">${logoMa(26, 21)}<div class="fr" style="font-size:11pt;color:${K.brun};margin-top:1mm">petit kit de cuisine</div></div>
   <div class="abs" style="right:12mm;top:10mm">${timbre(28, "b")}</div>
   <div class="abs" style="right:28mm;top:16mm">${oblit(27, "b", -10)}</div>
   <div class="abs" style="left:12mm;top:44mm;background:${K.navy};color:${K.cream};padding:1.6mm 4mm;border-radius:1mm"><span class="anton" style="font-size:12pt;letter-spacing:1.6pt">PAR AVION</span> <span style="font-size:8pt;letter-spacing:1.6pt;margin-left:2mm">VERS LE SOLEIL AZURÉEN</span></div>
@@ -809,6 +809,91 @@ const colisC = () => `<section class="a5l" style="background:${K.cream}">
   <div class="abs" style="left:22mm;top:104mm">${cachet(["EMBARQUEMENT IMMÉDIAT", "MADE IN VENCE"], -6, 15)}</div>
 </section>`;
 
+/* ------------------- PAGE DE CALAGE : contours des 15 étiquettes, à imprimer sur papier normal ------------------- */
+const plancheCalage = () => {
+  let out = "";
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) out += `<div class="abs" style="left:${c * 70}mm;top:${HAUT_A4 + r * PAS_A4}mm;width:70mm;height:${PAS_A4}mm;box-sizing:border-box;border:.2mm solid #000;display:flex;align-items:center;justify-content:center;font-family:'DejaVu Sans';font-size:7pt;color:#555">70 × 51 mm</div>`;
+  return `<section class="a4p">${out}<div class="abs dv" style="left:0;right:0;top:6mm;text-align:center;font-size:8pt;color:#333">PAGE DE CALAGE · imprimer à 100 % sur papier normal, poser sur la planche prédécoupée à contre-jour : les traits doivent tomber sur les découpes.</div><div class="abs dv" style="left:0;right:0;top:${HAUT_A4 - 1}mm;border-top:.2mm dashed #c00"></div><div class="abs dv" style="left:0;right:0;top:${297 - HAUT_A4}mm;border-top:.2mm dashed #c00"></div></section>`;
+};
+
+/* ------------------- A4 COUPÉ EN DEUX : deux A5 horizontaux l'un sous l'autre ------------------- */
+const versPan = (sec, top) => sec.trim().replace(/^<section class="a5l"(?: style="([^"]*)")?>/, (m, st) => `<div class="pan abs" style="left:0;top:${top}mm;height:148.5mm;${st || ""}">`).replace(/<\/section>$/, "</div>");
+const a4deux = (a, b) => `<section class="a4p">${versPan(a, 0)}${versPan(b, 148.5)}<div class="abs" style="left:0;right:0;top:148.5mm;border-top:.25mm dashed #888"></div></section>`;
+
+/* ------------------- CARNET DE VOYAGE (les étapes, version voyage) ------------------- */
+const escale = (n) => `<div style="display:flex;justify-content:center"><div style="width:19mm;height:19mm;border-radius:50%;border:.7mm solid ${K.navy};outline:.3mm solid ${K.navy};outline-offset:.7mm;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg)"><span style="font-size:5.4pt;letter-spacing:1.4pt;color:${K.navy}">ESCALE</span><span class="anton" style="font-size:24pt;color:${K.ochre};line-height:1">${n}</span></div></div>`;
+const enVoyage = (h) => h
+  .replace(/<div class="anton" style="font-size:74pt;color:#c65a35;line-height:\.86;text-align:center">(\d)<\/div>/g, (m, n) => escale(n))
+  .replace("AVANT DE COMMENCER", "CARNET DE VOYAGE · PRÉPARATIFS").replace("À VOUS DE JOUER", "CARNET DE VOYAGE · EN ROUTE")
+  .replace("CE QU'IL VOUS FAUT", "LES BAGAGES")
+  .replace(/>LA CUISSON<\/span>(<span[^>]*>)ENVIRON 35 MINUTES/, ">LE DÉCOLLAGE</span>$1LA CUISSON · 35 MIN")
+  .replace(/>LA DÉGUSTATION<\/span>(<span[^>]*>)<\/span>/, ">L'ATTERRISSAGE</span>$1LA DÉGUSTATION</span>")
+  .replace(">PRÊT À VOUS RÉGALER<", ">BIENVENUE EN PROVENCE<");
+const cP1 = () => `<section class="page">${bH("CARNET DE VOYAGE", 14)}
+  <div style="text-align:center;padding-top:9mm">
+    <div style="font-size:9pt;letter-spacing:3pt;color:${K.ochre}">VOL MA’ 06</div>
+    <div class="anton" style="font-size:52pt;color:${K.navy};line-height:1;margin-top:2mm">LA PISSALADIÈRE</div>
+    <div class="anton" style="font-size:43pt;color:${K.ochre};line-height:1.08">DE MA’</div>
+    <div class="fr" style="font-size:16pt;color:${K.brun};margin-top:3mm">carnet de voyage vers le soleil azuréen</div>
+  </div>
+  <div class="abs" style="left:12mm;right:12mm;top:112mm;background:#fbf6ea;border:.45mm solid ${K.navy};border-radius:3mm;padding:5mm 6mm">
+    <div style="display:grid;grid-template-columns:1fr 12mm 1fr;align-items:center">
+      <div><div style="font-size:6.6pt;letter-spacing:2pt;color:${K.brun}">DÉPART</div><div class="anton" style="font-size:22pt;color:${K.navy};line-height:1">VENCE</div><div style="${TW};font-size:8.4pt">votre cuisine</div></div>
+      <svg viewBox="0 0 40 20" width="12mm" height="6mm"><path d="M2 10 H30" stroke="${K.ochre}" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M28 4 L38 10 L28 16 L31 10 Z" fill="${K.ochre}"/></svg>
+      <div style="text-align:right"><div style="font-size:6.6pt;letter-spacing:2pt;color:${K.brun}">DESTINATION</div><div class="anton" style="font-size:15pt;color:${K.ochre};line-height:1.05">LE GOÛT DE<br>LA PROVENCE</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);column-gap:3mm;margin-top:4mm;border-top:.3mm dashed ${K.navy}66;padding-top:3mm">${[["DÉCOLLAGE", "180 °C"], ["DURÉE DU VOL", "35 MIN"], ["SIÈGE", "À TABLE"]].map(([a, b]) => `<div><div style="font-size:6.2pt;letter-spacing:1.6pt;color:${K.brun}">${a}</div><div class="anton" style="font-size:13pt;color:${K.navy}">${b}</div></div>`).join("")}</div>
+  </div>
+  <div class="abs" style="right:9mm;top:90mm;transform:rotate(6deg)">${timbre(24, "cv")}</div>
+  <div class="abs" style="right:26mm;top:94mm">${enBleu(oblit(22, "cv", -12, false))}</div>
+  <div class="abs" style="left:0;right:0;top:170mm">${tirets("SUIVEZ LES ESCALES", 11, 10)}</div>
+  ${bB(14)}</section>`;
+const cP2 = () => enVoyage(fP2());
+const cP3 = () => enVoyage(fP3());
+const cP4 = () => fP4().replace('<div style="margin-top:6mm">', `<div class="abs" style="right:16mm;top:112mm">${enBleu(cachet(["BON VOYAGE", "MADE IN VENCE"], -8, 15))}</div><div style="margin-top:6mm">`);
+
+/* ------------------- BOX GOURMANDISE (sucrée) : pain d'épices, orangettes, caramels ------------------- */
+const SRC_APP = fs.readFileSync(path.join(ROOT, "app", "boutique-ui.js"), "utf8");
+function illu(k, col, mm) {
+  let b = SRC_APP.match(new RegExp('if \\(k === "' + k + '"\\) return wrap\\(<>([\\s\\S]*?)</>\\);'))[1];
+  if (k === "orange") b = b.replace(/\{\[0, 1, 2, 3, 4, 5\][\s\S]*?\/>\)\}/, [0, 1, 2, 3, 4, 5].map((i) => `<line x1="23" y1="26" x2="${23 + 12 * Math.cos((i * 60 - 90) * Math.PI / 180)}" y2="${26 + 12 * Math.sin((i * 60 - 90) * Math.PI / 180)}"/>`).join(""));
+  b = b.replace(/\{leaf\}/g, '<path d="M23 8 Q21 3 16 4 Q18 9 23 10 Z" fill="#6f8f3a"/>').replace(/(fill|stroke)=\{col\}/g, `$1="${col}"`).replace(/(fill|stroke)=\{hl\}/g, '$1="rgba(255,255,255,.30)"')
+    .replace(/strokeWidth/g, "stroke-width").replace(/strokeLinecap/g, "stroke-linecap").replace(/<\/?>/g, "");
+  return `<svg viewBox="0 0 46 46" width="${mm}mm" height="${mm}mm" style="display:block">${b}</svg>`;
+}
+const orangettesS = (mm) => `<svg viewBox="0 0 46 46" width="${mm}mm" height="${mm}mm" style="display:block"><g stroke-linecap="round" fill="none"><path d="M12 36 Q10 22 20 11" stroke="#4A2A18" stroke-width="6"/><path d="M12 36 Q11.4 31 12.6 26" stroke="#E07A1F" stroke-width="6"/><path d="M26 38 Q24 24 33 14" stroke="#4A2A18" stroke-width="6"/><path d="M26 38 Q25.4 33 26.6 28" stroke="#E07A1F" stroke-width="6"/><path d="M15 33 Q13.6 24 18.5 15" stroke="rgba(255,255,255,.25)" stroke-width="1.6"/></g></svg>`;
+const panBoiteSucree = () => `${bH("FAIT MAISON", 16)}
+  <div style="text-align:center;padding-top:11mm">
+    <div class="anton" style="font-size:72pt;color:${K.navy};line-height:1">LES GOURMANDISES</div>
+    <div class="anton" style="font-size:60pt;color:${K.ochre};line-height:1.08">DE MA’</div>
+    <div class="fr" style="font-size:24pt;color:${K.brun};margin-top:5mm">la box sucrée</div>
+    <div style="margin-top:4.5mm">${tirets("MADE IN VENCE", 15, 16)}</div>
+  </div>
+  ${bB(16)}`;
+const colisSucre = () => colisFinal()
+  .replace("N° MA-06140-PISSA", "N° MA-06140-GOURMAND")
+  .replace(">le goût de la Provence<", ">les douceurs de la Provence<")
+  .replace(/LA PISSALADIÈRE <span style="color:#c65a35">DE MA’<\/span>/, 'LES GOURMANDISES <span style="color:#c65a35">DE MA’</span>')
+  .replace("Transporte le goût, les odeurs et la chaleur de la Provence.", "Transportent le miel de nos montagnes et le soleil de nos vergers.")
+  .replace("Un petit carnet de voyage, de préparation pour un décollage vers le soleil azuréen.", "Un pain d'épices, des orangettes et des caramels, faits maison à Vence.");
+const produit = (svg, nom, txt) => `<div style="display:flex;flex-direction:column;align-items:center;text-align:center">
+  <div style="width:30mm;height:30mm;border-radius:50%;background:#fbf6ea;border:.4mm solid ${K.navy}33;display:flex;align-items:center;justify-content:center">${svg}</div>
+  <div class="anton" style="font-size:17pt;color:${K.navy};margin-top:3mm;letter-spacing:.4pt">${nom}</div>
+  <div style="width:12mm;height:1mm;background:${K.yellow};margin:1.6mm 0 2mm"></div>
+  <div class="fr" style="font-size:12pt;color:${K.brun};line-height:1.35">${txt}</div></div>`;
+const carteSucree = () => `<section class="a5l">${bH("DANS VOTRE BOX", 12)}
+  <div style="text-align:center;padding-top:5mm"><span class="anton" style="font-size:22pt;color:${K.navy}">LES GOURMANDISES </span><span class="anton" style="font-size:22pt;color:${K.ochre}">DE MA’</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);column-gap:8mm;padding:5mm 12mm 0">
+    ${produit(illu("loaf", "#8A5320", 29), "LE PAIN D'ÉPICES", "au miel local,<br>butiné dans nos montagnes")}
+    ${produit(orangettesS(27), "LES ORANGETTES", "avec des oranges du coin,<br>non traitées")}
+    ${produit(illu("caramel", "#9A5E1F", 29), "LES CARAMELS", "faits maison,<br>comme avant")}
+  </div>
+  <div class="abs" style="left:12mm;right:12mm;bottom:15mm;display:grid;grid-template-columns:1fr 20mm;column-gap:5mm;align-items:center">
+    <div style="font-family:'DejaVu Serif';font-style:italic;font-size:9.6pt;line-height:1.4">La cuisine, c'est avant tout l'envie de partager. <span style="color:${K.ochre}">Un petit goût du Sud à offrir ou à se garder</span> — un instant d'ici qu'on partage.<div class="dv" style="font-style:normal;font-weight:bold;font-size:8pt;color:${K.navy};margin-top:1.6mm">ASSOCIATION COMME AVANT <span style="font-weight:normal;color:${K.brun}">· Quartier de l'Ara — 06140 Vence — 06 13 54 52 24</span></div></div>
+    <div style="width:20mm;height:20mm">${QR}</div>
+  </div>
+  ${bB(10, "UN PETIT GOÛT DE PROVENCE")}</section>`;
+
 const guide = () => `<section class="page">
   ${bandeauHaut("PLAQUETTE D'IMPRESSION")}
   ${titreBloc("LES KITS", "DE MA’", "Pissaladière · Apéro Provence · Gourmandise", "FORMAT A5")}
@@ -837,10 +922,18 @@ const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charse
     "etiquettes-pot-70x50-A4": ["Étiquettes pot 70 x 50 · planche A4", [plancheA4(recto50), plancheA4(verso50)]],
     "anchois-capuchon-40x15": ["Anchois · pastille capuchon 40 x 15 mm", [anchoisSeul()]],
     "anchois-capuchon-planche-A4": ["Anchois · planche A4 de 64 pastilles 40 x 15 mm", [anchoisPlanche()]],
+    "etiquettes-70x51-CALAGE-A4": ["Étiquettes 70 x 51 · page de calage", [plancheCalage()]],
+    "boite-fait-maison-A4-coupe": ["Box Pissaladière · étiquette Fait maison x 2 (A4 à couper en deux)", [a4deux(a5l(panBoite()), a5l(panBoite()))]],
+    "boite-colis-A4-coupe": ["Box Pissaladière · étiquette colis x 2 (A4 à couper en deux)", [a4deux(colisFinal(), colisFinal())]],
+    "carnet-voyage-pissaladiere-A4-plie": ["Carnet de voyage La Pissaladière de Ma' · A4 plié", [a4l(cP4(), cP1()), a4l(cP2(), cP3())]],
+    "carnet-voyage-pissaladiere-A5": ["Carnet de voyage La Pissaladière de Ma' · pages A5", [cP1(), cP2(), cP3(), cP4()]],
+    "box-sucree-fait-maison-A4-coupe": ["Box sucrée · étiquette Fait maison x 2 (A4 à couper en deux)", [a4deux(a5l(panBoiteSucree()), a5l(panBoiteSucree()))]],
+    "box-sucree-colis-A4-coupe": ["Box sucrée · étiquette colis x 2 (A4 à couper en deux)", [a4deux(colisSucre(), colisSucre())]],
+    "box-sucree-carte-interieur-A4-coupe": ["Box sucrée · carte intérieur x 2 (A4 à couper en deux)", [a4deux(carteSucree(), carteSucree())]],
     "boite-colis-A5": ["Box La Pissaladière de Ma' · étiquette colis A5 horizontal", [colisFinal()]],
     "propositions-boite-colis-A5": ["Propositions box colis · A5 horizontal", [colisA(), colisB(), colisC()]],
-    "etiquettes-70x50-RECTO-A4": ["Étiquettes 70 x 50 · planche RECTO", [plancheA4(recto50)]],
-    "etiquettes-70x50-VERSO-A4": ["Étiquettes 70 x 50 · planche VERSO", [plancheA4(verso50)]],
+    "etiquettes-70x51-RECTO-A4": ["Étiquettes 70 x 51 · planche RECTO", [plancheA4(recto50)]],
+    "etiquettes-70x51-VERSO-A4": ["Étiquettes 70 x 51 · planche VERSO", [plancheA4(verso50)]],
     "kit-apero-provence": ["Kit Apéro Provence · A5", [dessus(KITS.apero), interieurIdees("apero")]],
     "kit-gourmandise": ["Kit Gourmandise · A5", [dessus(KITS.gourmandise), interieurIdees("gourmandise")]],
   };
