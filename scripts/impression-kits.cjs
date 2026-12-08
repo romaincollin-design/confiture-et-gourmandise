@@ -83,7 +83,7 @@ const KITS = {
     titre: "Kit Pissaladière",
     recto: { l1: "LA PISSALADIÈRE", l2: "DE MA’", ital: "en famille, entre amis, en amoureux… ou pour soi", tag: "À FAIRE À LA MAISON" },
     contenu: ["Pot d'oignons confits", "Petit pot d'anchois", "Olives", "Thym ou herbes de Provence"],
-    verso: { citation: CITATION_PISSA, ingredients: "<b>Dans la boîte :</b> un pot d'oignons confits aux anchois, un petit pot d'anchois, des olives, du thym ou des herbes de Provence.", consTitre: "Chez vous :", cons: "farine, sel, poivre, huile d'olive, huile de tournesol." },
+    verso: { citation: CITATION_PISSA, ingredients: "<b>Dans la boîte :</b> un pot d'oignons confits aux anchois, un petit pot d'anchois, des olives, du thym ou des herbes de Provence.", consTitre: "Chez vous :", cons: "farine, sel, poivre, huile d'olive, eau." },
   },
   apero: {
     titre: "Kit Apéro Provence",
@@ -408,7 +408,7 @@ const QTE = { farine: "", olive: "", tournesol: "", sel: "" };
 const q = (k, unite) => QTE[k] ? `${QTE[k]}${unite ? " " + unite : ""}` : `<span class="qte">___${unite ? " " + unite : ""}</span>`;
 const ETAPES_LIVRET = [
   ["Préchauffez le four", "Réglez le four à 180 °C. Le temps de faire la pâte, il sera monté en température."],
-  ["La pâte", `Dans le saladier, versez la farine (${q("farine", "g")}), l'huile d'olive (${q("olive")}), l'huile de tournesol (${q("tournesol")}) et le sel (${q("sel")}). Pour ceux qui le souhaitent, et c'est mon cas, un peu de poivre. Mélangez, malaxez avec vos mains propres. Une fois la boule homogène, laissez-la reposer.`],
+  ["La pâte", `Dans le saladier, versez la farine (<b>250&nbsp;g</b>), l'huile d'olive (<b>½&nbsp;verre, soit 88&nbsp;g</b>), l'eau (<b>½&nbsp;verre, soit 88&nbsp;g</b>) et le sel. Pour ceux qui le souhaitent, et c'est mon cas, un peu de poivre. Mélangez, malaxez avec vos mains propres. Une fois la boule homogène, laissez-la reposer.`],
   ["La plaque", "Prenez votre plaque et posez dessus le papier sulfurisé. Ouvrez votre pot d'oignons."],
   ["Le façonnage", "Prenez votre pâte et étalez-la sur la plaque, au rouleau ou avec les mains."],
   ["L'étalage", "Versez le pot d'oignons sur la pâte et étalez de manière homogène. Laissez une bordure d'environ 1,5 cm tout autour, si vous souhaitez avoir un beau « trottoir », comme on dit chez nous."],
@@ -439,7 +439,7 @@ const livret2 = () => `<section class="page">
   ${bandeauHaut("DE QUOI AVEZ-VOUS BESOIN ?")}
   <div style="margin:2mm 10mm 0">
     ${liste("LES USTENSILES", [["Un saladier", "pour faire la pâte"], ["Une plaque", "pour aller au four"], ["Un four", "pour y mettre la plaque"], ["Du papier sulfurisé", "pour poser la pâte dessus"], ["Un rouleau à pâtisserie", "avec les mains, c'est possible aussi"]])}
-    ${liste("DANS LE PLACARD", [["De la farine", ""], ["Du sel et du poivre", ""], ["De l'huile d'olive", ""], ["De l'huile de tournesol", ""]], "Théoriquement, on a tout ça à la maison.")}
+    ${liste("DANS LE PLACARD", [["De la farine", ""], ["Du sel et du poivre", ""], ["De l'huile d'olive", ""], ["De l'eau", ""]], "Théoriquement, on a tout ça à la maison.")}
     ${liste("DANS VOTRE BOÎTE", [["Le pot d'oignons confits", ""], ["Le petit pot d'anchois", ""], ["Les olives", ""], ["Le thym ou les herbes de Provence", ""]])}
     <div style="margin-top:3mm">${etape(0)}${etape(1)}</div>
   </div>
@@ -572,7 +572,7 @@ const carte = (i, large) => { const [t, d] = ETAPES_LIVRET[i]; const c = i % 2 ?
 const panInt1 = () => `${bH("DE QUOI AVEZ-VOUS BESOIN ?")}
   <div style="margin:5mm 8mm 0;display:grid;grid-template-columns:1.2fr 1fr 1fr;column-gap:3.4mm">
     ${besoin("LES USTENSILES", [pic("pate", 10), pic("faconnage", 10), pic("four", 10), pic("plaque", 10)], [["Un saladier", "pour faire la pâte"], ["Une plaque", "pour aller au four"], ["Un four", "pour y mettre la plaque"], ["Du papier sulfurisé", "pour la pâte"], ["Un rouleau à pâtisserie", "avec les mains, c'est possible aussi"]])}
-    ${besoin("DANS LE PLACARD", [ing("farine", 10), ing("sel", 10), ing("poivre", 10), ing("huile", 10)], [["De la farine", ""], ["Du sel et du poivre", ""], ["De l'huile d'olive", ""], ["De l'huile de tournesol", ""]], "Théoriquement, on a tout ça à la maison.")}
+    ${besoin("DANS LE PLACARD", [ing("farine", 10), ing("sel", 10), ing("poivre", 10), ing("huile", 10)], [["De la farine", ""], ["Du sel et du poivre", ""], ["De l'huile d'olive", ""], ["De l'eau", ""]], "Théoriquement, on a tout ça à la maison.")}
     ${besoin("DANS VOTRE BOÎTE", [pic("pot", 10), ing("anchois", 10), ing("olive", 10), ing("thym", 10)], [["Le pot d'oignons confits", ""], ["Le petit pot d'anchois", ""], ["Les olives", ""], ["Le thym ou les herbes de Provence", ""]], "Le reste se trouve dans votre boîte.")}
   </div>
   <div style="margin:4.5mm 8mm 0;display:grid;grid-template-columns:.8fr 1.2fr;column-gap:3.4mm;height:54mm">${carte(0, true)}${carte(1, true)}</div>`;
@@ -603,6 +603,8 @@ const sec = (n, titre, sous, contenu) => `<div style="display:grid;grid-template
   <div><div style="display:flex;align-items:baseline;gap:3mm"><span class="anton" style="font-size:22pt;color:${K.navy};letter-spacing:.4pt;line-height:1">${titre}</span><span style="font-size:7.4pt;letter-spacing:2.4pt;color:${K.ochre};white-space:nowrap">${sous}</span></div>
     <div style="width:16mm;height:1.1mm;background:${K.yellow};margin:1.6mm 0 3mm"></div>${contenu}</div></div>`;
 const ligne = (k, lead, txt, mm = 19) => `<div style="display:grid;grid-template-columns:${mm}mm minmax(0,1fr);column-gap:4mm;align-items:center;margin-bottom:3mm">${pic(k, mm)}<div class="dv" style="font-size:9.3pt;line-height:1.42"><b style="color:${K.navy}">${lead}</b> ${txt}</div></div>`;
+// verre d'eau (même style que les pictos d'ingrédients)
+const eauS = (mm) => `<svg viewBox="0 0 46 46" width="${mm}mm" height="${mm}mm" style="display:block"><path d="M13 9 H33 L30 40 Q29.6 42 27.6 42 H18.4 Q16.4 42 16 40 Z" fill="#EAF4F8" stroke="#9FC3D3" stroke-width="1.2"/><path d="M14.6 19 H31.4 L29.4 39.6 Q29.2 40.6 28 40.6 H18 Q16.8 40.6 16.6 39.6 Z" fill="#5FA8D3"/><path d="M14.6 19 q4.2 -2 8.4 0 t8.4 0" fill="#8CC3E3"/><rect x="18" y="22" width="2.4" height="14" rx="1.2" fill="rgba(255,255,255,.45)"/></svg>`;
 const tournesol = (mm) => ing("huile", mm).replace(/#C9A227/g, "#EBC74A").replace(/#6f8f3a/g, "#D99A1E");
 const colonne = (titre, items) => `<div style="background:#fbf6ea;border-radius:2.4mm;overflow:hidden;border:.3mm solid ${K.navy}22">
   <div class="anton" style="background:${K.navy};color:${K.cream};font-size:11.5pt;letter-spacing:.6pt;text-align:center;padding:1.7mm 0 1.5mm;border-bottom:.9mm solid ${K.yellow}">${titre}</div>
@@ -617,14 +619,14 @@ const fP2 = () => `<section class="page">${bH("AVANT DE COMMENCER", 11)}
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:3mm;margin:4mm 0 0 3mm">
         ${colonne("LES USTENSILES", [[pic("pate", 8), "Un saladier"], [pic("plaque", 8), "Une plaque et du papier sulfurisé"], [pic("four", 8), "Un four"], [pic("faconnage", 8), "Un rouleau, ou vos mains"]])}
-        ${colonne("DANS LE PLACARD", [[ing("farine", 8), "De la farine"], [ing("sel", 8), "Du sel et du poivre"], [ing("huile", 8), "De l'huile d'olive"], [tournesol(8), "De l'huile de tournesol"]])}
+        ${colonne("DANS LE PLACARD", [[ing("farine", 8), "De la farine"], [ing("sel", 8), "Du sel et du poivre"], [ing("huile", 8), "De l'huile d'olive"], [eauS(8), "De l'eau"]])}
         ${colonne("DANS VOTRE BOX", [[pic("pot", 8), "Le pot d'oignons confits"], [ing("anchois", 8), "Le petit pot d'anchois"], [ing("olive", 8), "Les olives"], [ing("thym", 8), "Le thym ou les herbes de Provence"]])}
       </div>
     </div>
     ${sep}
     ${sec(2, "LA PRÉPARATION", "LE FOUR · LA PÂTE", `
       ${ligne("four", "Préchauffez le four à 180 °C.", "Le temps de faire la pâte, il sera monté en température.", 22)}
-      ${ligne("pate", "La pâte.", `Dans le saladier, versez la farine (${q("farine", "g")}), l'huile d'olive (${q("olive")}), l'huile de tournesol (${q("tournesol")}) et le sel (${q("sel")}). Pour ceux qui le souhaitent, et c'est mon cas, un peu de poivre. Mélangez, malaxez avec vos mains propres. Une fois la boule homogène, laissez-la reposer.`, 22)}`)}
+      ${ligne("pate", "La pâte.", `Dans le saladier, versez la farine (<b>250&nbsp;g</b>), l'huile d'olive (<b>½&nbsp;verre, soit 88&nbsp;g</b>), l'eau (<b>½&nbsp;verre, soit 88&nbsp;g</b>) et le sel. Pour ceux qui le souhaitent, et c'est mon cas, un peu de poivre. Mélangez, malaxez avec vos mains propres. Une fois la boule homogène, laissez-la reposer.`, 22)}`)}
   </div>${bB(9, "MADE IN VENCE")}</section>`;
 const fP3 = () => `<section class="page">${bH("À VOUS DE JOUER", 11)}
   <div style="margin:4mm 9mm 0 6mm;height:180mm;display:flex;flex-direction:column;justify-content:space-evenly">
