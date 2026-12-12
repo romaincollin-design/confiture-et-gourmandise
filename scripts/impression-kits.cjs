@@ -102,7 +102,7 @@ const KITS = {
 /* --------------------------------- CSS --------------------------------- */
 const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,900&family=Work+Sans:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600;1,9..144,900&family=Work+Sans:wght@400;600;700&display=swap');
 @font-face { font-family: 'DejaVu Sans'; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans.ttf') }
 @font-face { font-family: 'DejaVu Sans'; font-weight: bold; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf') }
 @font-face { font-family: 'DejaVu Serif'; font-style: italic; src: url('https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSerif-Italic.ttf') }
@@ -900,6 +900,23 @@ const carteSucree = () => `<section class="a5l">${bH("DANS VOTRE BOX", 12)}
   </div>
   ${bB(10, "UN PETIT GOÛT DE PROVENCE")}</section>`;
 
+/* ------------------- ÉTIQUETTE DE BOÎTE 210 x 99 mm (3 par A4), avec liseré ------------------- */
+const etiqBoite = (l1, l2, sous, t1 = 50, t2 = 42) => `<div style="position:relative;width:210mm;height:99mm;background:${K.cream};overflow:hidden">
+  <div class="abs" style="inset:3.5mm;border:1.4mm solid ${K.yellow};border-radius:2.4mm;overflow:hidden;display:grid;grid-template-rows:10mm .9mm 1fr .9mm 10mm">
+    <div style="background:${K.navy};display:flex;align-items:center;justify-content:center;gap:5mm;color:${K.cream}"><i style="width:12mm;border-top:.35mm solid ${K.cream}"></i><span style="font-size:10pt;font-weight:700;letter-spacing:4pt">FAIT MAISON</span><i style="width:12mm;border-top:.35mm solid ${K.cream}"></i></div>
+    <div style="background:${K.yellow}"></div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+      <div class="anton" style="font-size:${t1}pt;color:${K.navy};line-height:.98">${l1}</div>
+      <div class="anton" style="font-size:${t2}pt;color:${K.ochre};line-height:1.02;margin-top:.6mm">${l2}</div>
+      <div class="fr" style="font-size:17pt;font-weight:600;color:${K.brun};margin-top:3.2mm;line-height:1">${sous}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:4mm;color:${K.ochre};margin-top:3mm"><i style="width:14mm;border-top:.4mm solid ${K.ochre}"></i><span style="font-size:11pt;font-weight:700;letter-spacing:3.8pt">MADE IN VENCE</span><i style="width:14mm;border-top:.4mm solid ${K.ochre}"></i></div>
+    </div>
+    <div style="background:${K.yellow}"></div>
+    <div style="background:${K.navy};display:flex;align-items:center;justify-content:center"><span class="anton" style="font-size:16pt;letter-spacing:1.6pt;color:${K.cream};line-height:1">UN PETIT GOÛT DE PROVENCE</span></div>
+  </div>
+</div>`;
+const planche3 = (etiq) => `<section class="a4p">${[0, 1, 2].map((k) => `<div class="abs" style="left:0;top:${k * 99}mm">${etiq}</div>`).join("")}<div class="abs" style="left:0;right:0;top:99mm;border-top:.2mm dashed #999"></div><div class="abs" style="left:0;right:0;top:198mm;border-top:.2mm dashed #999"></div></section>`;
+
 const guide = () => `<section class="page">
   ${bandeauHaut("PLAQUETTE D'IMPRESSION")}
   ${titreBloc("LES KITS", "DE MA’", "Pissaladière · Apéro Provence · Gourmandise", "FORMAT A5")}
@@ -928,6 +945,8 @@ const doc = (titre, pages) => `<!doctype html><html lang="fr"><head><meta charse
     "etiquettes-pot-70x50-A4": ["Étiquettes pot 70 x 50 · planche A4", [plancheA4(recto50), plancheA4(verso50)]],
     "anchois-capuchon-40x15": ["Anchois · pastille capuchon 40 x 15 mm", [anchoisSeul()]],
     "anchois-capuchon-planche-A4": ["Anchois · planche A4 de 64 pastilles 40 x 15 mm", [anchoisPlanche()]],
+    "boite-pissaladiere-3-par-A4": ["Box Pissaladière · 3 étiquettes 210 x 99 mm par A4", [planche3(etiqBoite("LA PISSALADIÈRE", "DE MA’", "petit kit de cuisine"))]],
+    "box-sucree-3-par-A4": ["Box sucrée · 3 étiquettes 210 x 99 mm par A4", [bordeaux(planche3(etiqBoite("LES GOURMANDISES", "DE MA’", "la box sucrée", 48, 40)))]],
     "etiquettes-70x51-CALAGE-A4": ["Étiquettes 70 x 51 · page de calage", [plancheCalage()]],
     "boite-fait-maison-A4-coupe": ["Box Pissaladière · étiquette Fait maison x 2 (A4 à couper en deux)", [a4deux(a5l(panBoite()), a5l(panBoite()))]],
     "boite-colis-A4-coupe": ["Box Pissaladière · étiquette colis x 2 (A4 à couper en deux)", [a4deux(colisFinal(), colisFinal())]],
