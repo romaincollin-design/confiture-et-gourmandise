@@ -1,3 +1,4 @@
 # Journal (ajouter à la fin, une ligne par événement)
 - 24/11/2026 · PR #11 à #20 fusionnées : Aujourd'hui, Tableau de bord, Production, fiche fournée, Coffrets, CRM, Commandes, Stock, Nouveau produit, Caisse, menu latéral. Détail : `ARCHIVE-PASSATION.md`.
 - 25/11/2026 · Nouvelle organisation par sections (ce dossier). Ancien `CLAUDE.md` archivé dans `ARCHIVE-CLAUDE.md`.
+- 03/12/2026 · Kits imprimables A5 refaits d'après l'étiquette « La Pissaladière de Ma' » fournie par Romain (etiquettes-ma-recto-verso-08-08-26.pdf, 70 x 42,3 mm, reproduite à l'identique, contrôle image contre image) : dessus de boîte (recto + verso agrandis), mode préparatoire, étiquette de pot + languette, versos ; Apéro Provence et Gourmandise dans la même charte. `docs/impression/`, générateur `scripts/impression-kits.cjs`. Étapes de préparation et textes des kits Apéro/Gourmandise à valider par Romain.
