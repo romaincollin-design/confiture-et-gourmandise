@@ -723,21 +723,21 @@ function BoxCarousel({ products, onCommander }) {
   return (
     <div style={{ padding: "18px 0 4px 18px", textAlign: "left" }}>
       <div style={{ fontFamily: SCRIPT, fontSize: 24, color: C.jam }}>Nos box à offrir</div>
-      <div style={{ fontSize: 13.5, color: C.soft2, marginTop: 2 }}>Faites glisser →</div>
+      <div style={{ fontSize: 15, color: C.soft2, marginTop: 2 }}>Faites glisser →</div>
       <div className="ca-noscroll" onScroll={(e) => setIdx(Math.round(e.currentTarget.scrollLeft / 264))} style={{ display: "flex", gap: 12, overflowX: "auto", scrollSnapType: "x mandatory", marginTop: 10, padding: "0 18px 6px 0" }}>
         {boxes.map((b) => {
           const inf = boxInfo(b) || { desc: "", vis: [["coffret", C.caramel]] };
           const barre = inf.noel && kits.length === 2 ? kits[0].price + kits[1].price : 0;
           return (
             <div key={b.id} style={{ flex: "none", width: 252, scrollSnapAlign: "start", background: "#fff", borderRadius: 18, border: `1px solid ${inf.noel ? C.jam : C.line}`, overflow: "hidden", position: "relative" }}>
-              {inf.noel && <div style={{ position: "absolute", top: 10, left: 10, background: C.jam, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".08em", padding: "4px 9px", borderRadius: 99 }}>OFFRE DE NOËL</div>}
-              <div style={{ height: 104, background: inf.noel ? "#F3E2DF" : "#F4ECDB", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>{inf.vis.map(([k, col], i) => <Illu key={i} k={k} col={col} s={i ? 40 : 46} />)}</div>
+              {inf.noel && <div style={{ position: "absolute", top: 10, left: 10, background: C.jam, color: "#fff", fontSize: 12.5, fontWeight: 700, letterSpacing: ".08em", padding: "4px 9px", borderRadius: 99 }}>OFFRE DE NOËL</div>}
+              <div style={{ height: 104, background: inf.noel ? "#F3E2DF" : "#F4ECDB", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>{inf.vis.map(([k, col], i) => <Illu key={i} k={k} col={col} s={i ? 54 : 62} />)}</div>
               <div style={{ padding: "12px 14px 14px" }}>
                 <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam, lineHeight: 1.25 }}>{b.name}</div>
-                <div style={{ fontSize: 13.5, color: C.soft2, lineHeight: 1.4, marginTop: 3, minHeight: 38 }}>{inf.desc}</div>
+                <div style={{ fontSize: 15, color: C.soft2, lineHeight: 1.4, marginTop: 3, minHeight: 38 }}>{inf.desc}</div>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10 }}>
-                  <div><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(b.price)}</span>{barre > b.price && <span style={{ fontSize: 13, color: C.soft, textDecoration: "line-through", marginLeft: 6 }}>{eur(barre)}</span>}</div>
-                  <button onClick={() => onCommander(b.id)} className="ca-tap" style={{ border: "none", borderRadius: 13, padding: "10px 16px", fontSize: 14, fontWeight: 700, background: C.jam, color: "#fff", cursor: "pointer" }}>Commander</button>
+                  <div><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(b.price)}</span>{barre > b.price && <span style={{ fontSize: 14, color: C.soft2, textDecoration: "line-through", marginLeft: 6 }}>{eur(barre)}</span>}</div>
+                  <button onClick={() => onCommander(b.id)} className="ca-tap" style={{ border: "none", borderRadius: 13, padding: "10px 16px", fontSize: 15, fontWeight: 700, background: C.jam, color: "#fff", cursor: "pointer" }}>Commander</button>
                 </div>
               </div>
             </div>
@@ -753,9 +753,9 @@ function NoelVignette({ onCommander }) {
   return (
     <div style={{ margin: "4px 0 6px", borderRadius: 18, background: C.jam, color: "#fff", padding: "16px 16px 14px", position: "relative", overflow: "hidden", textAlign: "left" }}>
       <div style={{ position: "absolute", right: -6, bottom: -4, opacity: .95 }}><Illu k="loaf" col="#C98A4B" s={86} /></div>
-      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#F3D9A8" }}>Offre spéciale Noël</div>
+      <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#F3D9A8" }}>Offre spéciale Noël</div>
       <div style={{ fontFamily: SCRIPT, fontSize: 25, lineHeight: 1.25, marginTop: 4, maxWidth: 230 }}>Réservez vos pains d'épices</div>
-      <div style={{ fontSize: 14, lineHeight: 1.4, marginTop: 4, maxWidth: 220, opacity: .95 }}>Au miel de nos montagnes.</div>
+      <div style={{ fontSize: 15, lineHeight: 1.4, marginTop: 4, maxWidth: 220, opacity: .95 }}>Au miel de nos montagnes.</div>
       <button onClick={onCommander} className="ca-tap" style={{ marginTop: 12, border: "none", borderRadius: 13, padding: "11px 20px", background: "#fff", color: C.jam, fontWeight: 700, fontSize: 16, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}>Commander <ChevronRight size={16} /></button>
     </div>
   );
@@ -768,11 +768,11 @@ function Welcome({ setStep, setIntent, setShopFocus, products, add, profile, ret
   return (
     <div className="ca-anim">
       <div style={{ background: "#ECE1CC", borderBottom: `1px solid ${C.line}`, padding: "26px 24px 12px", textAlign: "center" }}>
-        <div style={{ width: 66, height: 66, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
-          <span style={{ fontFamily: SCRIPT, fontSize: 19, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.3px", transform: "translateY(-1px)" }}>C&amp;G</span>
+        <div style={{ width: 78, height: 78, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
+          <span style={{ fontFamily: SCRIPT, fontSize: 27, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.5px", transform: "translate(-2px, -3px)" }}>C&amp;G</span>
         </div>
-        <div style={{ fontSize: 12, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
-        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: C.soft2, marginTop: 6 }}>Bienvenue · Association artisanale</div>
+        <div style={{ fontSize: 13.5, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
+        <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft2, marginTop: 6 }}>Bienvenue · Association artisanale</div>
         <h1 style={{ fontFamily: SCRIPT, fontSize: 38, lineHeight: 1.22, margin: "8px 0 0", color: C.jam }}>{profile.name}</h1>
         <div style={{ fontFamily: SCRIPT, fontSize: 16.5, lineHeight: 1.3, color: C.ink, marginTop: 2, padding: "0 6px" }}>{profile.tag}</div>
         <Hero />
@@ -780,7 +780,7 @@ function Welcome({ setStep, setIntent, setShopFocus, products, add, profile, ret
       <div style={{ padding: "18px 24px 6px", textAlign: "center" }}>
         <p style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 22, lineHeight: 1.35, margin: "0 0 16px" }}>{profile.tagline}</p>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 6, marginBottom: 18 }}>
-          {["Circuit court", "Fait main", "Producteurs indépendants"].map((t) => (<span key={t} style={{ fontSize: 13, fontWeight: 600, color: C.jam, background: "#7A2B3314", padding: "6px 13px", borderRadius: 20 }}>{t}</span>))}
+          {["Circuit court", "Fait main", "Producteurs indépendants"].map((t) => (<span key={t} style={{ fontSize: 14, fontWeight: 600, color: C.jam, background: "#7A2B3314", padding: "6px 13px", borderRadius: 20 }}>{t}</span>))}
         </div>
         <NoelVignette onCommander={() => versFetes()} />
       </div>
@@ -789,9 +789,9 @@ function Welcome({ setStep, setIntent, setShopFocus, products, add, profile, ret
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, marginBottom: 18 }}>
           {steps.map(([n, l], i) => (
             <div key={n} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <span style={{ width: 21, height: 21, borderRadius: "50%", background: C.jam, color: "#fff", fontSize: 12, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{n}</span>
-              <span style={{ fontSize: 13, color: C.soft2, fontWeight: 600 }}>{l}</span>
-              {i < 2 && <ChevronRight size={13} color={C.soft} />}
+              <span style={{ width: 21, height: 21, borderRadius: "50%", background: C.jam, color: "#fff", fontSize: 13.5, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{n}</span>
+              <span style={{ fontSize: 14, color: C.soft2, fontWeight: 600 }}>{l}</span>
+              {i < 2 && <ChevronRight size={13} color={C.soft2} />}
             </div>
           ))}
         </div>
@@ -805,11 +805,11 @@ function Welcome({ setStep, setIntent, setShopFocus, products, add, profile, ret
         )}
         <WhatsAppBtn profile={profile} />
         <ShareBtn cust={cust} />
-        <button onClick={() => setStep("avis")} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+        <button onClick={() => setStep("avis")} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
           <Stars value={avg ? Math.round(avg) : 5} size={15} /> {reviews && reviews.length ? `${avg.toFixed(1)} · ${reviews.length} avis — donner le mien` : "Donner votre avis"}
         </button>
         <InstallBanner />
-        <button onClick={() => { if (returning && cust && cust.prenom) { setStep("contact"); } else { setIntent("contact"); setStep("coords"); } }} className="ca-tap" style={{ width: "100%", marginTop: 12, background: "transparent", border: "none", color: C.soft2, fontSize: 13.5, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textDecoration: "underline", textUnderlineOffset: 3 }}><Smartphone size={14} /> Enregistrer nos coordonnées</button>
+        <button onClick={() => { if (returning && cust && cust.prenom) { setStep("contact"); } else { setIntent("contact"); setStep("coords"); } }} className="ca-tap" style={{ width: "100%", marginTop: 12, background: "transparent", border: "none", color: C.soft2, fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textDecoration: "underline", textUnderlineOffset: 3 }}><Smartphone size={14} /> Enregistrer nos coordonnées</button>
       </div>
     </div>
   );
@@ -835,11 +835,11 @@ function Contact({ setStep, profile }) {
     <div className="ca-anim" style={{ padding: "6px 22px 28px" }}>
       <StepHead onBack={() => setStep("welcome")} title="Nos coordonnées" sub="Gardez le stand dans votre poche" />
       <div style={{ background: C.board, color: C.chalk, borderRadius: 16, padding: 22, textAlign: "center", marginBottom: 16 }}>
-        <div style={{ fontSize: 14, color: "#d8b46a" }}>✦ &nbsp; ✦ &nbsp; ✦</div>
+        <div style={{ fontSize: 15, color: "#d8b46a" }}>✦ &nbsp; ✦ &nbsp; ✦</div>
         <div style={{ fontFamily: SCRIPT, fontSize: 30, marginTop: 6 }}>{profile.name}</div>
-        <div style={{ fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", opacity: .75, marginBottom: 18, padding: "0 8px" }}>{profile.tag}</div>
+        <div style={{ fontSize: 13.5, letterSpacing: ".12em", textTransform: "uppercase", opacity: .75, marginBottom: 18, padding: "0 8px" }}>{profile.tag}</div>
         {[[Smartphone, profile.tel], [Mail, profile.email], [Globe, siteShort], [MapPin, "Sur le marché · livraison dans la semaine"]].map(([Ic, v], i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "center", fontSize: 14.5, padding: "6px 0" }}>
+          <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "center", fontSize: 15.5, padding: "6px 0" }}>
             <Ic size={16} color="#d8b46a" /> {v}
           </div>
         ))}
@@ -882,7 +882,7 @@ function Coords({ cust, setCust, setStep, upsertClient, intent, profile }) {
       <div style={{ textAlign: "center", marginBottom: 12 }}>
         <div style={{ maxWidth: 110, margin: "0 auto" }}><Hero /></div>
         <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: "6px 0 0", color: C.jam }}>Ravis de vous voir&nbsp;!</h2>
-        <p style={{ fontSize: 14, color: C.ink, lineHeight: 1.45, margin: "6px 10px 0", fontWeight: 500 }}>Laissez vos coordonnées : commandez et recevez nos fournées en avant-première.</p>
+        <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.45, margin: "6px 10px 0", fontWeight: 500 }}>Laissez vos coordonnées : commandez et recevez nos fournées en avant-première.</p>
       </div>
       <form autoComplete="on" onSubmit={(e) => { e.preventDefault(); valider(); }}>
         <input type="text" name="name" autoComplete="name" tabIndex={-1} aria-hidden="true" value={`${cust.prenom} ${cust.nom}`.trim()} onChange={(e) => { const parts = e.target.value.trim().split(/\s+/); setCust({ ...cust, prenom: parts[0] || "", nom: parts.slice(1).join(" ") }); }} style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }} />
@@ -895,12 +895,12 @@ function Coords({ cust, setCust, setStep, upsertClient, intent, profile }) {
             n'était joignable pour annoncer une fournée, et l'audience « Consentement » de Publimail restait vide.
             Case décochée au départ : un consentement précoché n'est pas valable. */}
         <button type="button" onClick={() => setOptin((v) => !v)} className="ca-tap" style={{ width: "100%", marginTop: 2, display: "flex", alignItems: "flex-start", gap: 10, background: optin ? "#7A2B330d" : C.cream, border: `1.5px solid ${optin ? C.jam : C.line}`, borderRadius: 13, padding: "12px 13px", cursor: "pointer", textAlign: "left" }}>
-          <span style={{ width: 22, height: 22, borderRadius: 7, border: `2px solid ${optin ? C.jam : C.soft}`, background: optin ? C.jam : "transparent", display: "grid", placeItems: "center", flexShrink: 0, marginTop: 1 }}>{optin && <Check size={14} color="#fff" />}</span>
-          <span style={{ fontSize: 13.5, color: C.ink, lineHeight: 1.45, fontWeight: 600 }}>Prévenez-moi des nouvelles fournées et des idées cadeaux<span style={{ display: "block", fontSize: 11.5, color: C.soft, fontWeight: 400, marginTop: 2 }}>Par WhatsApp ou SMS, un message par fournée. Désinscription sur simple demande.</span></span>
+          <span style={{ width: 22, height: 22, borderRadius: 7, border: `2px solid ${optin ? C.jam : C.soft2}`, background: optin ? C.jam : "transparent", display: "grid", placeItems: "center", flexShrink: 0, marginTop: 1 }}>{optin && <Check size={14} color="#fff" />}</span>
+          <span style={{ fontSize: 15, color: C.ink, lineHeight: 1.45, fontWeight: 600 }}>Prévenez-moi des nouvelles fournées et des idées cadeaux<span style={{ display: "block", fontSize: 12.5, color: C.soft2, fontWeight: 400, marginTop: 2 }}>Par WhatsApp ou SMS, un message par fournée. Désinscription sur simple demande.</span></span>
         </button>
         <button type="submit" className="ca-tap" style={{ width: "100%", marginTop: 12, background: C.jam, color: "#fff", border: "none", borderRadius: 13, padding: "16px 18px", fontWeight: 700, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, minHeight: 50 }}>{libelle}</button>
       </form>
-      <p style={{ fontSize: 11.5, color: C.soft, textAlign: "center", lineHeight: 1.5, margin: "12px 8px 0" }}><Lock size={12} style={{ verticalAlign: "-1px" }} /> Jamais partagées. Aucun email demandé.</p>
+      <p style={{ fontSize: 12.5, color: C.soft2, textAlign: "center", lineHeight: 1.5, margin: "12px 8px 0" }}><Lock size={12} style={{ verticalAlign: "-1px" }} /> Jamais partagées. Aucun email demandé.</p>
     </div>
   );
 }
@@ -910,7 +910,7 @@ function LeadDone({ setStep, resetClient, cust }) {
     <div className="ca-anim" style={{ padding: "32px 24px 34px", textAlign: "center" }}>
       <div style={{ width: 62, height: 62, borderRadius: 20, background: "#3F7A4B18", display: "grid", placeItems: "center", margin: "0 auto 14px" }}><Check size={30} color={C.ok} /></div>
       <h2 style={{ fontFamily: SCRIPT, fontSize: 26, margin: "0 0 6px", color: C.jam }}>Merci{cust?.prenom ? `, ${cust.prenom}` : ""} !</h2>
-      <p style={{ color: C.soft, fontSize: 14, margin: "0 0 22px", lineHeight: 1.55 }}>Vos coordonnées sont bien enregistrées. On vous préviendra de nos nouvelles fournées et de nos offres.</p>
+      <p style={{ color: C.soft2, fontSize: 15, margin: "0 0 22px", lineHeight: 1.55 }}>Vos coordonnées sont bien enregistrées. On vous préviendra de nos nouvelles fournées et de nos offres.</p>
       <BigBtn onClick={() => setStep("shop")}><ShoppingBag size={16} /> Voir nos saveurs</BigBtn>
       <GhostBtn onClick={() => setStep("contact")}><Smartphone size={16} /> Enregistrer nos coordonnées</GhostBtn>
       <button onClick={resetClient} className="ca-tap" style={{ ...backBtn(), margin: "16px auto 0" }}>Retour à l'accueil</button>
@@ -933,9 +933,9 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
       <div style={{ padding: "0 22px" }}>
         <button onClick={() => setStep("welcome")} className="ca-tap" style={backBtn()}><ChevronLeft size={16} /> Retour</button>
         <div style={{ textAlign: "center", margin: "4px 0 12px" }}>
-          <div style={{ fontSize: 12, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
+          <div style={{ fontSize: 13.5, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
           <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: "2px 0 0", color: C.jam }}>Nos Saveurs</h2>
-          <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft2 }}>choisissez une catégorie</div>
+          <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft2 }}>choisissez une catégorie</div>
         </div>
       </div>
       {cats.map((cat) => {
@@ -946,9 +946,9 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
             <button onClick={() => toggle(cat)} className="ca-tap" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 22px", background: isOpen ? "#7A2B3308" : "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
               <div>
                 <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{cat}</div>
-                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft2, marginTop: 2, lineHeight: 1.45 }}>{CAT_SUB[cat] || ""} · {items.length} produit{items.length > 1 ? "s" : ""}</div>
+                <div style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft2, marginTop: 2, lineHeight: 1.45 }}>{CAT_SUB[cat] || ""} · {items.length} produit{items.length > 1 ? "s" : ""}</div>
               </div>
-              <ChevronDown size={20} color={C.soft} style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
+              <ChevronDown size={20} color={C.soft2} style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
             </button>
             {isOpen && items.map((p) => {
               const q = cart[p.id] || 0; const out = p.stock === 0 && !p.soon; const bx = p.cat === "Coffrets" ? boxInfo(p) : null;
@@ -956,19 +956,19 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
                 <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 22px", borderTop: `1px solid ${C.line}`, opacity: p.soon ? .6 : 1 }}>
                   <div style={{ width: 46, height: 46, borderRadius: 11, background: C.cream, display: "grid", placeItems: "center", flexShrink: 0 }}>{bx ? <Illu k={bx.vis[0][0]} col={bx.vis[0][1]} s={40} /> : <Illu k={illuDe(p)} col={couleurDe(p)} />}</div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: 15.5 }}>{p.name}{bx && bx.noel && <span style={{ fontSize: 11, fontWeight: 700, background: C.jam, color: "#fff", padding: "2px 7px", borderRadius: 99, marginLeft: 6, verticalAlign: 2 }}>NOËL</span>}</div>
-                    {bx && <div style={{ fontSize: 13, color: C.soft2, lineHeight: 1.35, marginTop: 1 }}>{bx.desc}</div>}
-                    <div style={{ fontSize: 13, color: C.soft2 }}>
+                    <div style={{ fontWeight: 600, fontSize: 15.5 }}>{p.name}{bx && bx.noel && <span style={{ fontSize: 12.5, fontWeight: 700, background: C.jam, color: "#fff", padding: "2px 7px", borderRadius: 99, marginLeft: 6, verticalAlign: 2 }}>NOËL</span>}</div>
+                    {bx && <div style={{ fontSize: 14, color: C.soft2, lineHeight: 1.35, marginTop: 1 }}>{bx.desc}</div>}
+                    <div style={{ fontSize: 14, color: C.soft2 }}>
                       <span style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 15 }}>{eur(p.price)}</span>{bx ? "" : <> · {p.unit}</>}
                       {out && <span style={{ color: C.caramel, fontWeight: 600 }}> · sur commande</span>}
                     </div>
                   </div>
                   {p.soon ? <Pill>Bientôt</Pill> : q === 0 ? (
-                    <button onClick={() => add(p.id)} className="ca-tap" style={{ border: `1.5px solid ${out ? C.caramel : C.jam}`, background: out ? C.paper : C.jam, color: out ? C.caramel : "#fff", borderRadius: 10, padding: "9px 15px", fontSize: 13.5, fontWeight: 600, display: "flex", alignItems: "center", gap: 6, cursor: "pointer", flexShrink: 0 }}>{out ? <ShoppingBag size={15} /> : <Plus size={16} />} Ajouter</button>
+                    <button onClick={() => add(p.id)} className="ca-tap" style={{ border: `1.5px solid ${out ? C.caramel : C.jam}`, background: out ? C.paper : C.jam, color: out ? C.caramel : "#fff", borderRadius: 10, padding: "9px 15px", fontSize: 15, fontWeight: 600, display: "flex", alignItems: "center", gap: 6, cursor: "pointer", flexShrink: 0 }}>{out ? <ShoppingBag size={15} /> : <Plus size={16} />} Ajouter</button>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center", gap: 4, background: C.jam, borderRadius: 10, padding: 3, flexShrink: 0 }}>
                       <Sq onClick={() => sub1(p.id)}><Minus size={15} color="#fff" /></Sq>
-                      <span style={{ minWidth: 18, textAlign: "center", color: "#fff", fontWeight: 700, fontSize: 14 }}>{q}</span>
+                      <span style={{ minWidth: 18, textAlign: "center", color: "#fff", fontWeight: 700, fontSize: 15 }}>{q}</span>
                       <Sq onClick={() => add(p.id)}><Plus size={15} color="#fff" /></Sq>
                     </div>
                   )}
@@ -984,7 +984,7 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
       {count > 0 && (
         <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 60, display: "flex", justifyContent: "center", padding: "0 14px max(14px, env(safe-area-inset-bottom))", pointerEvents: "none" }}>
           <button onClick={() => setStep("cart")} className="ca-tap" style={{ pointerEvents: "auto", width: "100%", maxWidth: 432, background: C.board, color: C.chalk, border: "none", borderRadius: 14, padding: "14px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", boxShadow: "0 12px 30px -10px #16140faa" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: 9, fontWeight: 600, fontSize: 14 }}><ShoppingBag size={17} /> Mon panier · {count}</span>
+            <span style={{ display: "flex", alignItems: "center", gap: 9, fontWeight: 600, fontSize: 15 }}><ShoppingBag size={17} /> Mon panier · {count}</span>
             <span style={{ fontFamily: SCRIPT, fontSize: 17, color: "#e9c980" }}>{eur(total)}</span>
           </button>
         </div>
@@ -1001,20 +1001,20 @@ function Cart({ cartLines, add, sub1, sub, discount, total, promoInput, setPromo
       {cartLines.map((l) => (
         <div key={l.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "10px 0", borderBottom: `1px solid ${C.line}` }}>
           <div style={{ width: 38, height: 38, borderRadius: 9, background: C.cream, display: "grid", placeItems: "center", flexShrink: 0 }}><Illu k={illuDe(l)} col={couleurDe(l)} s={32} /></div>
-          <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontWeight: 600, fontSize: 13.5 }}>{l.name}</div><div style={{ fontSize: 12, color: C.soft }}>{eur(l.price)} · {l.unit}</div></div>
+          <div style={{ flex: 1, minWidth: 0 }}><div style={{ fontWeight: 600, fontSize: 15 }}>{l.name}</div><div style={{ fontSize: 13.5, color: C.soft2 }}>{eur(l.price)} · {l.unit}</div></div>
           <div style={{ display: "flex", alignItems: "center", gap: 4, border: `1px solid ${C.line}`, borderRadius: 9, padding: 2 }}>
             <Sq onClick={() => sub1(l.id)}><Minus size={14} color={C.ink} /></Sq>
-            <span style={{ minWidth: 16, textAlign: "center", fontWeight: 700, fontSize: 13 }}>{l.qty}</span>
+            <span style={{ minWidth: 16, textAlign: "center", fontWeight: 700, fontSize: 14 }}>{l.qty}</span>
             <Sq onClick={() => add(l.id)}><Plus size={14} color={C.ink} /></Sq>
           </div>
-          <div style={{ fontFamily: SCRIPT, fontSize: 14, color: C.jam, minWidth: 52, textAlign: "right" }}>{eur(l.price * l.qty)}</div>
+          <div style={{ fontFamily: SCRIPT, fontSize: 15, color: C.jam, minWidth: 52, textAlign: "right" }}>{eur(l.price * l.qty)}</div>
         </div>
       ))}
       <div style={{ display: "flex", gap: 8, margin: "16px 0 12px" }}>
         <input value={promoInput} onChange={(e) => setPromoInput(e.target.value)} placeholder="Code (ex. SAVEURS10)" style={{ ...inp(), flex: 1 }} />
-        <button onClick={tryPromo} className="ca-tap" style={{ border: `1px solid ${C.jam}`, background: "transparent", color: C.jam, borderRadius: 11, padding: "0 15px", fontWeight: 600, cursor: "pointer", fontSize: 13 }}>Appliquer</button>
+        <button onClick={tryPromo} className="ca-tap" style={{ border: `1px solid ${C.jam}`, background: "transparent", color: C.jam, borderRadius: 11, padding: "0 15px", fontWeight: 600, cursor: "pointer", fontSize: 14 }}>Appliquer</button>
       </div>
-      {applied && <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13, color: C.ok, fontWeight: 600, marginBottom: 10 }}><Check size={15} /> {applied.code} appliqué (−{applied.pct} %)</div>}
+      {applied && <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 14, color: C.ok, fontWeight: 600, marginBottom: 10 }}><Check size={15} /> {applied.code} appliqué (−{applied.pct} %)</div>}
       <Totals {...{ sub, discount, total }} />
       <div style={{ marginTop: 16 }}><BigBtn onClick={() => setStep("checkout")}>Finaliser <ChevronRight size={17} /></BigBtn></div>
     </div>
@@ -1034,24 +1034,24 @@ function Checkout({ pickupDay, setPickupDay, sub, discount, total, paymentEnable
     <div className="ca-anim" style={{ padding: "6px 22px 28px" }}>
       <StepHead onBack={() => setStep("cart")} title="Finaliser" sub="Jour de retrait & règlement" />
       <Section>Jour de retrait au marché</Section>
-      <div style={{ fontSize: 12.5, color: C.soft, margin: "0 0 10px" }}>Marché le <b style={{ color: C.ink }}>samedi et dimanche</b>. Touchez un jour :</div>
+      <div style={{ fontSize: 13.5, color: C.soft2, margin: "0 0 10px" }}>Marché le <b style={{ color: C.ink }}>samedi et dimanche</b>. Touchez un jour :</div>
       <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6, marginBottom: 8, WebkitOverflowScrolling: "touch" }}>
         {days.map((d) => { const lbl = fmt(d); const sel = pickupDay === lbl; return (
           <button key={lbl} onClick={() => setPickupDay(lbl)} className="ca-tap" style={{ flexShrink: 0, cursor: "pointer", borderRadius: 13, padding: "9px 4px", width: 64, textAlign: "center", border: `1.5px solid ${sel ? C.jam : C.line}`, background: sel ? C.jam : C.cream, color: sel ? "#fff" : C.ink, transition: "all .15s" }}>
-            <div style={{ fontSize: 10.5, textTransform: "uppercase", letterSpacing: ".06em", opacity: sel ? .85 : .55, fontWeight: 700 }}>{JJ[d.getDay()]}</div>
+            <div style={{ fontSize: 12.5, textTransform: "uppercase", letterSpacing: ".06em", opacity: sel ? .85 : .55, fontWeight: 700 }}>{JJ[d.getDay()]}</div>
             <div style={{ fontSize: 21, fontWeight: 700, lineHeight: 1.15, margin: "1px 0" }}>{d.getDate()}</div>
-            <div style={{ fontSize: 10.5, opacity: sel ? .85 : .55, fontWeight: 600 }}>{MM[d.getMonth()]}</div>
+            <div style={{ fontSize: 12.5, opacity: sel ? .85 : .55, fontWeight: 600 }}>{MM[d.getMonth()]}</div>
           </button>
         ); })}
       </div>
-      <div style={{ fontSize: 12.5, color: C.ink, marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
+      <div style={{ fontSize: 13.5, color: C.ink, marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
         <Check size={14} color={C.ok} /> Retrait le <b>{pickupDay || "—"}</b>
       </div>
       {!showCal ? (
-        <button onClick={() => setShowCal(true)} className="ca-tap" style={{ background: "transparent", border: "none", color: C.jam, fontSize: 12.5, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, padding: 0, marginBottom: 18, textDecoration: "underline", textUnderlineOffset: 3 }}><Calendar size={14} /> Choisir une autre date</button>
+        <button onClick={() => setShowCal(true)} className="ca-tap" style={{ background: "transparent", border: "none", color: C.jam, fontSize: 13.5, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, padding: 0, marginBottom: 18, textDecoration: "underline", textUnderlineOffset: 3 }}><Calendar size={14} /> Choisir une autre date</button>
       ) : (
         <label style={{ display: "block", marginBottom: 18 }}>
-          <span style={{ fontSize: 12, color: C.soft }}>Autre date</span>
+          <span style={{ fontSize: 13.5, color: C.soft2 }}>Autre date</span>
           <input type="date" autoFocus min={new Date().toISOString().slice(0, 10)} onChange={(e) => { if (e.target.value) { const d = new Date(e.target.value + "T12:00:00"); setPickupDay(fmt(d)); } }} style={{ ...inp(), marginTop: 5 }} />
         </label>
       )}
@@ -1061,15 +1061,15 @@ function Checkout({ pickupDay, setPickupDay, sub, discount, total, paymentEnable
           {[["cb", CreditCard, "Carte bancaire"], ["paypal", Mail, "PayPal"], ["lydia", Smartphone, "Lydia"]].map(([k, Ic, t]) => (
             <label key={k} className="ca-tap" style={{ display: "flex", alignItems: "center", gap: 11, padding: "12px 13px", borderRadius: 11, border: `1.5px solid ${pm === k ? C.jam : C.line}`, background: C.cream, marginBottom: 8, cursor: "pointer" }}>
               <input type="radio" checked={pm === k} onChange={() => setPm(k)} style={{ accentColor: C.jam }} />
-              <Ic size={16} color={C.jam} /> <span style={{ fontWeight: 600, fontSize: 14 }}>{t}</span>
+              <Ic size={16} color={C.jam} /> <span style={{ fontWeight: 600, fontSize: 15 }}>{t}</span>
             </label>
           ))}
-          <div style={{ fontSize: 11, color: C.soft }}>Module démo — branchement réel à la mise en production.</div>
+          <div style={{ fontSize: 12.5, color: C.soft2 }}>Module démo — branchement réel à la mise en production.</div>
         </div>
       ) : (
         <div style={{ borderRadius: 13, padding: 15, border: `1.5px dashed ${C.line}`, background: C.cream, marginBottom: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600, fontSize: 13.5, color: C.soft }}><Power size={15} /> Paiement en ligne — en veille</div>
-          <div style={{ fontSize: 12.5, color: C.soft, lineHeight: 1.5, marginTop: 6 }}>Vous réglez <b style={{ color: C.ink }}>à l'enlèvement</b> (espèces, Wero, carte…). Le paiement en ligne s'active en un clic côté Pro.</div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 600, fontSize: 15, color: C.soft2 }}><Power size={15} /> Paiement en ligne — en veille</div>
+          <div style={{ fontSize: 13.5, color: C.soft2, lineHeight: 1.5, marginTop: 6 }}>Vous réglez <b style={{ color: C.ink }}>à l'enlèvement</b> (espèces, Wero, carte…). Le paiement en ligne s'active en un clic côté Pro.</div>
         </div>
       )}
       <Totals {...{ sub, discount, total }} />
@@ -1100,36 +1100,36 @@ function Done({ lastOrder, resetClient, paymentEnabled, cust, profile, setStep }
     <div className="ca-anim" style={{ padding: "30px 22px 30px", textAlign: "center" }}>
       <div style={{ width: 58, height: 58, borderRadius: 18, background: "#3F7A4B18", display: "grid", placeItems: "center", margin: "0 auto 12px" }}><Check size={28} color={C.ok} /></div>
       <h2 style={{ fontFamily: SCRIPT, fontSize: 25, margin: "0 0 6px", color: C.jam }}>Votre commande est prête</h2>
-      <p style={{ color: C.soft, fontSize: 13.5, margin: "0 0 16px", lineHeight: 1.5 }}>Réf. <b style={{ color: C.ink }}>{o.id}</b> · envoyez-la au stand pour qu'on vous la prépare.</p>
+      <p style={{ color: C.soft2, fontSize: 15, margin: "0 0 16px", lineHeight: 1.5 }}>Réf. <b style={{ color: C.ink }}>{o.id}</b> · envoyez-la au stand pour qu'on vous la prépare.</p>
       <div style={{ background: C.cream, borderRadius: 14, padding: 16, textAlign: "left", border: `1px solid ${C.line}`, marginBottom: 18 }}>
         {o.lines.map((l) => (
-          <div key={l.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 13.5, padding: "4px 0" }}><span>{l.qty}× {l.name}</span><span style={{ fontFamily: SCRIPT, color: C.jam }}>{eur(l.price * l.qty)}</span></div>
+          <div key={l.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "4px 0" }}><span>{l.qty}× {l.name}</span><span style={{ fontFamily: SCRIPT, color: C.jam }}>{eur(l.price * l.qty)}</span></div>
         ))}
         <div style={{ borderTop: `1px solid ${C.line}`, marginTop: 8, paddingTop: 8, display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>Total</span><span style={{ fontFamily: SCRIPT, color: C.jam }}>{eur(o.total)}</span></div>
-        <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: C.soft, marginTop: 10 }}><Calendar size={14} /> Retrait au stand{o.pickup ? ` · ${o.pickup}` : ""}{!paymentEnabled && " · règlement à l'enlèvement"}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13.5, color: C.soft2, marginTop: 10 }}><Calendar size={14} /> Retrait au stand{o.pickup ? ` · ${o.pickup}` : ""}{!paymentEnabled && " · règlement à l'enlèvement"}</div>
       </div>
       <div style={{ background: sent ? "#3F7A4B14" : "#B5722B1f", border: `1.5px solid ${sent ? "#3F7A4B55" : C.caramel}`, borderRadius: 13, padding: "13px 15px", textAlign: "left", marginBottom: 16, display: "flex", gap: 10, alignItems: "flex-start" }}>
         {sent ? <Check size={18} color={C.ok} style={{ marginTop: 1, flexShrink: 0 }} /> : <MessageCircle size={18} color={C.caramel} style={{ marginTop: 1, flexShrink: 0 }} />}
-        <div style={{ fontSize: 12.5, color: C.ink, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 13.5, color: C.ink, lineHeight: 1.5 }}>
           {sent
             ? <><b>Commande transmise</b> Nous vous recontactons rapidement pour confirmer.</>
             : <><b>Dernière étape obligatoire : envoyez votre commande.</b> Sans cet envoi, nous ne sommes pas prévenus et votre commande ne sera pas préparée.</>}
         </div>
       </div>
-      <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, textAlign: "left", marginBottom: 10 }}>Envoyer ma commande</div>
+      <div style={{ fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, textAlign: "left", marginBottom: 10 }}>Envoyer ma commande</div>
       <a href={wa} target="_blank" rel="noreferrer" onClick={markSent} className="ca-tap" style={{ width: "100%", background: "#1FA855", color: "#fff", borderRadius: 13, padding: "18px", fontWeight: 700, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, textDecoration: "none", boxSizing: "border-box", boxShadow: sent ? "none" : "0 10px 28px -10px #1FA855aa", animation: sent ? "none" : "capulse 1.8s ease-in-out infinite" }}><MessageCircle size={20} /> {sent ? "Renvoyer par WhatsApp" : "Envoyer par WhatsApp"}</a>
-      <a href={mailto} className="ca-tap" style={{ width: "100%", marginTop: 10, background: C.board, color: C.chalk, borderRadius: 13, padding: "14px 18px", fontWeight: 600, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, textDecoration: "none", boxSizing: "border-box" }}><Mail size={16} /> Envoyer par email</a>
-      <button onClick={copy} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.jam, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> Copier le récapitulatif</>}</button>
-      <button onClick={() => setStep("avis")} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Stars value={5} size={15} /> Donner mon avis</button>
+      <a href={mailto} className="ca-tap" style={{ width: "100%", marginTop: 10, background: C.board, color: C.chalk, borderRadius: 13, padding: "14px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, textDecoration: "none", boxSizing: "border-box" }}><Mail size={16} /> Envoyer par email</a>
+      <button onClick={copy} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.jam, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> Copier le récapitulatif</>}</button>
+      <button onClick={() => setStep("avis")} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Stars value={5} size={15} /> Donner mon avis</button>
       <button onClick={resetClient} className="ca-tap" style={{ ...backBtn(), margin: "16px auto 0" }}>Nouvelle commande</button>
       {ask && (
         <div onClick={() => setAsk(false)} style={{ position: "fixed", inset: 0, zIndex: 95, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, borderRadius: 20, padding: "22px 18px", textAlign: "center", boxShadow: "0 24px 60px -16px #000" }}>
             <div style={{ fontFamily: SCRIPT, fontSize: 25, color: C.jam, marginBottom: 4 }}>Merci {cust?.prenom || ""} !</div>
-            <p style={{ fontSize: 14, color: C.ink, lineHeight: 1.5, margin: "0 0 14px" }}>Votre plaisir compte. Donnez une note et un mot — ça aide beaucoup la petite fabrique</p>
+            <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, margin: "0 0 14px" }}>Votre plaisir compte. Donnez une note et un mot — ça aide beaucoup la petite fabrique</p>
             <div style={{ marginBottom: 16 }}><Stars value={0} size={36} onChange={() => { setAsk(false); setStep("avis"); }} /></div>
             <BigBtn onClick={() => { setAsk(false); setStep("avis"); }}>Donner mon avis <ChevronRight size={16} /></BigBtn>
-            <button onClick={() => setAsk(false)} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: "none", color: C.soft, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Plus tard</button>
+            <button onClick={() => setAsk(false)} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: "none", color: C.soft2, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>Plus tard</button>
           </div>
         </div>
       )}
@@ -8462,7 +8462,7 @@ function Sq({ children, onClick }) { return <button onClick={onClick} className=
 // Pictogrammes a la place des symboles et emojis (regle du proprietaire : jamais d'emoji)
 function Warn({ size = 13 }) { return <AlertTriangle size={size} style={{ verticalAlign: "-2px", flexShrink: 0 }} />; }
 function Ok({ size = 13 }) { return <Check size={size} style={{ verticalAlign: "-2px", flexShrink: 0 }} />; }
-function Pill({ children }) { return <span style={{ fontSize: 11.5, fontWeight: 600, color: C.soft, background: C.cream, padding: "6px 10px", borderRadius: 9, flexShrink: 0 }}>{children}</span>; }
+function Pill({ children }) { return <span style={{ fontSize: 12.5, fontWeight: 600, color: C.soft2, background: C.cream, padding: "6px 10px", borderRadius: 9, flexShrink: 0 }}>{children}</span>; }
 function Stars({ value, size = 16, onChange, color }) {
   return <span style={{ display: "inline-flex", gap: size > 24 ? 8 : 3 }}>{[1, 2, 3, 4, 5].map((n) => (
     <span key={n} onClick={onChange ? () => onChange(n) : undefined} style={{ cursor: onChange ? "pointer" : "default", color: n <= value ? (color || C.jam) : (color ? "#ffffff44" : "#DDD3C1"), fontSize: size, lineHeight: 1, transition: "color .15s" }}>♥</span>
@@ -8495,16 +8495,16 @@ function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
   const ReviewList = () => (reviews && reviews.length > 0) ? (
     <div style={{ marginTop: 22 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-        <span style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700 }}>Ils ont aimé</span>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12.5, color: C.soft }}><Stars value={Math.round(avg)} size={13} /> {avg.toFixed(1)} · {reviews.length} avis</span>
+        <span style={{ fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700 }}>Ils ont aimé</span>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, color: C.soft2 }}><Stars value={Math.round(avg)} size={13} /> {avg.toFixed(1)} · {reviews.length} avis</span>
       </div>
       {reviews.slice(0, 20).map((r) => (
         <div key={r.id} style={{ borderTop: `1px solid ${C.line}`, padding: "10px 0" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <b style={{ fontSize: 13.5 }}>{r.prenom || "Client"}</b>
+            <b style={{ fontSize: 15 }}>{r.prenom || "Client"}</b>
             <Stars value={r.rating} size={13} />
           </div>
-          {r.comment && <div style={{ fontSize: 13, color: C.ink, lineHeight: 1.45, marginTop: 3 }}>{r.comment}</div>}
+          {r.comment && <div style={{ fontSize: 14, color: C.ink, lineHeight: 1.45, marginTop: 3 }}>{r.comment}</div>}
         </div>
       ))}
     </div>
@@ -8515,16 +8515,16 @@ function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
       {!registered ? (
         <div style={{ textAlign: "center", padding: "14px 0 4px" }}>
           <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, marginBottom: 8 }}>Faisons connaissance</div>
-          <p style={{ fontSize: 14, color: C.ink, lineHeight: 1.5, margin: "0 0 14px" }}>Pour laisser un avis, créez d'abord votre fiche (prénom et contact). C'est rapide, et ça nous permet de vous reconnaître à chaque visite.</p>
+          <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, margin: "0 0 14px" }}>Pour laisser un avis, créez d'abord votre fiche (prénom et contact). C'est rapide, et ça nous permet de vous reconnaître à chaque visite.</p>
           <BigBtn onClick={() => { if (setIntent) setIntent("lead"); setStep("coords"); }}>M'inscrire <ChevronRight size={16} /></BigBtn>
           <ReviewList />
         </div>
       ) : done ? (
         <div style={{ textAlign: "center", padding: "10px 0 4px" }}>
           <div style={{ fontFamily: SCRIPT, fontSize: 25, color: C.jam, marginBottom: 6 }}>Merci {prenom} !</div>
-          <p style={{ fontSize: 14, color: C.ink, lineHeight: 1.5, margin: "0 0 4px" }}>Votre avis nous touche. Découvrez nos <b>saveurs et compositions du moment</b> :</p>
+          <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, margin: "0 0 4px" }}>Votre avis nous touche. Découvrez nos <b>saveurs et compositions du moment</b> :</p>
           <div style={{ marginTop: 14 }}><BigBtn onClick={() => setStep("shop")}>Commander nos saveurs du moment <ChevronRight size={16} /></BigBtn></div>
-          <button onClick={() => setDone(false)} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "11px", fontWeight: 600, fontSize: 13, cursor: "pointer" }}>Laisser un autre avis</button>
+          <button onClick={() => setDone(false)} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "11px", fontWeight: 600, fontSize: 14, cursor: "pointer" }}>Laisser un autre avis</button>
           <div style={{ marginTop: 8 }}><ShareBtn cust={cust} label="Faire découvrir à un proche" /></div>
           <ReviewList />
         </div>
@@ -8534,7 +8534,7 @@ function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
             <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, marginBottom: 12 }}>Votre niveau de plaisir</div>
             <Stars value={rating} size={40} onChange={setRating} />
           </div>
-          <div style={{ background: C.cream, border: `1px solid ${C.line}`, borderRadius: 11, padding: "10px 14px", marginBottom: 14, fontSize: 13.5 }}>Avis publié au nom de <b style={{ color: C.jam }}>{prenom}</b></div>
+          <div style={{ background: C.cream, border: `1px solid ${C.line}`, borderRadius: 11, padding: "10px 14px", marginBottom: 14, fontSize: 15 }}>Avis publié au nom de <b style={{ color: C.jam }}>{prenom}</b></div>
           <Lbl htmlFor="rv_com">Commentaire</Lbl>
           <textarea id="rv_com" value={comment} onChange={(e) => setComment(e.target.value)} rows={4} placeholder="Un mot sur ce que vous avez aimé…" style={{ ...inp(), resize: "vertical", lineHeight: 1.5, marginBottom: 14 }} />
           <BigBtn onClick={submit} disabled={!rating || busy}>{busy ? "Envoi…" : "Publier mon avis"}</BigBtn>
@@ -8551,16 +8551,16 @@ function ReviewsCarousel({ reviews, setStep, title = "Ils ont aimé" }) {
     <div style={{ marginTop: 30, background: C.board, padding: "26px 0 24px", position: "relative", overflow: "hidden" }}>
       <div style={{ position: "absolute", top: -18, left: 18, fontFamily: SCRIPT, fontSize: 110, color: C.jam, opacity: .22, lineHeight: 1, pointerEvents: "none" }}>&ldquo;</div>
       <div style={{ padding: "0 22px", marginBottom: 16, textAlign: "center", position: "relative" }}>
-        <div style={{ fontSize: 10.5, letterSpacing: ".22em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 4 }}>Paroles de gourmands</div>
+        <div style={{ fontSize: 12.5, letterSpacing: ".22em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 4 }}>Paroles de gourmands</div>
         <div style={{ fontFamily: SCRIPT, fontSize: 28, color: C.chalk, lineHeight: 1.15 }}>{title}</div>
         {list.length > 0 ? (
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 10, background: C.jam, borderRadius: 999, padding: "7px 16px" }}>
             <Stars value={Math.round(avg)} size={15} color="#fff" />
-            <span style={{ fontSize: 14.5, fontWeight: 700, color: "#fff" }}>{avg.toFixed(1)}</span>
-            <span style={{ fontSize: 12.5, color: "#ffffffcc" }}>· {list.length} avis</span>
+            <span style={{ fontSize: 15.5, fontWeight: 700, color: "#fff" }}>{avg.toFixed(1)}</span>
+            <span style={{ fontSize: 13.5, color: "#ffffffcc" }}>· {list.length} avis</span>
           </div>
         ) : (
-          <div style={{ fontSize: 13, color: "#F3ECD699", marginTop: 8 }}>Aucun avis pour l'instant — soyez le premier !</div>
+          <div style={{ fontSize: 14, color: "#F3ECD699", marginTop: 8 }}>Aucun avis pour l'instant — soyez le premier !</div>
         )}
       </div>
       <div style={{ display: "flex", gap: 12, overflowX: "auto", padding: "0 22px 6px", scrollSnapType: "x mandatory", WebkitOverflowScrolling: "touch" }}>
@@ -8569,35 +8569,35 @@ function ReviewsCarousel({ reviews, setStep, title = "Ils ont aimé" }) {
             <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 8 }}>
               <div style={{ width: 33, height: 33, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", fontFamily: SCRIPT, fontSize: 15, flexShrink: 0, paddingTop: 2 }}>{(r.prenom || "C").charAt(0).toUpperCase()}</div>
               <div style={{ minWidth: 0 }}>
-                <b style={{ fontSize: 13.5, display: "block", color: C.ink }}>{r.prenom || "Client"}</b>
+                <b style={{ fontSize: 15, display: "block", color: C.ink }}>{r.prenom || "Client"}</b>
                 <Stars value={r.rating} size={12} />
               </div>
             </div>
-            {r.comment && <div style={{ fontSize: 13.5, color: C.ink, lineHeight: 1.5, fontStyle: "italic" }}>« {r.comment} »</div>}
+            {r.comment && <div style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, fontStyle: "italic" }}>« {r.comment} »</div>}
           </div>
         ))}
-        <button onClick={() => setStep("avis")} className="ca-tap" style={{ flex: "0 0 auto", scrollSnapAlign: "start", background: C.jam, color: "#fff", border: "none", borderRadius: 16, padding: "16px 22px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minWidth: 155, boxShadow: "0 10px 28px -12px #000" }}>
+        <button onClick={() => setStep("avis")} className="ca-tap" style={{ flex: "0 0 auto", scrollSnapAlign: "start", background: C.jam, color: "#fff", border: "none", borderRadius: 16, padding: "16px 22px", fontWeight: 700, fontSize: 15, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 9, minWidth: 155, boxShadow: "0 10px 28px -12px #000" }}>
           <Stars value={5} size={18} color="#fff" /> {list.length ? "Donner mon avis" : "Soyez le premier"}
         </button>
       </div>
     </div>
   );
 }
-function BigBtn({ children, onClick, disabled }) { return <button onClick={onClick} disabled={disabled} className="ca-tap" style={{ width: "100%", background: disabled ? C.line : C.board, color: disabled ? C.soft : C.chalk, border: "none", borderRadius: 13, padding: "15px 18px", fontWeight: 600, fontSize: 14, cursor: disabled ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
-function GhostBtn({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", color: C.jam, border: `1.5px solid ${C.line}`, borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
-function JamBtn({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: "100%", marginTop: 10, background: C.jam, color: "#fff", border: "none", borderRadius: 13, padding: "14px 18px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
+function BigBtn({ children, onClick, disabled }) { return <button onClick={onClick} disabled={disabled} className="ca-tap" style={{ width: "100%", background: disabled ? C.line : C.board, color: disabled ? C.soft2 : C.chalk, border: "none", borderRadius: 13, padding: "15px 18px", fontWeight: 700, fontSize: 15, cursor: disabled ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
+function GhostBtn({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", color: C.jam, border: `1.5px solid ${C.line}`, borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 15.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
+function JamBtn({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: "100%", marginTop: 10, background: C.jam, color: "#fff", border: "none", borderRadius: 13, padding: "14px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
 function StepHead({ onBack, title, sub }) {
   return (
     <div style={{ padding: "6px 0 14px" }}>
       <button onClick={onBack} className="ca-tap" style={{ ...backBtn(), marginBottom: 10 }}><ChevronLeft size={16} /> Retour</button>
       <h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2>
-      {sub ? <div style={{ fontSize: 12.5, color: C.soft, marginTop: 2 }}>{sub}</div> : null}
+      {sub ? <div style={{ fontSize: 13.5, color: C.soft2, marginTop: 2 }}>{sub}</div> : null}
     </div>
   );
 }
-function ProHead({ title, sub }) { return <div style={{ marginBottom: 18 }}><h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2><div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>{sub}</div></div>; }
-function Section({ children }) { return <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 10 }}>{children}</div>; }
-function Lbl({ children, htmlFor }) { return <label htmlFor={htmlFor} style={{ display: "block", marginBottom: 4, fontSize: 11, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600, color: C.soft }}>{children}</label>; }
+function ProHead({ title, sub }) { return <div style={{ marginBottom: 18 }}><h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2><div style={{ fontSize: 14, color: C.soft2, marginTop: 3 }}>{sub}</div></div>; }
+function Section({ children }) { return <div style={{ fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 10 }}>{children}</div>; }
+function Lbl({ children, htmlFor }) { return <label htmlFor={htmlFor} style={{ display: "block", marginBottom: 4, fontSize: 12.5, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600, color: C.soft2 }}>{children}</label>; }
 function Field({ label, value, onChange, type = "text", ph, autoComplete, name, error, onBlur, enterKeyHint, autoFocus }) {
   const email = type === "email";
   const tel = type === "tel";
@@ -8636,7 +8636,7 @@ function Totals({ sub, discount, total }) {
     </div>
   );
 }
-function Row({ l, v, c }) { return <div style={{ display: "flex", justifyContent: "space-between", fontSize: 13.5, padding: "3px 0", color: c || C.ink }}><span>{l}</span><span>{v}</span></div>; }
+function Row({ l, v, c }) { return <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "3px 0", color: c || C.ink }}><span>{l}</span><span>{v}</span></div>; }
 function Switch({ on, onClick }) {
   return <button onClick={onClick} className="ca-tap" style={{ width: 52, height: 30, borderRadius: 30, border: "none", cursor: "pointer", background: on ? C.jam : "#16140f26", position: "relative", flexShrink: 0 }}><span style={{ position: "absolute", top: 3, left: on ? 25 : 3, width: 24, height: 24, borderRadius: "50%", background: "#fff", transition: "left .2s", boxShadow: "0 1px 3px #0003" }} /></button>;
 }
@@ -8670,11 +8670,11 @@ function Header({ profile, badge }) {
       <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
         <div style={{ width: 32, height: 32, borderRadius: 9, background: C.board, display: "grid", placeItems: "center", flexShrink: 0 }}><Store size={16} color={C.chalk} /></div>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 18, lineHeight: 1, color: C.jam, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{profile.name}</div>
-          <div style={{ fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft, maxWidth: 240, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{profile.tag}</div>
+          <div style={{ fontFamily: SCRIPT, fontSize: 22, lineHeight: 1.1, color: C.jam, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{profile.name}</div>
+          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".05em", lineHeight: 1.35, marginTop: 3, textTransform: "uppercase", color: C.soft2, maxWidth: 290 }}>{profile.tag}</div>
         </div>
       </div>
-      {badge && <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 600, color: C.soft, flexShrink: 0, whiteSpace: "nowrap", marginLeft: 10 }}><Lock size={13} /> {badge}</span>}
+      {badge && <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 600, color: C.soft2, flexShrink: 0, whiteSpace: "nowrap", marginLeft: 10 }}><Lock size={13} /> {badge}</span>}
     </div>
   );
 }
@@ -8907,13 +8907,13 @@ function WhatsAppBtn({ profile }) {
   if (open) {
     return (
       <a href={`https://wa.me/${profile.wa}?text=${encodeURIComponent(profile.name + " — Bonjour ! J'ai une question au sujet de vos confitures et gourmandises.")}`} target="_blank" rel="noreferrer" className="ca-tap"
-        style={{ width: "100%", marginTop: 12, background: "#1FA855", color: "#fff", borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, textDecoration: "none", boxSizing: "border-box" }}>
+        style={{ width: "100%", marginTop: 12, background: "#1FA855", color: "#fff", borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, textDecoration: "none", boxSizing: "border-box" }}>
         <MessageCircle size={16} /> Nous écrire sur WhatsApp
       </a>
     );
   }
   return (
-    <div style={{ width: "100%", marginTop: 12, background: C.cream, color: C.soft, border: `1px solid ${C.line}`, borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 12.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxSizing: "border-box" }}>
+    <div style={{ width: "100%", marginTop: 12, background: C.cream, color: C.soft2, border: `1px solid ${C.line}`, borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 13.5, display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxSizing: "border-box" }}>
       <MessageCircle size={15} /> WhatsApp · disponible de 9h à 18h
     </div>
   );
@@ -8938,7 +8938,7 @@ function InstallTip() {
     return () => window.removeEventListener("beforeinstallprompt", handler);
   }, []);
   if (!mounted || installed) return null;
-  const btn = { width: "100%", marginTop: 10, background: "transparent", color: C.soft, border: `1.5px dashed ${C.line}`, borderRadius: 13, padding: "12px 16px", fontWeight: 600, fontSize: 12.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
+  const btn = { width: "100%", marginTop: 10, background: "transparent", color: C.soft2, border: `1.5px dashed ${C.line}`, borderRadius: 13, padding: "12px 16px", fontWeight: 600, fontSize: 13.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 };
   if (deferred) {
     return (
       <button className="ca-tap" style={btn} onClick={async () => { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} setDeferred(null); }}>
@@ -8953,7 +8953,7 @@ function InstallTip() {
           <Smartphone size={15} /> Ajouter à l'écran d'accueil
         </button>
         {showIos && (
-          <div style={{ marginTop: 8, background: C.cream, border: `1px solid ${C.line}`, borderRadius: 12, padding: "11px 13px", fontSize: 12.5, color: C.ink, lineHeight: 1.5, textAlign: "left" }}>
+          <div style={{ marginTop: 8, background: C.cream, border: `1px solid ${C.line}`, borderRadius: 12, padding: "11px 13px", fontSize: 13.5, color: C.ink, lineHeight: 1.5, textAlign: "left" }}>
             Touchez <b>Partager</b> <Send size={12} /> en bas de Safari, puis <b>« Sur l'écran d'accueil »</b>. L'icône Comme Avant apparaîtra comme une appli.
           </div>
         )}
@@ -8979,8 +8979,8 @@ function Announce({ title, body, onOpen }) {
         <div style={{ width: 40, height: 40, borderRadius: 11, background: C.jam, display: "grid", placeItems: "center", flexShrink: 0 }}><Sparkles size={20} color={C.chalk} /></div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 700, fontSize: 15.5 }}>{t}</div>
-          <div style={{ fontSize: 14, opacity: .9, lineHeight: 1.45, marginTop: 2 }}>{b}</div>
-          {onOpen && <div style={{ fontSize: 12.5, fontWeight: 700, marginTop: 9, display: "inline-flex", alignItems: "center", gap: 5, background: C.jam, color: "#fff", borderRadius: 20, padding: "5px 12px" }}>Commander <ChevronRight size={14} /></div>}
+          <div style={{ fontSize: 15, opacity: .9, lineHeight: 1.45, marginTop: 2 }}>{b}</div>
+          {onOpen && <div style={{ fontSize: 13.5, fontWeight: 700, marginTop: 9, display: "inline-flex", alignItems: "center", gap: 5, background: C.jam, color: "#fff", borderRadius: 20, padding: "5px 12px" }}>Commander <ChevronRight size={14} /></div>}
         </div>
         <button onClick={close} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.chalk, cursor: "pointer", opacity: .7, padding: 2, lineHeight: 0, flexShrink: 0 }}><X size={18} /></button>
       </div>
@@ -9048,15 +9048,15 @@ function InstallBanner({ admin = false }) {
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, color: C.ink, borderRadius: 20, padding: "20px 18px", boxShadow: "0 24px 60px -16px #000" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
               <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{admin ? "Raccourci Espace Pro" : "Installer"} · {plat === "ios" ? "iPhone" : "Android"}</div>
-              <button onClick={() => setSteps(false)} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", padding: 2, lineHeight: 0 }}><X size={20} /></button>
+              <button onClick={() => setSteps(false)} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", padding: 2, lineHeight: 0 }}><X size={20} /></button>
             </div>
             {stepsList.map((row, i) => (
               <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start", marginBottom: 12 }}>
-                <div style={{ width: 26, height: 26, borderRadius: 13, background: C.jam, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 13, flexShrink: 0 }}>{i + 1}</div>
-                <div style={{ fontSize: 14, lineHeight: 1.45, paddingTop: 2 }}>{row}</div>
+                <div style={{ width: 26, height: 26, borderRadius: 13, background: C.jam, color: "#fff", display: "grid", placeItems: "center", fontWeight: 700, fontSize: 14, flexShrink: 0 }}>{i + 1}</div>
+                <div style={{ fontSize: 15, lineHeight: 1.45, paddingTop: 2 }}>{row}</div>
               </div>
             ))}
-            <div style={{ fontSize: 12, color: C.soft, lineHeight: 1.45, background: C.cream, borderRadius: 10, padding: "10px 12px", marginTop: 4 }}>
+            <div style={{ fontSize: 13.5, color: C.soft2, lineHeight: 1.45, background: C.cream, borderRadius: 10, padding: "10px 12px", marginTop: 4 }}>
               {plat === "ios"
                 ? <>Cette option n'existe que dans <b>Safari</b>. Si vous avez ouvert le lien depuis Instagram, un mail ou Chrome, ouvrez-le d'abord dans Safari (menu <b>···</b> → <b>Ouvrir dans Safari</b>).</>
                 : <>{admin ? "Le raccourci ouvrira directement votre Espace Pro." : "Si le menu ne propose pas l'option, ouvrez la page dans Chrome."}</>}
@@ -9068,15 +9068,15 @@ function InstallBanner({ admin = false }) {
         <div className="ca-anim" style={{ pointerEvents: "auto", width: "100%", maxWidth: 460, background: C.paper, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 16, padding: "13px 13px 13px 15px", display: "flex", gap: 12, alignItems: "center", boxShadow: "0 18px 40px -16px #16140f88" }}>
           <div style={{ width: 42, height: 42, borderRadius: 11, background: admin ? C.board : C.jam, display: "grid", placeItems: "center", flexShrink: 0 }}>{admin ? <Lock size={18} color="#fff" /> : <Smartphone size={20} color="#fff" />}</div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 700, fontSize: 14.5 }}>{title}</div>
-            <div style={{ fontSize: 13, color: C.soft, marginTop: 1, lineHeight: 1.4 }}>{sub}</div>
+            <div style={{ fontWeight: 700, fontSize: 15.5 }}>{title}</div>
+            <div style={{ fontSize: 14, color: C.soft2, marginTop: 1, lineHeight: 1.4 }}>{sub}</div>
           </div>
           {(!admin && deferred)
-            ? <button onClick={install} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 11, padding: "10px 16px", fontWeight: 700, fontSize: 13.5, cursor: "pointer", flexShrink: 0 }}>Installer</button>
+            ? <button onClick={install} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 11, padding: "10px 16px", fontWeight: 700, fontSize: 15, cursor: "pointer", flexShrink: 0 }}>Installer</button>
             : showStepsBtn
-              ? <button onClick={() => setSteps(true)} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 11, padding: "10px 14px", fontWeight: 700, fontSize: 13, cursor: "pointer", flexShrink: 0 }}>Comment ?</button>
+              ? <button onClick={() => setSteps(true)} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 11, padding: "10px 14px", fontWeight: 700, fontSize: 14, cursor: "pointer", flexShrink: 0 }}>Comment ?</button>
               : <Send size={18} color={C.jam} style={{ flexShrink: 0 }} />}
-          <button onClick={close} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", padding: 2, lineHeight: 0, flexShrink: 0 }}><X size={18} /></button>
+          <button onClick={close} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", padding: 2, lineHeight: 0, flexShrink: 0 }}><X size={18} /></button>
         </div>
       </div>
     </>
