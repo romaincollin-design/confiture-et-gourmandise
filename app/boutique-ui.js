@@ -157,6 +157,8 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 @media (max-width: 720px) { .cof2-page { padding-bottom: calc(40px + env(safe-area-inset-bottom)); } }
 .ca-tap { transition: transform .12s ease, background .15s ease, border-color .15s ease, opacity .15s; }
 .ca-tap:active { transform: scale(.97); }
+.ca-noscroll { scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.ca-noscroll::-webkit-scrollbar { display: none; }
 .pro-shell { display: flex; min-height: 706px; }
 .pro-nav { width: 212px; background: #FBF6EA; border-right: 1px solid #241F1718; padding: 12px; flex-shrink: 0; }
 .pro-logo { font-family: 'Pacifico', cursive; font-size: 26px; line-height: 1.1; color: #7A2B33; padding: 10px 12px 18px; }
@@ -372,7 +374,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 
 const C = {
   cream: "#EFE7D5", paper: "#FBF6EA", board: "#16140F", chalk: "#F3ECD6",
-  ink: "#241F17", soft: "#8C8068", line: "#241F1718",
+  ink: "#241F17", soft: "#8C8068", soft2: "#6E6452", line: "#241F1718",
   jam: "#7A2B33", caramel: "#B5722B", ok: "#3F7A4B",
 };
 const SCRIPT = "'Pacifico', cursive";
@@ -701,31 +703,94 @@ function Hero() {
   );
 }
 
-function Welcome({ setStep, setIntent, profile, returning, cust, reviews }) {
+// Les box à offrir : produits du catalogue de catégorie « Coffrets », visibles et avec un prix.
+// Le texte et les dessins viennent du nom (aucune donnée en plus en base).
+const BOX_DESC = [
+  [/duo|no[eë]l/i, "Kit Pissaladière + Kit Gourmandise", ["pissa", "#E0AE55"], ["loaf", "#8A5320"], true],
+  [/pissa/i, "Pot d'oignons, anchois, olives, thym + carnet de recette", ["pissa", "#E0AE55"], ["potpissa", "#b9772e"]],
+  [/gourmand/i, "Pain d'épices au miel, oranges confites, caramels", ["loaf", "#8A5320"], ["caramel", "#9A5E1F"]],
+  [/ap[eé]ro/i, "Crackers, anchoïade, tapenade, confit d'oignon", ["oignon", "#C08A5A"], ["pissa", "#E0AE55"]],
+];
+const boxInfo = (p) => { const h = BOX_DESC.find(([re]) => re.test((p && p.name) || "")); return h ? { desc: h[1], vis: [h[2], h[3]], noel: !!h[4] } : null; };
+const estBox = (p) => p && p.active !== false && p.cat === "Coffrets" && p.price > 0;
+const ordreBox = (a, b) => { const i = (p) => { const k = BOX_DESC.findIndex(([re]) => re.test(p.name || "")); return k < 0 ? 9 : [2, 0, 1, 3][k]; }; return i(a) - i(b); };
+
+function BoxCarousel({ products, onCommander }) {
+  const boxes = (products || []).filter(estBox).sort(ordreBox);
+  const [idx, setIdx] = useState(0);
+  if (!boxes.length) return null;
+  const kits = boxes.filter((b) => !(boxInfo(b) || {}).noel && /pissa|gourmand/i.test(b.name));
+  return (
+    <div style={{ padding: "18px 0 4px 18px", textAlign: "left" }}>
+      <div style={{ fontFamily: SCRIPT, fontSize: 24, color: C.jam }}>Nos box à offrir</div>
+      <div style={{ fontSize: 13.5, color: C.soft2, marginTop: 2 }}>Faites glisser →</div>
+      <div className="ca-noscroll" onScroll={(e) => setIdx(Math.round(e.currentTarget.scrollLeft / 264))} style={{ display: "flex", gap: 12, overflowX: "auto", scrollSnapType: "x mandatory", marginTop: 10, padding: "0 18px 6px 0" }}>
+        {boxes.map((b) => {
+          const inf = boxInfo(b) || { desc: "", vis: [["coffret", C.caramel]] };
+          const barre = inf.noel && kits.length === 2 ? kits[0].price + kits[1].price : 0;
+          return (
+            <div key={b.id} style={{ flex: "none", width: 252, scrollSnapAlign: "start", background: "#fff", borderRadius: 18, border: `1px solid ${inf.noel ? C.jam : C.line}`, overflow: "hidden", position: "relative" }}>
+              {inf.noel && <div style={{ position: "absolute", top: 10, left: 10, background: C.jam, color: "#fff", fontSize: 11, fontWeight: 700, letterSpacing: ".08em", padding: "4px 9px", borderRadius: 99 }}>OFFRE DE NOËL</div>}
+              <div style={{ height: 104, background: inf.noel ? "#F3E2DF" : "#F4ECDB", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>{inf.vis.map(([k, col], i) => <Illu key={i} k={k} col={col} s={i ? 40 : 46} />)}</div>
+              <div style={{ padding: "12px 14px 14px" }}>
+                <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam, lineHeight: 1.25 }}>{b.name}</div>
+                <div style={{ fontSize: 13.5, color: C.soft2, lineHeight: 1.4, marginTop: 3, minHeight: 38 }}>{inf.desc}</div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10 }}>
+                  <div><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(b.price)}</span>{barre > b.price && <span style={{ fontSize: 13, color: C.soft, textDecoration: "line-through", marginLeft: 6 }}>{eur(barre)}</span>}</div>
+                  <button onClick={() => onCommander(b.id)} className="ca-tap" style={{ border: "none", borderRadius: 13, padding: "10px 16px", fontSize: 14, fontWeight: 700, background: C.jam, color: "#fff", cursor: "pointer" }}>Commander</button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      {boxes.length > 1 && <div style={{ display: "flex", gap: 6, justifyContent: "center", margin: "8px 18px 6px 0" }}>{boxes.map((b, i) => <i key={b.id} style={{ width: i === idx ? 18 : 7, height: 7, borderRadius: 9, background: i === idx ? C.jam : "#C9BCA3", transition: "width .2s" }} />)}</div>}
+    </div>
+  );
+}
+
+function NoelVignette({ onCommander }) {
+  return (
+    <div style={{ margin: "4px 0 6px", borderRadius: 18, background: C.jam, color: "#fff", padding: "16px 16px 14px", position: "relative", overflow: "hidden", textAlign: "left" }}>
+      <div style={{ position: "absolute", right: -6, bottom: -4, opacity: .95 }}><Illu k="loaf" col="#C98A4B" s={86} /></div>
+      <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#F3D9A8" }}>Offre spéciale Noël</div>
+      <div style={{ fontFamily: SCRIPT, fontSize: 25, lineHeight: 1.25, marginTop: 4, maxWidth: 230 }}>Réservez vos pains d'épices</div>
+      <div style={{ fontSize: 14, lineHeight: 1.4, marginTop: 4, maxWidth: 220, opacity: .95 }}>Au miel de nos montagnes.</div>
+      <button onClick={onCommander} className="ca-tap" style={{ marginTop: 12, border: "none", borderRadius: 13, padding: "11px 20px", background: "#fff", color: C.jam, fontWeight: 700, fontSize: 16, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}>Commander <ChevronRight size={16} /></button>
+    </div>
+  );
+}
+
+function Welcome({ setStep, setIntent, setShopFocus, products, add, profile, returning, cust, reviews }) {
+  const versFetes = (id) => { if (id) add(id); setIntent("order"); if (setShopFocus) setShopFocus("fetes:" + Date.now()); setStep("shop"); };
   const steps = [["1", "Coordonnées"], ["2", "Saveurs"], ["3", "Commande"]];
   const avg = reviews && reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) : 0;
   return (
     <div className="ca-anim">
       <div style={{ background: "#ECE1CC", borderBottom: `1px solid ${C.line}`, padding: "26px 24px 12px", textAlign: "center" }}>
-        <div style={{ width: 56, height: 56, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
-          <span style={{ fontFamily: SCRIPT, fontSize: 24, lineHeight: 1 }}>C&nbsp;&amp;&nbsp;G</span>
+        <div style={{ width: 66, height: 66, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
+          <span style={{ fontFamily: SCRIPT, fontSize: 19, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.3px", transform: "translateY(-1px)" }}>C&amp;G</span>
         </div>
         <div style={{ fontSize: 12, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
-        <div style={{ fontSize: 10.5, letterSpacing: ".24em", textTransform: "uppercase", color: C.soft, marginTop: 6 }}>Bienvenue · Association artisanale</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: ".18em", textTransform: "uppercase", color: C.soft2, marginTop: 6 }}>Bienvenue · Association artisanale</div>
         <h1 style={{ fontFamily: SCRIPT, fontSize: 38, lineHeight: 1.22, margin: "8px 0 0", color: C.jam }}>{profile.name}</h1>
-        <div style={{ fontFamily: SCRIPT, fontSize: 15.5, lineHeight: 1.25, color: C.ink, marginTop: 2, padding: "0 6px" }}>{profile.tag}</div>
+        <div style={{ fontFamily: SCRIPT, fontSize: 16.5, lineHeight: 1.3, color: C.ink, marginTop: 2, padding: "0 6px" }}>{profile.tag}</div>
         <Hero />
       </div>
-      <div style={{ padding: "18px 24px 28px", textAlign: "center" }}>
+      <div style={{ padding: "18px 24px 6px", textAlign: "center" }}>
         <p style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 22, lineHeight: 1.35, margin: "0 0 16px" }}>{profile.tagline}</p>
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 6, marginBottom: 18 }}>
-          {["Circuit court", "Fait main", "Producteurs indépendants"].map((t) => (<span key={t} style={{ fontSize: 11, fontWeight: 600, color: C.jam, background: "#7A2B3312", padding: "5px 11px", borderRadius: 20 }}>{t}</span>))}
+          {["Circuit court", "Fait main", "Producteurs indépendants"].map((t) => (<span key={t} style={{ fontSize: 13, fontWeight: 600, color: C.jam, background: "#7A2B3314", padding: "6px 13px", borderRadius: 20 }}>{t}</span>))}
         </div>
+        <NoelVignette onCommander={() => versFetes()} />
+      </div>
+      <BoxCarousel products={products} onCommander={versFetes} />
+      <div style={{ padding: "10px 24px 28px", textAlign: "center" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, marginBottom: 18 }}>
           {steps.map(([n, l], i) => (
             <div key={n} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <span style={{ width: 19, height: 19, borderRadius: "50%", background: C.jam, color: "#fff", fontSize: 11, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{n}</span>
-              <span style={{ fontSize: 11, color: C.soft, fontWeight: 600 }}>{l}</span>
+              <span style={{ width: 21, height: 21, borderRadius: "50%", background: C.jam, color: "#fff", fontSize: 12, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{n}</span>
+              <span style={{ fontSize: 13, color: C.soft2, fontWeight: 600 }}>{l}</span>
               {i < 2 && <ChevronRight size={13} color={C.soft} />}
             </div>
           ))}
@@ -744,7 +809,7 @@ function Welcome({ setStep, setIntent, profile, returning, cust, reviews }) {
           <Stars value={avg ? Math.round(avg) : 5} size={15} /> {reviews && reviews.length ? `${avg.toFixed(1)} · ${reviews.length} avis — donner le mien` : "Donner votre avis"}
         </button>
         <InstallBanner />
-        <button onClick={() => { if (returning && cust && cust.prenom) { setStep("contact"); } else { setIntent("contact"); setStep("coords"); } }} className="ca-tap" style={{ width: "100%", marginTop: 12, background: "transparent", border: "none", color: C.soft, fontSize: 12.5, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textDecoration: "underline", textUnderlineOffset: 3 }}><Smartphone size={14} /> Enregistrer nos coordonnées</button>
+        <button onClick={() => { if (returning && cust && cust.prenom) { setStep("contact"); } else { setIntent("contact"); setStep("coords"); } }} className="ca-tap" style={{ width: "100%", marginTop: 12, background: "transparent", border: "none", color: C.soft2, fontSize: 13.5, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textDecoration: "underline", textUnderlineOffset: 3 }}><Smartphone size={14} /> Enregistrer nos coordonnées</button>
       </div>
     </div>
   );
@@ -856,7 +921,7 @@ function LeadDone({ setStep, resetClient, cust }) {
 function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopFocus }) {
   const extra = [...new Set(products.filter((p) => p.active !== false && !CAT_ORDER.includes(p.cat)).map((p) => p.cat))];
   // sélection dérivée (aucune donnée en plus) : un produit reste dans sa vraie catégorie, on ne le duplique pas en base
-  const fetes = products.filter((p) => p.active !== false && (p.cat === "Coffrets" || /pain d.epices|miel|coffret/.test((p.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))));
+  const fetes = products.filter((p) => p.active !== false && (p.cat === "Coffrets" || /pain d.epices|miel|coffret/.test((p.name || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")))).sort((a, b) => (estBox(b) - estBox(a)) || (estBox(a) ? ordreBox(a, b) : 0));
   const cats = [...(fetes.length ? [FETES] : []), ...[...CAT_ORDER, ...extra].filter((c) => products.some((p) => p.active !== false && p.cat === c))];
   const veutFetes = !!shopFocus && String(shopFocus).startsWith("fetes");
   const [open, setOpen] = useState(veutFetes && fetes.length ? { [FETES]: true } : {});
@@ -870,7 +935,7 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
         <div style={{ textAlign: "center", margin: "4px 0 12px" }}>
           <div style={{ fontSize: 12, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
           <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: "2px 0 0", color: C.jam }}>Nos Saveurs</h2>
-          <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft }}>choisissez une catégorie</div>
+          <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft2 }}>choisissez une catégorie</div>
         </div>
       </div>
       {cats.map((cat) => {
@@ -880,20 +945,21 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
           <div key={cat} style={{ borderTop: `1px solid ${C.line}` }}>
             <button onClick={() => toggle(cat)} className="ca-tap" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 22px", background: isOpen ? "#7A2B3308" : "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
               <div>
-                <div style={{ fontFamily: SCRIPT, fontSize: 20, color: C.jam }}>{cat}</div>
-                <div style={{ fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft, marginTop: 1 }}>{CAT_SUB[cat] || ""} · {items.length} produit{items.length > 1 ? "s" : ""}</div>
+                <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{cat}</div>
+                <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft2, marginTop: 2, lineHeight: 1.45 }}>{CAT_SUB[cat] || ""} · {items.length} produit{items.length > 1 ? "s" : ""}</div>
               </div>
               <ChevronDown size={20} color={C.soft} style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
             </button>
             {isOpen && items.map((p) => {
-              const q = cart[p.id] || 0; const out = p.stock === 0 && !p.soon;
+              const q = cart[p.id] || 0; const out = p.stock === 0 && !p.soon; const bx = p.cat === "Coffrets" ? boxInfo(p) : null;
               return (
                 <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 22px", borderTop: `1px solid ${C.line}`, opacity: p.soon ? .6 : 1 }}>
-                  <div style={{ width: 46, height: 46, borderRadius: 11, background: C.cream, display: "grid", placeItems: "center", flexShrink: 0 }}><Illu k={illuDe(p)} col={couleurDe(p)} /></div>
+                  <div style={{ width: 46, height: 46, borderRadius: 11, background: C.cream, display: "grid", placeItems: "center", flexShrink: 0 }}>{bx ? <Illu k={bx.vis[0][0]} col={bx.vis[0][1]} s={40} /> : <Illu k={illuDe(p)} col={couleurDe(p)} />}</div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: 14.5 }}>{p.name}</div>
-                    <div style={{ fontSize: 12, color: C.soft }}>
-                      <span style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 14 }}>{eur(p.price)}</span> · {p.unit}
+                    <div style={{ fontWeight: 600, fontSize: 15.5 }}>{p.name}{bx && bx.noel && <span style={{ fontSize: 11, fontWeight: 700, background: C.jam, color: "#fff", padding: "2px 7px", borderRadius: 99, marginLeft: 6, verticalAlign: 2 }}>NOËL</span>}</div>
+                    {bx && <div style={{ fontSize: 13, color: C.soft2, lineHeight: 1.35, marginTop: 1 }}>{bx.desc}</div>}
+                    <div style={{ fontSize: 13, color: C.soft2 }}>
+                      <span style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 15 }}>{eur(p.price)}</span>{bx ? "" : <> · {p.unit}</>}
                       {out && <span style={{ color: C.caramel, fontWeight: 600 }}> · sur commande</span>}
                     </div>
                   </div>
@@ -8732,7 +8798,7 @@ export function BoutiquePublique() {
       <style>{FONT}</style>
       {step !== "coords" && <Announce title={announce?.title} body={announce?.body} onOpen={() => { setIntent("order"); setShopFocus(/no[eë]l|f[eê]te|cadeau|pain d/i.test(((announce && announce.title) || "") + " " + ((announce && announce.body) || "")) ? "fetes:" + Date.now() : null); setStep("shop"); }} />}
       <Header profile={profile} />
-      <ClientView {...{ shopFocus, step, setStep, intent, setIntent, cust, setCust, products, cartLines, cart, add, sub1, sub, discount, total, count, mode, setMode, pickupDay, setPickupDay, promoInput, setPromoInput, applied, setApplied, promos, paymentEnabled, placeOrder, placing, upsertClient, lastOrder, resetClient, profile, returning, reviews, addReview }} />
+      <ClientView {...{ shopFocus, setShopFocus, step, setStep, intent, setIntent, cust, setCust, products, cartLines, cart, add, sub1, sub, discount, total, count, mode, setMode, pickupDay, setPickupDay, promoInput, setPromoInput, applied, setApplied, promos, paymentEnabled, placeOrder, placing, upsertClient, lastOrder, resetClient, profile, returning, reviews, addReview }} />
     </div>
   );
 }
