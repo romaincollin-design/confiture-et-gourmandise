@@ -9727,3 +9727,43 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
     </div>
   );
 }
+
+/* ---------------- HUB : une page d'entrée, deux vignettes (client / commerçant) ---------------- */
+function HubVignette({ href, titre, sous, Ic, fonce, dessins }) {
+  return (
+    <a href={href} className="ca-tap" style={{ display: "block", textDecoration: "none", borderRadius: 22, overflow: "hidden", background: fonce ? C.board : C.paper, color: fonce ? C.chalk : C.ink, border: `1px solid ${fonce ? C.board : C.line}`, boxShadow: "0 14px 34px -22px #16140f88" }}>
+      <div style={{ height: 118, background: fonce ? "#25211A" : "#ECE1CC", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
+        {dessins ? <div style={{ width: 250, marginTop: -8 }}><Hero /></div> : <div style={{ width: 66, height: 66, borderRadius: 18, background: C.jam, display: "grid", placeItems: "center" }}><Ic size={32} color="#fff" /></div>}
+      </div>
+      <div style={{ padding: "16px 18px 18px", display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontFamily: SCRIPT, fontSize: 26, lineHeight: 1.2, color: fonce ? "#F3D9A8" : C.jam }}>{titre}</div>
+          <div style={{ fontSize: 15, lineHeight: 1.4, marginTop: 4, color: fonce ? "#D9CFB8" : C.soft2 }}>{sous}</div>
+        </div>
+        <div style={{ width: 44, height: 44, borderRadius: 14, background: fonce ? "#F3D9A8" : C.jam, display: "grid", placeItems: "center", flexShrink: 0 }}><ChevronRight size={22} color={fonce ? C.board : "#fff"} /></div>
+      </div>
+    </a>
+  );
+}
+
+export function Hub() {
+  return (
+    <div style={{ fontFamily: SANS, background: `radial-gradient(120% 70% at 80% -10%, ${C.jam}10, transparent 55%), ${C.cream}`, color: C.ink, minHeight: "100vh", padding: "28px 16px 40px", boxSizing: "border-box" }}>
+      <style>{FONT}</style>
+      <div style={{ maxWidth: 460, margin: "0 auto" }}>
+        <div style={{ textAlign: "center", marginBottom: 22 }}>
+          <div style={{ width: 78, height: 78, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
+            <span style={{ fontFamily: SCRIPT, fontSize: 27, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.5px", transform: "translate(-2px, -3px)" }}>C&amp;G</span>
+          </div>
+          <div style={{ fontSize: 12, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
+          <h1 style={{ fontFamily: SCRIPT, fontSize: 38, lineHeight: 1.22, margin: "6px 0 0", color: C.jam }}>Comme Avant</h1>
+          <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft2, marginTop: 4 }}>Choisissez votre accès</div>
+        </div>
+        <div style={{ display: "grid", gap: 16 }}>
+          <HubVignette href="/" titre="La boutique" sous="Côté client : la carte, les box à offrir, la commande." dessins />
+          <HubVignette href="/admin" titre="Espace commerçant" sous="Caisse, commandes, stock, coffrets. Accès par code." Ic={Lock} fonce />
+        </div>
+      </div>
+    </div>
+  );
+}
