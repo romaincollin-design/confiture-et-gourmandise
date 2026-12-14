@@ -9750,6 +9750,25 @@ function HubVignette({ href, titre, sous, Ic, fonce, dessins }) {
   );
 }
 
+/* QR code + lien de la boutique, à montrer ou envoyer aux clients */
+const LIEN_BOUTIQUE = "https://confiture-et-gourmandise.vercel.app/";
+function HubPartage() {
+  const [copie, setCopie] = useState(false);
+  const partager = async () => {
+    try { if (navigator.share) { await navigator.share({ title: "Comme Avant", text: "Commandez nos confitures et gourmandises :", url: LIEN_BOUTIQUE }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(LIEN_BOUTIQUE); setCopie(true); setTimeout(() => setCopie(false), 2500); } catch (e) {}
+  };
+  return (
+    <div style={{ marginTop: 16, background: C.paper, border: `1px solid ${C.line}`, borderRadius: 22, padding: "18px 18px 20px", textAlign: "center", boxShadow: "0 14px 34px -22px #16140f88" }}>
+      <div style={{ fontFamily: SCRIPT, fontSize: 26, color: C.jam, lineHeight: 1.2 }}>Partager la boutique</div>
+      <div style={{ fontSize: 15, color: C.soft2, marginTop: 4, lineHeight: 1.4 }}>Faites scanner ce QR code à vos clients, ou envoyez-leur le lien.</div>
+      <img src="/qr-boutique.svg" alt="QR code de la boutique Comme Avant" width={210} height={210} style={{ display: "block", margin: "14px auto 10px", width: 210, height: 210, borderRadius: 12, background: "#fff", padding: 8, border: `1px solid ${C.line}` }} />
+      <div style={{ fontSize: 15, fontWeight: 600, color: C.ink, wordBreak: "break-all" }}>confiture-et-gourmandise.vercel.app</div>
+      <button onClick={partager} className="ca-tap" style={{ marginTop: 14, width: "100%", border: "none", borderRadius: 13, padding: "14px 16px", background: C.jam, color: "#fff", fontWeight: 700, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Send size={18} /> {copie ? "Lien copié" : "Envoyer le lien"}</button>
+    </div>
+  );
+}
+
 export function Hub() {
   // le code commerçant n'est jamais dans le site : il reste sur l'appareil (case « Rester connecté » de l'admin)
   const [codeIci, setCodeIci] = useState(false);
@@ -9770,6 +9789,7 @@ export function Hub() {
           <HubVignette href="/" titre="La boutique" sous="Côté client : la carte, les box à offrir, la commande." dessins />
           <HubVignette href="/admin" titre="Espace commerçant" sous={codeIci ? "Caisse, commandes, stock, coffrets. Code enregistré sur ce téléphone : accès direct." : "Caisse, commandes, stock, coffrets. Tapez votre code une fois et cochez « Rester connecté »."} Ic={Lock} fonce />
         </div>
+        <HubPartage />
       </div>
     </div>
   );
