@@ -9733,19 +9733,12 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
 }
 
 /* ---------------- HUB : une page d'entrée, deux vignettes (client / commerçant) ---------------- */
-function HubVignette({ href, titre, sous, Ic, fonce, dessins }) {
+function HubVignette({ href, titre, sous, Ic, fonce }) {
   return (
-    <a href={href} className="ca-tap" style={{ display: "block", textDecoration: "none", borderRadius: 22, overflow: "hidden", background: fonce ? C.board : C.paper, color: fonce ? C.chalk : C.ink, border: `1px solid ${fonce ? C.board : C.line}`, boxShadow: "0 14px 34px -22px #16140f88" }}>
-      <div style={{ height: 118, background: fonce ? "#25211A" : "#ECE1CC", display: "flex", alignItems: "center", justifyContent: "center", gap: 10 }}>
-        {dessins ? <div style={{ width: 250, marginTop: -8 }}><Hero /></div> : <div style={{ width: 66, height: 66, borderRadius: 18, background: C.jam, display: "grid", placeItems: "center" }}><Ic size={32} color="#fff" /></div>}
-      </div>
-      <div style={{ padding: "16px 18px 18px", display: "flex", alignItems: "center", gap: 12 }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 26, lineHeight: 1.2, color: fonce ? "#F3D9A8" : C.jam }}>{titre}</div>
-          <div style={{ fontSize: 15, lineHeight: 1.4, marginTop: 4, color: fonce ? "#D9CFB8" : C.soft2 }}>{sous}</div>
-        </div>
-        <div style={{ width: 44, height: 44, borderRadius: 14, background: fonce ? "#F3D9A8" : C.jam, display: "grid", placeItems: "center", flexShrink: 0 }}><ChevronRight size={22} color={fonce ? C.board : "#fff"} /></div>
-      </div>
+    <a href={href} className="ca-tap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", textDecoration: "none", borderRadius: 22, padding: "22px 12px 18px", background: fonce ? C.board : C.paper, color: fonce ? C.chalk : C.ink, border: `1px solid ${fonce ? C.board : C.line}`, boxShadow: "0 14px 34px -22px #16140f88", minWidth: 0 }}>
+      <div style={{ width: 72, height: 72, borderRadius: 22, background: fonce ? "#F3D9A8" : C.jam, display: "grid", placeItems: "center" }}><Ic size={36} color={fonce ? C.board : "#fff"} strokeWidth={1.8} /></div>
+      <div style={{ fontFamily: SCRIPT, fontSize: 24, lineHeight: 1.2, marginTop: 12, color: fonce ? "#F3D9A8" : C.jam }}>{titre}</div>
+      <div style={{ fontSize: 14, lineHeight: 1.35, marginTop: 4, color: fonce ? "#D9CFB8" : C.soft2 }}>{sous}</div>
     </a>
   );
 }
@@ -9785,9 +9778,9 @@ export function Hub() {
           <h1 style={{ fontFamily: SCRIPT, fontSize: 38, lineHeight: 1.22, margin: "6px 0 0", color: C.jam }}>Comme Avant</h1>
           <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft2, marginTop: 4 }}>Choisissez votre accès</div>
         </div>
-        <div style={{ display: "grid", gap: 16 }}>
-          <HubVignette href="/" titre="La boutique" sous="Côté client : la carte, les box à offrir, la commande." dessins />
-          <HubVignette href="/admin" titre="Espace commerçant" sous={codeIci ? "Caisse, commandes, stock, coffrets. Code enregistré sur ce téléphone : accès direct." : "Caisse, commandes, stock, coffrets. Tapez votre code une fois et cochez « Rester connecté »."} Ic={Lock} fonce />
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+          <HubVignette href="/" titre="Client" sous="La boutique, les box, la commande" Ic={ShoppingBag} />
+          <HubVignette href="/admin" titre="Admin" sous={codeIci ? "Code enregistré : accès direct" : "Caisse, stock, commandes"} Ic={Lock} fonce />
         </div>
         <HubPartage />
       </div>
