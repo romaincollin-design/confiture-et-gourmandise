@@ -9747,6 +9747,9 @@ function HubVignette({ href, titre, sous, Ic, fonce, dessins }) {
 }
 
 export function Hub() {
+  // le code commerçant n'est jamais dans le site : il reste sur l'appareil (case « Rester connecté » de l'admin)
+  const [codeIci, setCodeIci] = useState(false);
+  useEffect(() => { try { setCodeIci(!!localStorage.getItem("ca_admin_pass")); } catch (e) {} }, []);
   return (
     <div style={{ fontFamily: SANS, background: `radial-gradient(120% 70% at 80% -10%, ${C.jam}10, transparent 55%), ${C.cream}`, color: C.ink, minHeight: "100vh", padding: "28px 16px 40px", boxSizing: "border-box" }}>
       <style>{FONT}</style>
@@ -9761,7 +9764,7 @@ export function Hub() {
         </div>
         <div style={{ display: "grid", gap: 16 }}>
           <HubVignette href="/" titre="La boutique" sous="Côté client : la carte, les box à offrir, la commande." dessins />
-          <HubVignette href="/admin" titre="Espace commerçant" sous="Caisse, commandes, stock, coffrets. Accès par code." Ic={Lock} fonce />
+          <HubVignette href="/admin" titre="Espace commerçant" sous={codeIci ? "Caisse, commandes, stock, coffrets. Code enregistré sur ce téléphone : accès direct." : "Caisse, commandes, stock, coffrets. Tapez votre code une fois et cochez « Rester connecté »."} Ic={Lock} fonce />
         </div>
       </div>
     </div>
