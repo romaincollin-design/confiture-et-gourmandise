@@ -8724,9 +8724,9 @@ export function BoutiquePublique() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem("ca_cust");
-      if (saved) { const c = JSON.parse(saved); if (c && c.prenom) { setCust(c); setReturning(true); } else { setStep("coords"); } }
-      else { setStep("coords"); }
-    } catch (e) { setStep("coords"); }
+      // tout le monde arrive sur l'accueil (offres de Noël, box) ; la fiche est demandée au moment de commander
+      if (saved) { const c = JSON.parse(saved); if (c && c.prenom) { setCust(c); setReturning(true); } }
+    } catch (e) {}
   }, []);
   const [cart, setCart] = useState({});
   const [mode, setMode] = useState("retrait");

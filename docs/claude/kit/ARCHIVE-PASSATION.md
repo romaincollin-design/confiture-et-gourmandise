@@ -8,7 +8,7 @@
   - **Toujours passer la sortie dans `sed -E 's#https://[^@]*@#https://#g'`** pour ne jamais exposer le token dans les logs
   - **Vérifier le push via l'API GitHub** (`curl -s -H "Authorization: token $TOKEN" https://api.github.com/repos/.../commits?sha=main&per_page=1`), pas via `git log origin/main` (cache local souvent périmé)
 - **Supabase** : projet `dntohsnhtqeomllfjood`, EU-Central, FREE tier — accessible via MCP Supabase (apply_migration pour les writes, execute_sql pour les lectures/reads seulement, **execute_sql ne commit PAS les writes**)
-- **Site prod** : https://confiture-et-gourmandise.vercel.app | **Admin** : `/admin` | **Mot de passe admin** : `commeavant2026`
+- **Site prod** : https://confiture-et-gourmandise.vercel.app | **Admin** : `/admin`
 - **Déploiement** : Vercel auto-deploy sur push vers `main` (aucune action manuelle nécessaire après un push)
 - **Stack** : Next.js 14 App Router, fichier client unique `app/boutique-ui.js` (~4350 lignes), Supabase JS + Supabase MCP, Vercel
 
