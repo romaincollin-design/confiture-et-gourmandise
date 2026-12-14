@@ -1408,7 +1408,7 @@ function ProView({ sales, setSales, orders, setOrders, products, setProducts, cl
       <div className="ca-scroll pro-content">
         {tab === "aujourdhui" && <ProAujourdhui {...{ sales, orders, products, onGo: go }} />}
         {tab === "caisse" && <ProCaisse {...{ products, setProducts, sales, setSales, pass, orders, setOrders }} />}
-        {tab === "stats" && <ProStats {...{ sales, orders, visits, clients, products, batches, rendement, onRefresh, loading }} />}
+        {tab === "stats" && <ProStats {...{ sales, orders, visits, clients, products, batches, rendement, onRefresh, loading }} onCaisse={() => go("caisse")} />}
         {/* Onglet Matières retiré de la navigation : la fournée EST déjà la déclaration d'achat
             (quantité + prix au kilo saisis dans la recette). Faire ressaisir les achats à part
             doublonnait la saisie. Les achats cumulés et le prévisionnel doivent se déduire des
@@ -5100,19 +5100,20 @@ function BlocPliant({ titre, resume, ouvert, onToggle, children }) {
   );
 }
 
-function ProStats({ sales, orders, visits, clients, products, batches, rendement, onRefresh, loading }) {
+function ProStats({ sales, orders, visits, clients, products, batches, rendement, onRefresh, loading, onCaisse }) {
+  const [periodeOuverte, setPeriodeOuverte] = useState(false); // détail de la période affichée (touche sur le CA)
   const [gran, setGran] = useState("mois");   // jour | semaine | mois | annee
   const [off, setOff] = useState(0);          // 0 = période en cours, -1 = précédente...
   const [drill, setDrill] = useState(null);   // index de la sous-période ouverte
   const [autresOpen, setAutresOpen] = useState(false); // detail de la part "Autres" du donut
   const [calDay, setCalDay] = useState(null); // jour précis choisi via le calendrier (iso)
-  const [calOpen, setCalOpen] = useState(false);
+  const [calOpen, setCalOpen] = useState(true);
   const [matiere, setMatiere] = useState(null);   // matière ouverte au clic sur le camembert
   const [vueConso, setVueConso] = useState("semaine"); // semaine | mois | annee
   const [blocs, setBlocs] = useState({});         // sections dépliées (toutes fermées au départ)
   const [voirTout, setVoirTout] = useState({});   // listes longues : 6 lignes, puis « voir tout »
   const plus = (cle, total, montres) => total > montres && (
-    <button onClick={() => setVoirTout((v) => ({ ...v, [cle]: true }))} className="ca-tap" style={{ marginTop: 10, background: "transparent", border: `1px solid ${C.line}`, color: C.jam, borderRadius: 10, padding: "8px 13px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Voir les {total - montres} autres</button>
+    <button onClick={() => setVoirTout((v) => ({ ...v, [cle]: true }))} className="ca-tap" style={{ marginTop: 10, background: "transparent", border: `1px solid ${C.line}`, color: C.jam, borderRadius: 10, padding: "8px 13px", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>Voir les {total - montres} autres</button>
   );
 
   const MOIS = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
@@ -5425,11 +5426,11 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
   }, [flux, gran, off, products, anneeMin]);
   const sMax = Math.max(1, ...subs.map((s) => s.ca));
 
-  const kpi = (l, v, sub, accent) => (
-    <div style={{ flex: "1 1 130px", minWidth: 128, background: accent ? C.jam : C.paper, border: accent ? "none" : `1px solid ${C.line}`, color: accent ? "#fff" : C.ink, borderRadius: 14, padding: "13px 14px", display: "flex", flexDirection: "column" }}>
-      <div style={{ fontSize: 10, textTransform: "uppercase", letterSpacing: ".12em", opacity: .7, minHeight: 26 }}>{l}</div>
+  const kpi = (l, v, sub, accent, onClick) => (
+    <div onClick={onClick} role={onClick ? "button" : undefined} className={onClick ? "ca-tap" : undefined} style={{ cursor: onClick ? "pointer" : "default", flex: "1 1 130px", minWidth: 128, background: accent ? C.jam : C.paper, border: accent ? "none" : `1px solid ${C.line}`, color: accent ? "#fff" : C.ink, borderRadius: 14, padding: "13px 14px", display: "flex", flexDirection: "column" }}>
+      <div style={{ fontSize: 12.5, textTransform: "uppercase", letterSpacing: ".12em", opacity: .7, minHeight: 26 }}>{l}</div>
       <div style={{ fontSize: "clamp(20px, 2.4vw, 26px)", fontWeight: 700, marginTop: "auto" }}>{v}</div>
-      <div style={{ fontSize: 11, opacity: .68, marginTop: 2, minHeight: 15 }}>{sub || ""}</div>
+      <div style={{ fontSize: 13, opacity: .68, marginTop: 2, minHeight: 15 }}>{sub || ""}</div>
     </div>
   );
 
@@ -5439,8 +5440,8 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
       <div style={{ ...card(), marginBottom: 14, padding: calOpen ? undefined : "12px 14px" }}>
         <button onClick={() => setCalOpen((o) => !o)} className="ca-tap" style={{ width: "100%", background: "transparent", border: "none", padding: 0, display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", color: C.ink }}>
-          <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13.5, fontWeight: 700 }}><Calendar size={16} color={C.jam} /> Consulter un jour précis</span>
-          <ChevronDown size={18} color={C.soft} style={{ transform: calOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
+          <span style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15.5, fontWeight: 700 }}><Calendar size={16} color={C.jam} /> Consulter un jour précis</span>
+          <ChevronDown size={18} color={C.soft2} style={{ transform: calOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
         </button>
         {calOpen && (
           <div style={{ marginTop: 14 }}>
@@ -5451,22 +5452,22 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
       <div style={{ display: "flex", gap: 6, marginBottom: 10, flexWrap: "wrap" }}>
         {GRANS.map(([k, l]) => (
-          <button key={k} onClick={() => { setGran(k); setOff(0); }} className="ca-tap" style={{ flex: "1 1 auto", border: `1px solid ${gran === k ? C.jam : C.line}`, background: gran === k ? C.jam : "#fff", color: gran === k ? "#fff" : C.ink, borderRadius: 999, padding: "9px 10px", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>{l}</button>
+          <button key={k} onClick={() => { setGran(k); setOff(0); }} className="ca-tap" style={{ flex: "1 1 auto", border: `1px solid ${gran === k ? C.jam : C.line}`, background: gran === k ? C.jam : "#fff", color: gran === k ? "#fff" : C.ink, borderRadius: 999, padding: "9px 10px", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>{l}</button>
         ))}
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
         {gran !== "total" && <button onClick={() => setOff(off - 1)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 9, width: 34, height: 34, cursor: "pointer", display: "grid", placeItems: "center", color: C.jam, flexShrink: 0 }}><ChevronLeft size={17} /></button>}
         <div style={{ flex: 1, textAlign: "center", minWidth: 0 }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: C.ink, textTransform: "capitalize", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cur.label}</div>
-          {enCours && gran !== "total" && <div style={{ fontSize: 10.5, color: C.caramel, fontWeight: 700 }}>en cours</div>}
+          <div style={{ fontSize: 16, fontWeight: 700, color: C.ink, textTransform: "capitalize", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{cur.label}</div>
+          {enCours && gran !== "total" && <div style={{ fontSize: 12.5, color: C.caramel, fontWeight: 700 }}>en cours</div>}
         </div>
         {gran !== "total" && <button onClick={() => setOff(Math.min(0, off + 1))} disabled={off >= 0} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 9, width: 34, height: 34, cursor: off >= 0 ? "default" : "pointer", display: "grid", placeItems: "center", color: off >= 0 ? "#C9C0AE" : C.jam, flexShrink: 0 }}><ChevronRight size={17} /></button>}
-        {onRefresh && <button onClick={onRefresh} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 9, height: 34, padding: "0 12px", fontSize: 12.5, fontWeight: 600, cursor: "pointer", color: C.jam, flexShrink: 0 }}>{loading ? "…" : "↻"}</button>}
+        {onRefresh && <button onClick={onRefresh} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 9, height: 34, padding: "0 12px", fontSize: 14.5, fontWeight: 600, cursor: "pointer", color: C.jam, flexShrink: 0 }}>{loading ? "…" : "↻"}</button>}
       </div>
 
       <div style={{ display: "flex", gap: 9, flexWrap: "wrap", marginBottom: 14, alignItems: "stretch" }}>
-        {gran === "total" ? kpi("Chiffre d'affaires", eur(A.ca), null, true) : kpi("Chiffre d'affaires", eur(A.ca), `${delta >= 0 ? "▲ +" : "▼ "}${delta}% vs ${PREV[gran]}`, true)}
+        {gran === "total" ? kpi("Chiffre d'affaires", eur(A.ca), "Toucher pour le détail", true, () => setPeriodeOuverte(true)) : kpi("Chiffre d'affaires", eur(A.ca), `${delta >= 0 ? "▲ +" : "▼ "}${delta}% vs ${PREV[gran]} · toucher pour le détail`, true, () => setPeriodeOuverte(true))}
         {/* le "% du CA" n'a de sens que si le CA est > 0 : sinon la division affichait "Infinity%" */}
         {/* Une marge calculée sur une poignée de ventes est pire qu'absente : « 20,80 € » à côté de
             « 8 289,50 € » de CA se lit « j'ai gagné 20 € ». Sous 5 % du CA couvert, on refuse de
@@ -5503,14 +5504,14 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
           (cf. CLAUDE.md 5.3). Tant qu'il n'existe pas de statut « Annulée », un client qui ne vient
           jamais gonfle le CA en silence : on affiche le montant concerné au lieu de le masquer. */}
       {attente.nb > 0 && (
-        <div style={{ background: "#7A2B3310", border: `1px solid ${C.jam}44`, borderRadius: 11, padding: "9px 12px", fontSize: 12, color: C.ink, marginBottom: 14, lineHeight: 1.45 }}>
+        <div style={{ background: "#7A2B3310", border: `1px solid ${C.jam}44`, borderRadius: 11, padding: "9px 12px", fontSize: 14, color: C.ink, marginBottom: 14, lineHeight: 1.45 }}>
           <b>{attente.nb} commande{attente.nb > 1 ? "s" : ""} pas encore retirée{attente.nb > 1 ? "s" : ""}</b> sur cette période — <b>{eur(attente.total)}</b> déjà comptés dans le chiffre d'affaires ci-dessus.
-          <div style={{ marginTop: 3, color: C.soft }}>Passez-les en « Remise » depuis l'onglet Commandes une fois le retrait fait.</div>
+          <div style={{ marginTop: 3, color: C.soft2 }}>Passez-les en « Remise » depuis l'onglet Commandes une fois le retrait fait.</div>
         </div>
       )}
 
       {enCours && gran !== "total" && (
-        <div style={{ background: "#B5722B14", border: `1px solid ${C.caramel}55`, borderRadius: 11, padding: "9px 12px", fontSize: 12, color: C.ink, marginBottom: 14, lineHeight: 1.45 }}>
+        <div style={{ background: "#B5722B14", border: `1px solid ${C.caramel}55`, borderRadius: 11, padding: "9px 12px", fontSize: 14, color: C.ink, marginBottom: 14, lineHeight: 1.45 }}>
           Comparaison honnête : {PREV[gran]} est mesuré <b>sur la même durée écoulée</b> ({eur(B.ca)}), pas sur la période complète.
           {ecoule > 0 && (cur.end - cur.start) > ecoule && (
             <div style={{ marginTop: 4 }}>À ce rythme, projection en fin de {gran === "jour" ? "journée" : gran === "semaine" ? "semaine" : gran === "mois" ? "mois" : "année"} : <b>≈ {eur(A.ca * (cur.end - cur.start) / ecoule)}</b></div>
@@ -5520,8 +5521,8 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
       <div style={card()}>
         <div style={{ ...h2 }}>Ventes {gran === "jour" ? "par heure" : gran === "semaine" ? "par jour" : gran === "mois" ? "jour par jour" : gran === "total" ? "année par année" : "mois par mois"}</div>
-        {A.ca === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Aucune vente sur cette période.</div> : (<>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: -6, marginBottom: 8 }}>Touchez une barre pour voir le détail des produits vendus.</div>
+        {A.ca === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente sur cette période.</div> : (<>
+          <div style={{ fontSize: 13.5, color: C.soft2, marginTop: -6, marginBottom: 8 }}>Touchez une barre pour voir le détail des produits vendus.</div>
           <div style={{ display: "flex", alignItems: "flex-end", gap: gran === "mois" ? 2 : 5, height: 140 }}>
             {subs.map((s, i) => {
               const isWeekend = gran === "mois" && (s.dow === 0 || s.dow === 6);
@@ -5531,11 +5532,11 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
                   <div style={{ width: "100%", height: `${Math.max(s.ca ? 4 : 1, (s.ca / sMax) * 82)}%`, background: s.ca === sMax && s.ca > 0 ? C.jam : C.caramel, opacity: s.ca ? 1 : .16, borderRadius: "4px 4px 0 0", transition: "height .25s, filter .15s" }} />
                   {gran === "mois" ? (
                     <div style={{ marginTop: 4, textAlign: "center", lineHeight: 1.15 }}>
-                      <div style={{ fontSize: 9, color: isMonday ? PF.navy : C.soft, fontWeight: isMonday ? 800 : 600 }}>{JN[s.dow][0]}</div>
+                      <div style={{ fontSize: 12, color: isMonday ? PF.navy : C.soft2, fontWeight: isMonday ? 800 : 600 }}>{JN[s.dow][0]}</div>
                       {isMonday && <div style={{ fontSize: 8.5, color: PF.navy, fontWeight: 800 }}>{s.lab}</div>}
                     </div>
                   ) : (
-                    <div style={{ fontSize: 10, color: C.soft, marginTop: 4, whiteSpace: "nowrap" }}>{s.lab}</div>
+                    <div style={{ fontSize: 12.5, color: C.soft2, marginTop: 4, whiteSpace: "nowrap" }}>{s.lab}</div>
                   )}
                 </div>
               );
@@ -5546,17 +5547,17 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
       <div style={card()}>
         <div style={{ ...h2 }}>Répartition des ventes par produit</div>
-        {prods.length === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Aucune vente sur cette période.</div> : (
+        {prods.length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente sur cette période.</div> : (
           <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <svg viewBox="0 0 130 130" style={{ width: "clamp(130px, 30vw, 175px)", flexShrink: 0, margin: "0 auto" }}>
               {arcs.map((a, i) => <path key={i} d={a.d} fill="none" stroke={a.col} strokeWidth={SW} />)}
               <text x={CX} y={CY - 4} textAnchor="middle" style={{ fontSize: 15, fontWeight: 700, fill: C.ink }}>{eur(A.ca)}</text>
-              <text x={CX} y={CY + 10} textAnchor="middle" style={{ fontSize: 8, fill: C.soft }}>{prods.length} produits</text>
+              <text x={CX} y={CY + 10} textAnchor="middle" style={{ fontSize: 8, fill: C.soft2 }}>{prods.length} produits</text>
             </svg>
             <div style={{ flex: "1 1 200px", minWidth: 190 }}>
               {arcs.map((a, i) => (
                 <div key={i}>
-                  <div onClick={() => a.p.name === "Autres" && setAutresOpen((v) => !v)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3.5px 0", fontSize: 12.5, cursor: a.p.name === "Autres" ? "pointer" : "default" }}>
+                  <div onClick={() => a.p.name === "Autres" && setAutresOpen((v) => !v)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "3.5px 0", fontSize: 14.5, cursor: a.p.name === "Autres" ? "pointer" : "default" }}>
                     <span style={{ width: 11, height: 11, borderRadius: 3, background: a.col, flexShrink: 0 }} />
                     <span style={{ flex: 1, minWidth: 0, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{a.p.name}{a.p.name === "Autres" ? (autresOpen ? " ▲" : " ▼") : ""}</span>
                     <b style={{ color: C.jam, flexShrink: 0 }}>{a.pct}%</b>
@@ -5564,7 +5565,7 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
                   {a.p.name === "Autres" && autresOpen && (
                     <div style={{ margin: "2px 0 6px 19px", padding: "6px 10px", background: C.cream, borderRadius: 8 }}>
                       {prods.slice(8).map((p2, j) => (
-                        <div key={j} style={{ display: "flex", gap: 8, fontSize: 11.5, padding: "2.5px 0", color: C.soft }}>
+                        <div key={j} style={{ display: "flex", gap: 8, fontSize: 13.5, padding: "2.5px 0", color: C.soft2 }}>
                           <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p2.name}</span>
                           <span style={{ flexShrink: 0, fontWeight: 700, color: C.ink }}>{eur(p2.ca)}</span>
                         </div>
@@ -5580,10 +5581,10 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
       <div style={card()}>
         <div style={{ ...h2 }}>Marge par produit — achat converti en coût par unité vendue</div>
-        {prods.length === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Aucune vente sur cette période.</div> : (
+        {prods.length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente sur cette période.</div> : (
           <div style={{ width: "100%", maxWidth: "100%", overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, fontVariantNumeric: "tabular-nums", minWidth: 560 }}>
-              <thead><tr style={{ textAlign: "right", color: C.soft, fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase" }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, fontVariantNumeric: "tabular-nums", minWidth: 560 }}>
+              <thead><tr style={{ textAlign: "right", color: C.soft2, fontSize: 12.5, letterSpacing: ".1em", textTransform: "uppercase" }}>
                 <th style={{ textAlign: "left", padding: "6px 4px", fontWeight: 600 }}>Produit</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Coût/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Vente/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Vendus</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>CA</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge</th>
               </tr></thead>
               <tbody>
@@ -5596,7 +5597,7 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
                       <td style={{ textAlign: "left", padding: "8px 4px" }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
                           <span style={{ width: 40, height: 40, borderRadius: 11, background: "#fff", display: "grid", placeItems: "center", flexShrink: 0 }}>{cat && <Illu k={illuDe(cat)} col={couleurDe(cat)} s={30} />}</span>
-                          <span style={{ minWidth: 0 }}><div style={{ fontWeight: 600, color: C.ink }}>{p.name}</div>{cat && cat.unit ? <div style={{ fontSize: 11.5, color: C.soft }}>{cat.unit}</div> : null}</span>
+                          <span style={{ minWidth: 0 }}><div style={{ fontWeight: 600, color: C.ink }}>{p.name}</div>{cat && cat.unit ? <div style={{ fontSize: 13.5, color: C.soft2 }}>{cat.unit}</div> : null}</span>
                         </div>
                       </td>
                       <td style={{ padding: "8px 4px", fontWeight: 700 }}>{cu != null ? eur2(cu) : <span style={{ color: "#C9C0AE" }}>—</span>}</td>
@@ -5612,14 +5613,16 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
             </table>
           </div>
         )}
-        <div style={{ fontSize: 11.5, color: C.soft, marginTop: 10 }}>Coût / unité = prix d'achat au kilo × poids du conditionnement (ou prix d'achat unitaire tel quel). Marge = vente − coût.</div>
+        <div style={{ fontSize: 13.5, color: C.soft2, marginTop: 10 }}>Coût / unité = prix d'achat au kilo × poids du conditionnement (ou prix d'achat unitaire tel quel). Marge = vente − coût.</div>
       </div>
 
-      {((drill !== null && subs[drill]) || calDay) && (() => {
+      {((drill !== null && subs[drill]) || calDay || periodeOuverte) && (() => {
         // bornes de la période cliquée : soit une sous-période du graphique, soit un jour choisi au calendrier
         let a, b, titre;
-        const closeAll = () => { setDrill(null); setCalDay(null); };
-        if (calDay) {
+        const closeAll = () => { setDrill(null); setCalDay(null); setPeriodeOuverte(false); };
+        if (periodeOuverte && !calDay && drill === null) {
+          a = cur.start; b = cur.end; titre = cur.label || "la période";
+        } else if (calDay) {
           const [Y, M, Dd] = calDay.split("-").map(Number);
           a = new Date(Y, M - 1, Dd); b = new Date(a); b.setDate(a.getDate() + 1);
           titre = a.toLocaleDateString("fr-FR", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
@@ -5644,22 +5647,23 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                 <div>
                   <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, textTransform: "capitalize", lineHeight: 1.15 }}>{titre}</div>
-                  <div style={{ fontSize: 12, color: C.soft }}>{D.nb} vente(s) · {D.qty} article(s)</div>
+                  <div style={{ fontSize: 14, color: C.soft2 }}>{D.nb} vente(s) · {D.qty} article(s)</div>
                 </div>
-                <button onClick={closeAll} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
+                <button onClick={closeAll} style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
               </div>
               <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
-                <div style={{ flex: 1, background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Chiffre d'affaires</div><div style={{ fontSize: 22, fontWeight: 700 }}>{eur(D.ca)}</div></div>
-                <div style={{ flex: 1, background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Marge</div><div style={{ fontSize: 22, fontWeight: 700 }}>{D.caAvecCout > 0 ? eur(D.marge) : "—"}</div>{D.ca > 0 && <div style={{ fontSize: 9.5, opacity: .65, marginTop: 2 }}>{D.caAvecCout > 0 ? `sur ${Math.round((D.caAvecCout / D.ca) * 100)}% du CA` : "coûts non renseignés"}</div>}</div>
+                <div style={{ flex: 1, background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Chiffre d'affaires</div><div style={{ fontSize: 22, fontWeight: 700 }}>{eur(D.ca)}</div></div>
+                <div style={{ flex: 1, background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Marge</div><div style={{ fontSize: 22, fontWeight: 700 }}>{D.caAvecCout > 0 ? eur(D.marge) : "—"}</div>{D.ca > 0 && <div style={{ fontSize: 12, opacity: .65, marginTop: 2 }}>{D.caAvecCout > 0 ? `sur ${Math.round((D.caAvecCout / D.ca) * 100)}% du CA` : "coûts non renseignés"}</div>}</div>
               </div>
+              {onCaisse && <button onClick={() => { closeAll(); onCaisse(); }} className="ca-tap" style={{ width: "100%", marginBottom: 14, background: C.board, color: C.chalk, border: "none", borderRadius: 13, padding: "14px 16px", fontWeight: 700, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><CreditCard size={18} /> Ouvrir la caisse · historique par jour</button>}
               <div style={{ ...h2 }}>Produits vendus</div>
-              {dp.length === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Aucun détail.</div> : dp.map((p, i) => (
+              {dp.length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucun détail.</div> : dp.map((p, i) => (
                 <div key={(p.pid || p.name) + "-" + i} style={{ padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 4 }}>
-                    <span style={{ width: 19, height: 19, borderRadius: 6, background: i < 3 ? C.jam : C.line, color: i < 3 ? "#fff" : C.soft, fontSize: 10.5, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{i + 1}</span>
-                    <div style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</div>
-                    <span style={{ fontSize: 12, color: C.soft, flexShrink: 0 }}>×{p.qty}</span>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: C.jam, flexShrink: 0, minWidth: 52, textAlign: "right" }}>{eur(p.ca)}</span>
+                    <span style={{ width: 19, height: 19, borderRadius: 6, background: i < 3 ? C.jam : C.line, color: i < 3 ? "#fff" : C.soft2, fontSize: 12.5, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{i + 1}</span>
+                    <div style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</div>
+                    <span style={{ fontSize: 14, color: C.soft2, flexShrink: 0 }}>×{p.qty}</span>
+                    <span style={{ fontSize: 15, fontWeight: 700, color: C.jam, flexShrink: 0, minWidth: 52, textAlign: "right" }}>{eur(p.ca)}</span>
                   </div>
                   <div style={{ height: 6, background: C.line, borderRadius: 3, overflow: "hidden" }}><div style={{ width: `${(p.ca / dMaxx) * 100}%`, height: "100%", background: C.jam, borderRadius: 3 }} /></div>
                 </div>
@@ -5667,8 +5671,8 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
               {tickets.length > 0 && (<>
                 <div style={{ ...h2, marginTop: 14 }}>Tickets ({tickets.length})</div>
                 {tickets.map((t, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 0", borderBottom: `1px solid ${C.line}`, fontSize: 12.5 }}>
-                    <span style={{ color: C.soft, flexShrink: 0 }}>{new Date(t.ts).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span>
+                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "7px 0", borderBottom: `1px solid ${C.line}`, fontSize: 14.5 }}>
+                    <span style={{ color: C.soft2, flexShrink: 0 }}>{new Date(t.ts).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</span>
                     <span style={{ flex: 1, minWidth: 0, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{(t.items || []).map((x) => `${x.qty}× ${x.name}`).join(", ")}</span>
                     <b style={{ color: C.jam, flexShrink: 0 }}>{eur(t.total)}</b>
                   </div>
@@ -5682,22 +5686,22 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
       <BlocPliant ouvert={!!blocs["matieres"]} onToggle={() => setBlocs((b) => ({ ...b, "matieres": !b["matieres"] }))} titre="Matières & consommation" resume={consoPeriode.length ? `${consoPeriode.length} matière${consoPeriode.length > 1 ? "s" : ""} · ${fmtQty(cTot)} sur ${cur.label}` : "aucune consommation calculable sur cette période"}>
       <div style={card()}>
         <div style={{ ...h2 }}>Consommation matières (crues)</div>
-        <div style={{ fontSize: 12, color: C.soft, marginTop: -6, marginBottom: 10 }}>Estimée à partir des ventes de la période et des recettes de vos fournées. Touchez une matière pour voir quels produits l&apos;ont consommée.</div>
+        <div style={{ fontSize: 14, color: C.soft2, marginTop: -6, marginBottom: 10 }}>Estimée à partir des ventes de la période et des recettes de vos fournées. Touchez une matière pour voir quels produits l&apos;ont consommée.</div>
         {consoPeriode.length === 0 ? (
-          <div style={{ fontSize: 13, color: C.soft }}>Aucune consommation calculable sur cette période (pas de vente reliée à une recette de fournée).</div>
+          <div style={{ fontSize: 15, color: C.soft2 }}>Aucune consommation calculable sur cette période (pas de vente reliée à une recette de fournée).</div>
         ) : (
           <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
             <svg viewBox="0 0 130 130" style={{ width: "clamp(130px, 30vw, 175px)", flexShrink: 0, margin: "0 auto" }}>
               {consoArcs.map((a, i) => <path key={i} d={a.d} fill="none" stroke={a.col} strokeWidth={SW} style={{ cursor: a.ing === "Autres" ? "default" : "pointer" }} onClick={() => a.ing !== "Autres" && setMatiere(a.ing)} />)}
-              <text x="65" y="60" textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: C.jam }}>{fmtQty(cTot)}</text>
-              <text x="65" y="74" textAnchor="middle" style={{ fontSize: 7, fill: C.soft }}>consommés</text>
+              <text x="65" y="60" textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: C.jam }}>{fmtQty(cTot)}</text>
+              <text x="65" y="74" textAnchor="middle" style={{ fontSize: 7, fill: C.soft2 }}>consommés</text>
             </svg>
             <div style={{ flex: "1 1 220px", minWidth: 200 }}>
               {consoArcs.map((a, i) => (
-                <div key={i} onClick={() => a.ing !== "Autres" && setMatiere(a.ing)} className={a.ing === "Autres" ? undefined : "ca-tap"} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", fontSize: 12.5, borderBottom: i < consoArcs.length - 1 ? `1px solid ${C.line}` : "none", cursor: a.ing === "Autres" ? "default" : "pointer" }}>
+                <div key={i} onClick={() => a.ing !== "Autres" && setMatiere(a.ing)} className={a.ing === "Autres" ? undefined : "ca-tap"} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 0", fontSize: 14.5, borderBottom: i < consoArcs.length - 1 ? `1px solid ${C.line}` : "none", cursor: a.ing === "Autres" ? "default" : "pointer" }}>
                   <span style={{ width: 11, height: 11, borderRadius: 3, background: a.col, flexShrink: 0 }} />
                   <span style={{ flex: 1, minWidth: 0, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{libMat(a.ing)}</span>
-                  {prixMatiere[a.ing] > 0 && a.ing !== "Autres" && <span style={{ color: C.soft, flexShrink: 0, fontSize: 11 }}>{eur2(prixMatiere[a.ing])}/kg</span>}
+                  {prixMatiere[a.ing] > 0 && a.ing !== "Autres" && <span style={{ color: C.soft2, flexShrink: 0, fontSize: 13 }}>{eur2(prixMatiere[a.ing])}/kg</span>}
                   <b style={{ color: C.jam, flexShrink: 0, minWidth: 58, textAlign: "right" }}>{fmtQty(a.g)}</b>
                 </div>
               ))}
@@ -5719,28 +5723,28 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                 <div>
                   <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, lineHeight: 1.15 }}>{libMat(matiere)}</div>
-                  <div style={{ fontSize: 12, color: C.soft }}>{cur.label}</div>
+                  <div style={{ fontSize: 14, color: C.soft2 }}>{cur.label}</div>
                 </div>
-                <button onClick={() => setMatiere(null)} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
+                <button onClick={() => setMatiere(null)} style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
               </div>
               <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 120px", background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Consommé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{fmtQty(m.g)}</div></div>
-                <div style={{ flex: "1 1 120px", background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Coût estimé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{px > 0 ? eur((m.g / 1000) * px) : "—"}</div><div style={{ fontSize: 9.5, opacity: .65, marginTop: 2 }}>{px > 0 ? `${eur2(px)}/kg` : "prix d'achat inconnu"}</div></div>
+                <div style={{ flex: "1 1 120px", background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Consommé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{fmtQty(m.g)}</div></div>
+                <div style={{ flex: "1 1 120px", background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Coût estimé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{px > 0 ? eur((m.g / 1000) * px) : "—"}</div><div style={{ fontSize: 12, opacity: .65, marginTop: 2 }}>{px > 0 ? `${eur2(px)}/kg` : "prix d'achat inconnu"}</div></div>
               </div>
               {rSem > 0 && (
-                <div style={{ background: "#B5722B14", border: `1px solid ${C.caramel}55`, borderRadius: 11, padding: "9px 12px", fontSize: 12, color: C.ink, marginBottom: 14, lineHeight: 1.5 }}>
+                <div style={{ background: "#B5722B14", border: `1px solid ${C.caramel}55`, borderRadius: 11, padding: "9px 12px", fontSize: 14, color: C.ink, marginBottom: 14, lineHeight: 1.5 }}>
                   Rythme réel sur les 8 dernières semaines : <b>{fmtQty(rSem)}/semaine</b> · <b>{fmtQty(rSem * SEMAINES_PAR_MOIS)}/mois</b> · <b>{fmtQty(rSem * 52)}/an</b>
-                  {px > 0 && <div style={{ marginTop: 3, color: C.soft }}>Soit environ {eur((rSem * 52 / 1000) * px)} d&apos;achat sur l&apos;année.</div>}
+                  {px > 0 && <div style={{ marginTop: 3, color: C.soft2 }}>Soit environ {eur((rSem * 52 / 1000) * px)} d&apos;achat sur l&apos;année.</div>}
                 </div>
               )}
               <div style={{ ...h2 }}>D&apos;où elle vient</div>
               {parts.map((p, i) => (
                 <div key={i} style={{ padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 4 }}>
-                    <span style={{ width: 19, height: 19, borderRadius: 6, background: i < 3 ? C.jam : C.line, color: i < 3 ? "#fff" : C.soft, fontSize: 10.5, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{i + 1}</span>
-                    <div style={{ flex: 1, minWidth: 0, fontSize: 13, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nom}</div>
-                    <span style={{ fontSize: 11.5, color: C.soft, flexShrink: 0 }}>{Math.round((p.g / (m.g || 1)) * 100)}%</span>
-                    <b style={{ fontSize: 13, color: C.jam, flexShrink: 0, minWidth: 58, textAlign: "right" }}>{fmtQty(p.g)}</b>
+                    <span style={{ width: 19, height: 19, borderRadius: 6, background: i < 3 ? C.jam : C.line, color: i < 3 ? "#fff" : C.soft2, fontSize: 12.5, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{i + 1}</span>
+                    <div style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nom}</div>
+                    <span style={{ fontSize: 13.5, color: C.soft2, flexShrink: 0 }}>{Math.round((p.g / (m.g || 1)) * 100)}%</span>
+                    <b style={{ fontSize: 15, color: C.jam, flexShrink: 0, minWidth: 58, textAlign: "right" }}>{fmtQty(p.g)}</b>
                   </div>
                   <div style={{ height: 6, background: C.line, borderRadius: 3, overflow: "hidden" }}><div style={{ width: `${(p.g / mx) * 100}%`, height: "100%", background: C.jam, borderRadius: 3 }} /></div>
                 </div>
@@ -5753,14 +5757,14 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
       {/* Consommation par produit, ramenée à la semaine / au mois / à l'année. */}
       <div style={card()}>
         <div style={{ ...h2 }}>Consommation par produit</div>
-        <div style={{ fontSize: 12, color: C.soft, marginTop: -6, marginBottom: 10 }}>Rythme réel mesuré sur les 8 dernières semaines, quelle que soit la période affichée plus haut.</div>
+        <div style={{ fontSize: 14, color: C.soft2, marginTop: -6, marginBottom: 10 }}>Rythme réel mesuré sur les 8 dernières semaines, quelle que soit la période affichée plus haut.</div>
         <div style={{ display: "flex", gap: 6, marginBottom: 12, flexWrap: "wrap" }}>
           {[["semaine", "Par semaine"], ["mois", "Par mois"], ["annee", "Par an"]].map(([k, l]) => (
-            <button key={k} onClick={() => setVueConso(k)} className="ca-tap" style={{ flex: "1 1 auto", border: `1px solid ${vueConso === k ? C.jam : C.line}`, background: vueConso === k ? C.jam : "#fff", color: vueConso === k ? "#fff" : C.ink, borderRadius: 999, padding: "8px 10px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>{l}</button>
+            <button key={k} onClick={() => setVueConso(k)} className="ca-tap" style={{ flex: "1 1 auto", border: `1px solid ${vueConso === k ? C.jam : C.line}`, background: vueConso === k ? C.jam : "#fff", color: vueConso === k ? "#fff" : C.ink, borderRadius: 999, padding: "8px 10px", fontSize: 14.5, fontWeight: 700, cursor: "pointer" }}>{l}</button>
           ))}
         </div>
         {consoRythme.produits.length === 0 ? (
-          <div style={{ fontSize: 13, color: C.soft }}>Aucune vente reliée à une recette de fournée sur les 8 dernières semaines.</div>
+          <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente reliée à une recette de fournée sur les 8 dernières semaines.</div>
         ) : (voirTout.conso ? consoRythme.produits : consoRythme.produits.slice(0, 6)).map((p, i) => {
           const mult = vueConso === "semaine" ? 1 : vueConso === "mois" ? SEMAINES_PAR_MOIS : 52;
           const cout = p.matieres.reduce((s, m) => s + (prixMatiere[m.ing] > 0 ? (m.gSem * mult / 1000) * prixMatiere[m.ing] : 0), 0);
@@ -5770,12 +5774,12 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
           return (
             <div key={i} style={{ padding: "10px 0", borderBottom: `1px solid ${C.line}` }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 150px", minWidth: 0, fontSize: 13.5, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nom}{p.unit ? <span style={{ color: C.soft, fontWeight: 500 }}> · {p.unit}</span> : null}</div>
-                <span style={{ fontSize: 12.5, color: C.ink, flexShrink: 0 }}><b>{(p.uSem * mult).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}</b> <span style={{ color: C.soft }}>vendus</span></span>
-                {cout > 0 && <span style={{ fontSize: 12.5, color: C.jam, flexShrink: 0 }}><b>{eur(cout)}</b> <span style={{ color: C.soft, fontWeight: 400 }}>de matières</span></span>}
+                <div style={{ flex: "1 1 150px", minWidth: 0, fontSize: 15.5, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nom}{p.unit ? <span style={{ color: C.soft2, fontWeight: 500 }}> · {p.unit}</span> : null}</div>
+                <span style={{ fontSize: 14.5, color: C.ink, flexShrink: 0 }}><b>{(p.uSem * mult).toLocaleString("fr-FR", { maximumFractionDigits: 1 })}</b> <span style={{ color: C.soft2 }}>vendus</span></span>
+                {cout > 0 && <span style={{ fontSize: 14.5, color: C.jam, flexShrink: 0 }}><b>{eur(cout)}</b> <span style={{ color: C.soft2, fontWeight: 400 }}>de matières</span></span>}
               </div>
               {top.length > 0 && (
-                <div style={{ fontSize: 11.5, color: C.soft, marginTop: 3 }}>
+                <div style={{ fontSize: 13.5, color: C.soft2, marginTop: 3 }}>
                   {top.map((m) => `${libMat(m.ing)} ${fmtQty(m.gSem * mult)}`).join(" · ")}{reste > 0 ? ` · +${reste}` : ""}
                 </div>
               )}
@@ -5789,14 +5793,14 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
       {consoRythme.sansRecette.length > 0 && (
         <div style={card()}>
           <div style={{ ...h2 }}>Vendu sans recette de fournée</div>
-          <div style={{ fontSize: 12, color: C.soft, marginTop: -6, marginBottom: 10 }}>Aucune fournée n&apos;en donne la recette : impossible d&apos;en déduire les matières. L&apos;estimation se fait alors sur les ventes seules — c&apos;est ce qu&apos;il faut produire ou racheter pour tenir le même rythme.</div>
+          <div style={{ fontSize: 14, color: C.soft2, marginTop: -6, marginBottom: 10 }}>Aucune fournée n&apos;en donne la recette : impossible d&apos;en déduire les matières. L&apos;estimation se fait alors sur les ventes seules — c&apos;est ce qu&apos;il faut produire ou racheter pour tenir le même rythme.</div>
           {(voirTout.sans ? consoRythme.sansRecette : consoRythme.sansRecette.slice(0, 6)).map((p, i) => {
             const mult = vueConso === "semaine" ? 1 : vueConso === "mois" ? SEMAINES_PAR_MOIS : 52;
             return (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 9, padding: "7px 0", borderBottom: i < consoRythme.sansRecette.length - 1 ? `1px solid ${C.line}` : "none", flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 160px", minWidth: 0, fontSize: 13, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nom}{p.unit ? <span style={{ color: C.soft, fontWeight: 500 }}> · {p.unit}</span> : null}</div>
-                <b style={{ fontSize: 13, color: C.jam, flexShrink: 0 }}>{(p.uSem * mult).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} unités</b>
-                {p.gSem > 0 && <span style={{ fontSize: 11.5, color: C.soft, flexShrink: 0, minWidth: 62, textAlign: "right" }}>{fmtQty(p.gSem * mult)}</span>}
+                <div style={{ flex: "1 1 160px", minWidth: 0, fontSize: 15, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.nom}{p.unit ? <span style={{ color: C.soft2, fontWeight: 500 }}> · {p.unit}</span> : null}</div>
+                <b style={{ fontSize: 15, color: C.jam, flexShrink: 0 }}>{(p.uSem * mult).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} unités</b>
+                {p.gSem > 0 && <span style={{ fontSize: 13.5, color: C.soft2, flexShrink: 0, minWidth: 62, textAlign: "right" }}>{fmtQty(p.gSem * mult)}</span>}
               </div>
             );
           })}
@@ -5808,24 +5812,24 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
       <BlocPliant ouvert={!!blocs["ventes"]} onToggle={() => setBlocs((b) => ({ ...b, "ventes": !b["ventes"] }))} titre="Ce qui se vend" resume={prods.length ? `${prods.length} produit${prods.length > 1 ? "s" : ""} vendu${prods.length > 1 ? "s" : ""} sur ${cur.label}` : "aucune vente sur cette période"}>
       <div style={card()}>
         <div style={{ ...h2 }}>Produits les plus performants — {cur.label}</div>
-        {prods.length === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Aucune vente sur cette période.</div> : (voirTout.prods ? prods : prods.slice(0, 6)).map((p, i) => {
+        {prods.length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente sur cette période.</div> : (voirTout.prods ? prods : prods.slice(0, 6)).map((p, i) => {
           const catalogue = p.pid ? (products || []).find((x) => x.id === p.pid) : (products || []).find((x) => x.name === p.name);
           // Une seule ligne de contexte : ce qui fait agir, c'est la couverture de stock.
           const parSem = rythme[p.pid || p.name] || 0;
           const stockNow = catalogue ? Number(catalogue.stock) || 0 : null;
           const sem = (stockNow != null && parSem > 0) ? stockNow / parSem : null;
-          const couvCol = sem == null ? C.soft : sem < 1 ? C.jam : sem < 3 ? C.caramel : C.ok;
+          const couvCol = sem == null ? C.soft2 : sem < 1 ? C.jam : sem < 3 ? C.caramel : C.ok;
           return (
           <div key={(p.pid || p.name) + "-" + i} style={{ padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
             <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 4 }}>
-              <span style={{ width: 20, height: 20, borderRadius: 6, background: i < 3 ? C.jam : C.line, color: i < 3 ? "#fff" : C.soft, fontSize: 11, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{i + 1}</span>
-              <div style={{ flex: 1, minWidth: 0, fontSize: 13.5, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}{catalogue && catalogue.unit ? <span style={{ color: C.soft, fontWeight: 500 }}> · {catalogue.unit}</span> : null}</div>
-              <span style={{ fontSize: 13.5, fontWeight: 700, color: C.jam, flexShrink: 0 }}>{eur(p.ca)}</span>
+              <span style={{ width: 20, height: 20, borderRadius: 6, background: i < 3 ? C.jam : C.line, color: i < 3 ? "#fff" : C.soft2, fontSize: 13, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{i + 1}</span>
+              <div style={{ flex: 1, minWidth: 0, fontSize: 15.5, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}{catalogue && catalogue.unit ? <span style={{ color: C.soft2, fontWeight: 500 }}> · {catalogue.unit}</span> : null}</div>
+              <span style={{ fontSize: 15.5, fontWeight: 700, color: C.jam, flexShrink: 0 }}>{eur(p.ca)}</span>
             </div>
             <div style={{ height: 6, background: C.line, borderRadius: 3, overflow: "hidden", marginBottom: 4 }}>
               <div style={{ width: `${(p.ca / pMax) * 100}%`, height: "100%", background: C.jam, borderRadius: 3 }} />
             </div>
-            <div style={{ fontSize: 11.5, color: C.soft }}>
+            <div style={{ fontSize: 13.5, color: C.soft2 }}>
               <b style={{ color: C.ink }}>{p.qty}</b> vendus · <b style={{ color: C.ink }}>{Math.round((p.ca / (A.ca || 1)) * 100)}%</b> du CA
               {p.coutConnu && <> · marge <b style={{ color: p.marge > 0 ? C.ok : C.jam }}>{eur(p.marge)}</b></>}
               {stockNow != null && <> · stock <b style={{ color: C.ink }}>{stockNow}</b>{sem != null && <>, <b style={{ color: couvCol }}>{sem < 1 ? "moins d'une semaine" : `~${sem.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} sem.`}</b></>}</>}
@@ -5844,12 +5848,12 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
           const bv = {}; (clients || []).forEach((c) => { const v = (c.ville || "").trim() || "Non renseignée"; bv[v] = (bv[v] || 0) + 1; });
           const villes = Object.entries(bv).sort((a, b) => b[1] - a[1]).slice(0, 8);
           const vm = Math.max(1, ...villes.map(([, n]) => n));
-          if (!clients || !clients.length) return <div style={{ fontSize: 13, color: C.soft }}>Aucun client enregistré.</div>;
+          if (!clients || !clients.length) return <div style={{ fontSize: 15, color: C.soft2 }}>Aucun client enregistré.</div>;
           return villes.map(([v, n]) => (
             <div key={v} style={{ display: "flex", alignItems: "center", gap: 10, padding: "5px 0" }}>
-              <div style={{ width: 120, fontSize: 12.5, color: v === "Non renseignée" ? C.soft : C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 5 }}><MapPin size={12} color={C.soft} /> {v}</div>
-              <div style={{ flex: 1, height: 11, background: C.line, borderRadius: 6, overflow: "hidden" }}><div style={{ width: `${(n / vm) * 100}%`, height: "100%", background: v === "Non renseignée" ? C.soft : C.caramel, borderRadius: 6 }} /></div>
-              <div style={{ width: 26, textAlign: "right", fontSize: 12.5, fontWeight: 700, color: C.ink }}>{n}</div>
+              <div style={{ width: 120, fontSize: 14.5, color: v === "Non renseignée" ? C.soft2 : C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: 5 }}><MapPin size={12} color={C.soft2} /> {v}</div>
+              <div style={{ flex: 1, height: 11, background: C.line, borderRadius: 6, overflow: "hidden" }}><div style={{ width: `${(n / vm) * 100}%`, height: "100%", background: v === "Non renseignée" ? C.soft2 : C.caramel, borderRadius: 6 }} /></div>
+              <div style={{ width: 26, textAlign: "right", fontSize: 14.5, fontWeight: 700, color: C.ink }}>{n}</div>
             </div>
           ));
         })()}
@@ -5857,18 +5861,18 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
       <div style={card()}>
         <div style={{ ...h2 }}>Fréquentation (scans QR / ouvertures)</div>
-        {(visits || []).length === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Le comptage vient de démarrer : chaque scan du QR et chaque ouverture de la boutique sera compté ici.</div> : (() => {
+        {(visits || []).length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Le comptage vient de démarrer : chaque scan du QR et chaque ouverture de la boutique sera compté ici.</div> : (() => {
           const bd = {}; (visits || []).forEach((v) => { const d = new Date(v.ts); bd[`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`] = (bd[`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`] || 0) + 1; });
           const vs = []; const vdates = []; const n2 = new Date();
           for (let i = 29; i >= 0; i--) { const d = new Date(n2); d.setDate(n2.getDate() - i); vs.push(bd[`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`] || 0); vdates.push(d); }
           const vm = Math.max(1, ...vs);
           return <>
-            <div style={{ fontSize: 12, color: C.soft, marginTop: -6, marginBottom: 8 }}>{(visits || []).length} visite(s) au total · 30 derniers jours</div>
+            <div style={{ fontSize: 14, color: C.soft2, marginTop: -6, marginBottom: 8 }}>{(visits || []).length} visite(s) au total · 30 derniers jours</div>
             <div style={{ display: "flex", alignItems: "flex-end", gap: 2, height: 90 }}>
               {vs.map((v, i) => <div key={i} title={`${vdates[i].toLocaleDateString("fr-FR")} — ${v} visite(s)`} style={{ flex: 1, height: `${Math.max(v ? 6 : 1, (v / vm) * 100)}%`, background: v ? C.caramel : C.line, borderRadius: 3, alignSelf: "flex-end" }} />)}
             </div>
             <div style={{ display: "flex", gap: 2, marginTop: 4 }}>
-              {vs.map((v, i) => <div key={i} style={{ flex: 1, textAlign: "center", fontSize: 8.5, color: C.soft, fontWeight: 600 }}>{i % 5 === 0 ? vdates[i].toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) : ""}</div>)}
+              {vs.map((v, i) => <div key={i} style={{ flex: 1, textAlign: "center", fontSize: 8.5, color: C.soft2, fontWeight: 600 }}>{i % 5 === 0 ? vdates[i].toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) : ""}</div>)}
             </div>
           </>;
         })()}
