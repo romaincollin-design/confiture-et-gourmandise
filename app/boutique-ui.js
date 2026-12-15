@@ -5,12 +5,12 @@ import {
   Users, Settings, ChevronRight, ChevronLeft, ChevronDown, QrCode, Send, CreditCard,
   Smartphone, Power, Store, Sparkles, Trash2, X, MessageCircle, Copy, Lock, Globe,
   Calendar, BarChart3, TrendingUp, Percent, Wallet, Phone, Download, Database,
-  Search, Printer, AlertTriangle, Info, ArrowRight, MoreHorizontal, Boxes
+  Search, Printer, AlertTriangle, Info, ArrowRight, MoreHorizontal, Boxes, LayoutGrid, Heart, Star
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
 const FONT = `
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Raleway:wght@300;400;500;600;700&family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,900&family=Work+Sans:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Raleway:wght@400;500;600;700;800;900&display=swap');
 * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 /* Raleway affiche par défaut des chiffres « à l'ancienne » (le 9 descend, le 5 flotte, les colonnes ne s'alignent pas) : on impose des chiffres de même hauteur partout. */
 * { font-variant-numeric: lining-nums; }
@@ -32,13 +32,13 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .ca-anim { animation: caIn .35s cubic-bezier(.2,.7,.3,1) backwards; }
 /* Coffrets : une grille, des titres de colonnes au bureau ; sur téléphone la ligne s'empile (article en entier, puis qté / achat / total) */
 .cof-h, .cof-l { display: grid; grid-template-columns: minmax(0,1fr) 112px 92px 84px 36px; gap: 8px; align-items: end; }
-.cof-h { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8C8068; font-weight: 600; padding: 0 0 6px; }
+.cof-h { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8C8068; font-weight: 600; padding: 0 0 6px; }
 .cof-h .r { text-align: right; }
 .cof-l { padding: 8px 0 2px; border-top: 1px solid #241F1718; }
 .cof-l:first-of-type { border-top: none; }
 .cof-note { font-size: 11.5px; color: #8C8068; padding: 3px 0 8px; }
 .cof-cell { display: block; min-width: 0; }
-.cof-lab { display: none; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #8C8068; font-weight: 600; margin-bottom: 3px; }
+.cof-lab { display: none; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #8C8068; font-weight: 600; margin-bottom: 3px; }
 .np-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
 .np-main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .np-g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -73,7 +73,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .cof2-card { background: #FBF6EA; border: 1px solid #241F1718; border-radius: 16px; padding: 16px; margin-bottom: 12px; }
 .cof2-head { display: flex; align-items: center; gap: 14px; margin: 10px 0 16px; }
 .cof2-vign { width: 64px; height: 64px; border-radius: 16px; background: #fff; display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 1px 3px #241F1722; }
-.cof2-titre { display: block; width: 100%; box-sizing: border-box; font-family: 'Pacifico', cursive; font-size: clamp(26px, 4.2vw, 42px); line-height: 1.2; color: #7A2B33; background: transparent; border: none; border-bottom: 2px dashed transparent; border-radius: 0; padding: 0; outline: none; font-weight: 400; box-shadow: none; }
+.cof2-titre { display: block; width: 100%; box-sizing: border-box; font-family: 'Raleway', sans-serif; font-weight: 800; font-size: clamp(26px, 4.2vw, 42px); line-height: 1.2; color: #7A2B33; background: transparent; border: none; border-bottom: 2px dashed transparent; border-radius: 0; padding: 0; outline: none; font-weight: 400; box-shadow: none; }
 .cof2-titre:hover, .cof2-titre:focus { border-bottom-color: #7A2B3355; }
 .cof2-sub { font-size: 14px; color: #8C8068; margin-top: 2px; }
 .cof2-tog { display: flex; width: 100%; align-items: center; justify-content: space-between; background: transparent; border: none; padding: 0; cursor: pointer; text-align: left; }
@@ -100,7 +100,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .cof2-nouv { display: flex; width: 100%; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; background: transparent; color: #7A2B33; border: 1.5px dashed #241F1733; border-radius: 12px; padding: 14px; font-weight: 700; font-size: 15px; cursor: pointer; }
 .cof2 { container-type: inline-size; }
 .cof2-h, .cof2-r { display: grid; grid-template-columns: minmax(0,1fr) 80px 98px 112px 68px 30px; column-gap: 8px; align-items: center; }
-.cof2-h { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #8C8068; font-weight: 600; padding: 4px 0 10px; border-bottom: 1px solid #241F1718; }
+.cof2-h { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #8C8068; font-weight: 600; padding: 4px 0 10px; border-bottom: 1px solid #241F1718; }
 .cof2-h .r { text-align: right; } .cof2-h .c { text-align: center; }
 .cof2-r { padding: 10px 0; border-top: 1px solid #241F1710; }
 .cof2-art { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -122,7 +122,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .cof2-in.vide::placeholder { color: #a6482a; opacity: 1; font-weight: 600; }
 .cof2-in.lib { display: block; resize: none; overflow: hidden; min-height: 0 !important; line-height: 1.2; font-family: inherit; text-align: left; font-weight: 600; font-size: 15px; padding-left: 0; padding-right: 0; border-radius: 0; }
 .cof2-ajout { margin-top: 8px; background: #fff; color: #7A2B33; border: 1.5px solid #7A2B33; border-radius: 10px; padding: 9px 14px; font-weight: 600; cursor: pointer; font-size: 13px; }
-.cof2-sep { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #B5722B; font-weight: 700; margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid #241F1718; }
+.cof2-sep { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #B5722B; font-weight: 700; margin: 18px 0 2px; padding-top: 12px; border-top: 1px solid #241F1718; }
 .cof2-alerte { margin-top: 14px; background: #F8DCD6; color: #a6482a; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 500; }
 @container (max-width: 600px) {
   .cof2-h { display: none; }
@@ -138,7 +138,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .cof2-tiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 12px; }
 .cof2-tile { background: #FBF6EA; border: 1px solid #241F1718; border-radius: 16px; padding: 16px; min-height: 168px; display: flex; flex-direction: column; min-width: 0; }
 .cof2-tile.noir { background: #16140F; color: #F3ECD6; border-color: #16140F; }
-.cof2-tl { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #8C8068; min-height: 30px; }
+.cof2-tl { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #8C8068; min-height: 30px; }
 .cof2-tile.noir .cof2-tl { color: #F3ECD6cc; }
 .cof2-tv { font-size: 28px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
 .cof2-td { font-size: 12.5px; color: #8C8068; margin-top: 8px; }
@@ -172,29 +172,39 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 /* Caisse (maquette 6) : cartes VERTICALES de même hauteur (grand dessin en haut), ticket « Vente en cours » complet à droite. */
 .caisse-products { min-width: 0; }
 .caisse-seg { display: flex; gap: 4px; padding: 5px; background: #E9E0CB; border-radius: 16px; overflow-x: auto; max-width: 100%; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
-.caisse-seg button { flex: 1 0 auto; border: none; background: transparent; color: #8C8068; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 40px; font-family: inherit; }
+.caisse-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1 0 auto; border: none; background: transparent; color: #8C8068; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 40px; font-family: inherit; }
 .caisse-seg button.on { background: #7A2B33; color: #fff; font-weight: 700; }
+.caisse-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ccat { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 0; padding: 10px 10px 14px; background: #FBF6E9; border: 1px solid #E4D9BF; border-radius: 16px; cursor: pointer; font-family: inherit; color: #3A2A22; }
+.ccat:active { transform: scale(.98); }
+.ccat-img { width: 100%; height: 148px; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.ccat-name { font-size: 18px; font-weight: 800; color: #7A2B33; text-align: center; line-height: 1.2; }
+.ccat-n { font-size: 12.5px; color: #8C8068; }
+.ccat-badge { position: absolute; top: 8px; right: 8px; background: #7A2B33; color: #fff; border-radius: 999px; min-width: 24px; height: 24px; padding: 0 7px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.caisse-bar { position: sticky; bottom: 70px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #7A2B33; color: #fff; border: none; border-radius: 14px; padding: 12px 16px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 14px; box-shadow: 0 6px 18px #7A2B3340; font-family: inherit; }
 .caisse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; align-items: stretch; }
 .cprod { display: flex; flex-direction: column; align-items: stretch; background: #FBF6EA; border: 1.5px solid #241F1718; border-radius: 16px; padding: 10px 8px 12px; gap: 6px; min-width: 0; }
 .cprod-sel { background: #fff; border-color: #7A2B33; }
 .cprod-main { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; background: none; border: none; padding: 0; margin: 0; cursor: pointer; font: inherit; color: inherit; }
-.cprod-img { width: 100%; max-width: 116px; aspect-ratio: 1 / 1; background: #fff; border-radius: 14px; display: grid; place-items: center; margin-bottom: 4px; }
-.cprod-name { font-size: 14.5px; font-weight: 600; color: #241F17; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
-.cprod-unit { font-size: 12.5px; color: #8C8068; line-height: 1.3; }
+.cprod-img { width: 100%; max-width: none; aspect-ratio: 1.1 / 1; background: #fff; border-radius: 14px; display: grid; place-items: center; margin-bottom: 4px; }
+.cprod-name { font-size: 16px; font-weight: 800; color: #241F17; line-height: 1.25; min-height: 2.5em; display: flex; align-items: center; justify-content: center; }
+.cprod-unit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 6px; font-size: 13px; color: #8C8068; line-height: 1.3; }
 .cprod-unit b { font-weight: 700; }
-.cprod-price { font-size: 19px; font-weight: 800; color: #7A2B33; font-variant-numeric: lining-nums tabular-nums; margin-top: 2px; }
-.cprod-step { height: 38px; display: flex; align-items: center; justify-content: center; }
+.cprod-price { font-size: 23px; font-weight: 800; color: #7A2B33; font-variant-numeric: lining-nums tabular-nums; margin-top: 2px; }
+.cprod-step { height: 46px; display: flex; align-items: center; justify-content: center; }
 .cprod-stepper { display: inline-flex; align-items: center; background: #fff; border: 1px solid #241F1726; border-radius: 10px; }
-.cprod-stepper button { width: 38px; height: 34px; border: none; background: transparent; color: #7A2B33; cursor: pointer; display: grid; place-items: center; }
+.cprod-stepper button { width: 46px; height: 42px; border: none; background: transparent; color: #7A2B33; cursor: pointer; display: grid; place-items: center; }
 .cprod-stepper span { min-width: 26px; text-align: center; font-weight: 700; font-size: 15px; font-variant-numeric: lining-nums tabular-nums; }
 .caisse-tkt { background: #FBF6EA; border: 1px solid #241F1718; border-radius: 18px; padding: 16px 16px 18px; box-sizing: border-box; max-width: 100%; }
-.caisse-tkt-h { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8C8068; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #241F1718; }
+.caisse-tkt-h { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #8C8068; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #241F1718; }
 .caisse-tkt-l { padding: 8px 0; border-bottom: 1px solid #241F1718; font-variant-numeric: lining-nums tabular-nums; }
 .caisse-tkt-total { font-size: 38px; font-weight: 800; color: #7A2B33; margin: 14px 0 12px; font-variant-numeric: lining-nums tabular-nums; line-height: 1.1; }
 .caisse-encaisser { width: 100%; background: #7A2B33; color: #fff; border: none; border-radius: 12px; padding: 16px 14px; font-weight: 700; font-size: 18px; cursor: pointer; font-family: inherit; }
 .caisse-encaisser:disabled { opacity: .45; cursor: default; }
 @media (min-width: 721px) {
   .caisse-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; }
+  .caisse-cats { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .caisse-bar { display: none; }
   .cprod { padding: 12px 10px 14px; }
 }
 @media (min-width: 1000px) {
@@ -217,7 +227,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
    fois, lignes dessous, colonnes alignées. L'œil n'a pas à réapprendre à lire d'un bloc
    à l'autre. .pf-ing = recette (une cellule par ingrédient), .pf-duo = libellé + montant. */
 .pf-duo { display: grid; grid-template-columns: minmax(0, 2fr) 128px 40px; gap: 8px; align-items: end; padding: 5px 0; border-bottom: 1px solid #241F1718; }
-.pf-head { border-bottom: none; padding: 6px 0 2px; align-items: end; font-size: 10.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: #8C8068; }
+.pf-head { border-bottom: none; padding: 6px 0 2px; align-items: end; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: #8C8068; }
 .pf-lbl { display: none; }
 /* --- Fiche de fournée : contenu au centre, résumé collant à droite (maquette v8-16) --- */
 .fiche-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
@@ -231,7 +241,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .fiche-sec { scroll-margin-top: 72px; max-width: 100%; }
 .fiche-tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: stretch; }
 .fiche-tuile { display: flex; flex-direction: column; justify-content: flex-start; gap: 4px; min-height: 104px; min-width: 0; background: #fff; border: 1px solid #241F1718; border-radius: 14px; padding: 11px 12px; }
-.fiche-tuile .k { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: #8C8068; font-weight: 700; line-height: 1.3; min-height: 2.6em; }
+.fiche-tuile .k { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #8C8068; font-weight: 700; line-height: 1.3; min-height: 2.6em; }
 .fiche-tuile .v { font-size: 26px; font-weight: 800; color: #241F17; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
 .fiche-tuile .s { font-size: 11.5px; color: #8C8068; margin-top: auto; }
 .fiche-tuile input { max-width: 100%; }
@@ -239,7 +249,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .fiche-valider-bas { display: block; }
 .fiche-fmt-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin-bottom: 14px; }
 .fiche-fmt { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; font-variant-numeric: lining-nums tabular-nums; }
-.fiche-fmt th { text-align: left; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8C8068; font-weight: 700; padding: 6px 8px; border-bottom: 1px solid #241F1718; white-space: nowrap; }
+.fiche-fmt th { text-align: left; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #8C8068; font-weight: 700; padding: 6px 8px; border-bottom: 1px solid #241F1718; white-space: nowrap; }
 .fiche-fmt td { padding: 9px 8px; border-bottom: 1px solid #241F1710; vertical-align: middle; }
 @media (min-width: 900px) {
   .fiche-grid { grid-template-columns: minmax(0, 780px) 290px; gap: 20px; }
@@ -266,7 +276,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 @media (max-width: 720px) {
   /* Le ticket de caisse remonte au-dessus de la barre d'onglets, sinon il la recouvre. */
   .caisse-chip { display: inline-block; }
-  .caisse-closebtn, .caisse-lbl, .caisse-hint { display: none !important; }
+  .caisse-closebtn, .caisse-lbl, .caisse-hint, .hdr-tag { display: none !important; }
   .caisse-mobilebar { display: flex; position: fixed; left: 14px; right: 14px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 60; background: #7A2B33; color: #fff; border: none; border-radius: 14px; padding: 14px 16px; align-items: center; justify-content: space-between; box-shadow: 0 12px 28px -10px #00000070; cursor: pointer; }
   .pro-shell { flex-direction: column; min-height: 0; }
   /* Onglets en BAS sur téléphone : au marché on tient l'appareil d'une main, le haut de
@@ -281,10 +291,13 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
   .caisse-seg button { flex: 1 1 28%; padding: 10px 8px; }
   .m-hide { display: none; }
   .st-marge { min-width: 0 !important; }
+  .st-marge th { font-size: 12px !important; white-space: nowrap; padding-left: 2px !important; padding-right: 2px !important; }
+  .st-marge td { padding-left: 2px !important; padding-right: 2px !important; font-size: 14px; }
+  .st-marge td:first-child { max-width: 112px; }
+  .st-marge td:first-child > div > span:first-child { width: 30px !important; height: 30px !important; }
   .st-dow { display: none; }
   .vente-l { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
   .caisse-grid { grid-auto-rows: auto; }
-  .cprod-img { max-width: 96px; }
   .pro-tab .ic-nav { display: inline-block; }
   .lbl-m { display: inline; }
   .nav-plus { display: flex; }
@@ -326,7 +339,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 /* --- Stock --- */
 .stk-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
 .stk-tuile { border-radius: 16px; padding: 16px 18px; min-height: 142px; box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; }
-.stk-tl { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; line-height: 1.25; min-height: 2.5em; }
+.stk-tl { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; line-height: 1.25; min-height: 2.5em; }
 .stk-tv { font-size: 34px; font-weight: 700; line-height: 1.1; margin-top: 4px; font-variant-numeric: lining-nums tabular-nums; }
 .stk-td { font-size: 13.5px; margin-top: 6px; line-height: 1.3; }
 .stk-filtres { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 4px; padding: 6px; border-radius: 16px; background: #E9E0CB; margin-bottom: 16px; box-sizing: border-box; }
@@ -334,7 +347,7 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .stk-f.on { background: #7A2B33; color: #fff; }
 .stk-liste { background: #FBF6EA; border-radius: 18px; padding: 8px 18px 14px; width: 100%; max-width: 100%; box-sizing: border-box; font-variant-numeric: lining-nums tabular-nums; }
 .stk-head, .stk-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 210px 124px 110px 88px; gap: 14px; align-items: center; }
-.stk-head { padding: 14px 0 10px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8C8068; font-weight: 600; border-bottom: 1px solid #241F1718; }
+.stk-head { padding: 14px 0 10px; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: #8C8068; font-weight: 600; border-bottom: 1px solid #241F1718; }
 .stk-cat { margin: 0 -18px; padding: 12px 18px; background: #F3EBD8; font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: #8C8068; font-weight: 500; border-bottom: 1px solid #241F1718; }
 .stk-row { padding: 14px 0 12px; }
 .stk-pic { width: 56px; height: 56px; border-radius: 12px; background: #fff; display: grid; place-items: center; flex-shrink: 0; }
@@ -389,7 +402,8 @@ const C = {
   ink: "#241F17", soft: "#8C8068", soft2: "#6E6452", line: "#241F1718",
   jam: "#7A2B33", caramel: "#B5722B", ok: "#3F7A4B",
 };
-const SCRIPT = "'Pacifico', cursive";
+const LOGOFONT = "'Pacifico', cursive";
+const TITRE = "'Raleway', system-ui, sans-serif";
 const SANS = "'Raleway', system-ui, sans-serif";
 const eur = (n) => (Number.isInteger(n) ? n + " €" : n.toFixed(2).replace(".", ",") + " €");
 const csvCell = (v) => { const s = String(v ?? ""); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
@@ -735,7 +749,7 @@ function BoxCarousel({ products, onCommander }) {
   const kits = boxes.filter((b) => !(boxInfo(b) || {}).noel && /pissa|gourmand/i.test(b.name));
   return (
     <div style={{ padding: "18px 0 4px 18px", textAlign: "left" }}>
-      <div style={{ fontFamily: SCRIPT, fontSize: 24, color: C.jam }}>Nos box à offrir</div>
+      <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, color: C.jam }}>Nos box à offrir</div>
       <div style={{ fontSize: 15, color: C.soft2, marginTop: 2 }}>Faites glisser →</div>
       <div className="ca-noscroll" onScroll={(e) => setIdx(Math.round(e.currentTarget.scrollLeft / 264))} style={{ display: "flex", gap: 12, overflowX: "auto", scrollSnapType: "x mandatory", marginTop: 10, padding: "0 18px 6px 0" }}>
         {boxes.map((b) => {
@@ -746,10 +760,10 @@ function BoxCarousel({ products, onCommander }) {
               {inf.noel && <div style={{ position: "absolute", top: 10, left: 10, background: C.jam, color: "#fff", fontSize: 12.5, fontWeight: 700, letterSpacing: ".08em", padding: "4px 9px", borderRadius: 99 }}>OFFRE DE NOËL</div>}
               <div style={{ height: 104, background: inf.noel ? "#F3E2DF" : "#F4ECDB", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>{inf.vis.map(([k, col], i) => <Illu key={i} k={k} col={col} s={i ? 54 : 62} />)}</div>
               <div style={{ padding: "12px 14px 14px" }}>
-                <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam, lineHeight: 1.25 }}>{b.name}</div>
+                <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 21, color: C.jam, lineHeight: 1.25 }}>{b.name}</div>
                 <div style={{ fontSize: 15, color: C.soft2, lineHeight: 1.4, marginTop: 3, minHeight: 38 }}>{inf.desc}</div>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10 }}>
-                  <div><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(b.price)}</span>{barre > b.price && <span style={{ fontSize: 14, color: C.soft2, textDecoration: "line-through", marginLeft: 6 }}>{eur(barre)}</span>}</div>
+                  <div><span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>{eur(b.price)}</span>{barre > b.price && <span style={{ fontSize: 14, color: C.soft2, textDecoration: "line-through", marginLeft: 6 }}>{eur(barre)}</span>}</div>
                   <button onClick={() => onCommander(b.id)} className="ca-tap" style={{ border: "none", borderRadius: 13, padding: "10px 16px", fontSize: 15, fontWeight: 700, background: C.jam, color: "#fff", cursor: "pointer" }}>Commander</button>
                 </div>
               </div>
@@ -766,63 +780,54 @@ function NoelVignette({ onCommander }) {
   return (
     <div style={{ margin: "4px 0 6px", borderRadius: 18, background: C.jam, color: "#fff", padding: "16px 16px 14px", position: "relative", overflow: "hidden", textAlign: "left" }}>
       <div style={{ position: "absolute", right: -6, bottom: -4, opacity: .95 }}><Illu k="loaf" col="#C98A4B" s={86} /></div>
-      <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "#F3D9A8" }}>Offre spéciale Noël</div>
-      <div style={{ fontFamily: SCRIPT, fontSize: 25, lineHeight: 1.25, marginTop: 4, maxWidth: 230 }}>Réservez vos pains d'épices</div>
+      <div style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, fontWeight: 800, color: "#F3D9A8" }}><Sparkles size={16} /> Offre de Noël</div>
+      <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 25, lineHeight: 1.25, marginTop: 4, maxWidth: 230 }}>Réservez vos pains d'épices</div>
       <div style={{ fontSize: 15, lineHeight: 1.4, marginTop: 4, maxWidth: 220, opacity: .95 }}>Au miel de nos montagnes.</div>
       <button onClick={onCommander} className="ca-tap" style={{ marginTop: 12, border: "none", borderRadius: 13, padding: "11px 20px", background: "#fff", color: C.jam, fontWeight: 700, fontSize: 16, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 6 }}>Commander <ChevronRight size={16} /></button>
     </div>
   );
 }
 
+function ActionTile({ icon, label, onClick, href, color }) {
+  const st = { display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 7, minWidth: 0, minHeight: 84, padding: "12px 2px", background: "#fff", border: `1.5px solid ${C.line}`, borderRadius: 16, color: C.ink, cursor: "pointer", fontFamily: "inherit", textDecoration: "none", fontSize: 12.5, fontWeight: 700, lineHeight: 1.2, textAlign: "center" };
+  const inner = (<><span style={{ width: 40, height: 40, borderRadius: "50%", background: (color || C.jam) + "18", color: color || C.jam, display: "grid", placeItems: "center" }}>{icon}</span><span style={{ maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span></>);
+  return href ? <a href={href} target="_blank" rel="noreferrer" className="ca-tap" style={st}>{inner}</a> : <button onClick={onClick} className="ca-tap" style={st}>{inner}</button>;
+}
+
 function Welcome({ setStep, setIntent, setShopFocus, products, add, profile, returning, cust, reviews }) {
   const versFetes = (id) => { if (id) add(id); setIntent("order"); if (setShopFocus) setShopFocus("fetes:" + Date.now()); setStep("shop"); };
-  const steps = [["1", "Coordonnées"], ["2", "Saveurs"], ["3", "Commande"]];
   const avg = reviews && reviews.length ? (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length) : 0;
+  const quick = [[MapPin, "Circuit court"], [Heart, "Fait main"], [Users, "Producteurs locaux"]];
   return (
     <div className="ca-anim">
-      <div style={{ background: "#ECE1CC", borderBottom: `1px solid ${C.line}`, padding: "26px 24px 12px", textAlign: "center" }}>
-        <div style={{ width: 78, height: 78, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
-          <span style={{ fontFamily: SCRIPT, fontSize: 27, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.5px", transform: "translate(-2px, -3px)" }}>C&amp;G</span>
+      <div style={{ background: "#ECE1CC", borderBottom: `1px solid ${C.line}`, padding: "22px 20px 6px", textAlign: "center" }}>
+        <div style={{ width: 64, height: 64, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 8px", boxShadow: "0 3px 10px #7A2B3340" }}>
+          <span style={{ fontFamily: LOGOFONT, fontSize: 23, lineHeight: 1, whiteSpace: "nowrap", transform: "translate(-1px, -2px)" }}>C&amp;G</span>
         </div>
-        <div style={{ fontSize: 13.5, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
-        <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft2, marginTop: 6 }}>Bienvenue · Association artisanale</div>
-        <h1 style={{ fontFamily: SCRIPT, fontSize: 38, lineHeight: 1.22, margin: "8px 0 0", color: C.jam }}>{profile.name}</h1>
-        <div style={{ fontFamily: SCRIPT, fontSize: 16.5, lineHeight: 1.3, color: C.ink, marginTop: 2, padding: "0 6px" }}>{profile.tag}</div>
+        <h1 style={{ fontFamily: LOGOFONT, fontSize: 40, lineHeight: 1.2, margin: "4px 0 0", color: C.jam, fontWeight: 400 }}>{profile.name}</h1>
+        <div style={{ fontFamily: TITRE, fontWeight: 700, fontSize: 15, lineHeight: 1.3, color: C.soft2, marginTop: 2 }}>{profile.tag}</div>
         <Hero />
       </div>
-      <div style={{ padding: "18px 24px 6px", textAlign: "center" }}>
-        <p style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 22, lineHeight: 1.35, margin: "0 0 16px" }}>{profile.tagline}</p>
-        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 6, marginBottom: 18 }}>
-          {["Circuit court", "Fait main", "Producteurs indépendants"].map((t) => (<span key={t} style={{ fontSize: 14, fontWeight: 600, color: C.jam, background: "#7A2B3314", padding: "6px 13px", borderRadius: 20 }}>{t}</span>))}
+      <div style={{ padding: "18px 18px 4px", textAlign: "center" }}>
+        {returning && cust?.prenom ? (
+          <BigBtn onClick={() => { setIntent("order"); setStep("shop"); }}><ShoppingBag size={20} /> Bon retour {cust.prenom}, commander</BigBtn>
+        ) : (
+          <BigBtn onClick={() => { setIntent("order"); setStep("coords"); }}><ShoppingBag size={20} /> Commander</BigBtn>
+        )}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 8, margin: "14px 0 16px" }}>
+          {quick.map(([Ic, t]) => (<div key={t} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4, fontSize: 13, fontWeight: 700, color: C.jam, lineHeight: 1.2 }}><Ic size={22} strokeWidth={2} /><span>{t}</span></div>))}
         </div>
         <NoelVignette onCommander={() => versFetes()} />
       </div>
       <BoxCarousel products={products} onCommander={versFetes} />
-      <div style={{ padding: "10px 24px 28px", textAlign: "center" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 5, marginBottom: 18 }}>
-          {steps.map(([n, l], i) => (
-            <div key={n} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-              <span style={{ width: 21, height: 21, borderRadius: "50%", background: C.jam, color: "#fff", fontSize: 13.5, fontWeight: 700, display: "grid", placeItems: "center", flexShrink: 0 }}>{n}</span>
-              <span style={{ fontSize: 14, color: C.soft2, fontWeight: 600 }}>{l}</span>
-              {i < 2 && <ChevronRight size={13} color={C.soft2} />}
-            </div>
-          ))}
+      <div style={{ padding: "6px 18px 26px", textAlign: "center" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, minmax(0, 1fr))", gap: 8 }}>
+          <WhatsAppBtn profile={profile} tile />
+          <ShareBtn cust={cust} tile />
+          <ActionTile icon={<Star size={20} />} label={avg ? avg.toFixed(1) + " · " + reviews.length + " avis" : "Avis"} onClick={() => setStep("avis")} color={C.caramel} />
+          <ActionTile icon={<Phone size={20} />} label="Contact" onClick={() => { if (returning && cust && cust.prenom) { setStep("contact"); } else { setIntent("contact"); setStep("coords"); } }} color={C.board} />
         </div>
-        {returning && cust?.prenom ? (
-          <>
-            <BigBtn onClick={() => { setIntent("order"); setStep("shop"); }}>Bon retour {cust.prenom} — Commander <ChevronRight size={16} /></BigBtn>
-            <GhostBtn onClick={() => { setIntent("order"); setStep("coords"); }}>Modifier mes coordonnées</GhostBtn>
-          </>
-        ) : (
-          <BigBtn onClick={() => { setIntent("order"); setStep("coords"); }}>Entrer dans la boutique <ChevronRight size={16} /></BigBtn>
-        )}
-        <WhatsAppBtn profile={profile} />
-        <ShareBtn cust={cust} />
-        <button onClick={() => setStep("avis")} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-          <Stars value={avg ? Math.round(avg) : 5} size={15} /> {reviews && reviews.length ? `${avg.toFixed(1)} · ${reviews.length} avis — donner le mien` : "Donner votre avis"}
-        </button>
         <InstallBanner />
-        <button onClick={() => { if (returning && cust && cust.prenom) { setStep("contact"); } else { setIntent("contact"); setStep("coords"); } }} className="ca-tap" style={{ width: "100%", marginTop: 12, background: "transparent", border: "none", color: C.soft2, fontSize: 15, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 7, textDecoration: "underline", textUnderlineOffset: 3 }}><Smartphone size={14} /> Enregistrer nos coordonnées</button>
       </div>
     </div>
   );
@@ -849,8 +854,8 @@ function Contact({ setStep, profile }) {
       <StepHead onBack={() => setStep("welcome")} title="Nos coordonnées" sub="Gardez le stand dans votre poche" />
       <div style={{ background: C.board, color: C.chalk, borderRadius: 16, padding: 22, textAlign: "center", marginBottom: 16 }}>
         <div style={{ fontSize: 15, color: "#d8b46a" }}>✦ &nbsp; ✦ &nbsp; ✦</div>
-        <div style={{ fontFamily: SCRIPT, fontSize: 30, marginTop: 6 }}>{profile.name}</div>
-        <div style={{ fontSize: 13.5, letterSpacing: ".12em", textTransform: "uppercase", opacity: .75, marginBottom: 18, padding: "0 8px" }}>{profile.tag}</div>
+        <div style={{ fontFamily: LOGOFONT, fontSize: 30, marginTop: 6 }}>{profile.name}</div>
+        <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", opacity: .75, marginBottom: 18, padding: "0 8px" }}>{profile.tag}</div>
         {[[Smartphone, profile.tel], [Mail, profile.email], [Globe, siteShort], [MapPin, "Sur le marché · livraison dans la semaine"]].map(([Ic, v], i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, justifyContent: "center", fontSize: 15.5, padding: "6px 0" }}>
             <Ic size={16} color="#d8b46a" /> {v}
@@ -894,7 +899,7 @@ function Coords({ cust, setCust, setStep, upsertClient, intent, profile }) {
     <div className="ca-anim" style={{ padding: "14px 22px 28px" }}>
       <div style={{ textAlign: "center", marginBottom: 12 }}>
         <div style={{ maxWidth: 110, margin: "0 auto" }}><Hero /></div>
-        <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: "6px 0 0", color: C.jam }}>Ravis de vous voir&nbsp;!</h2>
+        <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 30, margin: "6px 0 0", color: C.jam }}>Ravis de vous voir&nbsp;!</h2>
         <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.45, margin: "6px 10px 0", fontWeight: 500 }}>Laissez vos coordonnées : commandez et recevez nos fournées en avant-première.</p>
       </div>
       <form autoComplete="on" onSubmit={(e) => { e.preventDefault(); valider(); }}>
@@ -922,7 +927,7 @@ function LeadDone({ setStep, resetClient, cust }) {
   return (
     <div className="ca-anim" style={{ padding: "32px 24px 34px", textAlign: "center" }}>
       <div style={{ width: 62, height: 62, borderRadius: 20, background: "#3F7A4B18", display: "grid", placeItems: "center", margin: "0 auto 14px" }}><Check size={30} color={C.ok} /></div>
-      <h2 style={{ fontFamily: SCRIPT, fontSize: 26, margin: "0 0 6px", color: C.jam }}>Merci{cust?.prenom ? `, ${cust.prenom}` : ""} !</h2>
+      <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 26, margin: "0 0 6px", color: C.jam }}>Merci{cust?.prenom ? `, ${cust.prenom}` : ""} !</h2>
       <p style={{ color: C.soft2, fontSize: 15, margin: "0 0 22px", lineHeight: 1.55 }}>Vos coordonnées sont bien enregistrées. On vous préviendra de nos nouvelles fournées et de nos offres.</p>
       <BigBtn onClick={() => setStep("shop")}><ShoppingBag size={16} /> Voir nos saveurs</BigBtn>
       <GhostBtn onClick={() => setStep("contact")}><Smartphone size={16} /> Enregistrer nos coordonnées</GhostBtn>
@@ -946,51 +951,64 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
       <div style={{ padding: "0 22px" }}>
         <button onClick={() => setStep("welcome")} className="ca-tap" style={backBtn()}><ChevronLeft size={16} /> Retour</button>
         <div style={{ textAlign: "center", margin: "4px 0 12px" }}>
-          <div style={{ fontSize: 13.5, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
-          <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: "2px 0 0", color: C.jam }}>Nos Saveurs</h2>
-          <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft2 }}>choisissez une catégorie</div>
+          <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 30, margin: "2px 0 0", color: C.jam }}>Nos saveurs</h2>
         </div>
       </div>
-      {cats.map((cat) => {
-        const items = cat === FETES ? fetes : products.filter((p) => p.active !== false && p.cat === cat);
-        const isOpen = !!open[cat];
-        return (
-          <div key={cat} style={{ borderTop: `1px solid ${C.line}` }}>
-            <button onClick={() => toggle(cat)} className="ca-tap" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "14px 22px", background: isOpen ? "#7A2B3308" : "transparent", border: "none", cursor: "pointer", textAlign: "left" }}>
-              <div>
-                <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{cat}</div>
-                <div style={{ fontSize: 13.5, fontWeight: 600, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft2, marginTop: 2, lineHeight: 1.45 }}>{CAT_SUB[cat] || ""} · {items.length} produit{items.length > 1 ? "s" : ""}</div>
-              </div>
-              <ChevronDown size={20} color={C.soft2} style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />
-            </button>
-            {isOpen && items.map((p) => {
-              const q = cart[p.id] || 0; const out = p.stock === 0 && !p.soon; const bx = p.cat === "Coffrets" ? boxInfo(p) : null;
-              return (
-                <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 22px", borderTop: `1px solid ${C.line}`, opacity: p.soon ? .6 : 1 }}>
-                  <div style={{ width: 46, height: 46, borderRadius: 11, background: C.cream, display: "grid", placeItems: "center", flexShrink: 0 }}>{bx ? <Illu k={bx.vis[0][0]} col={bx.vis[0][1]} s={40} /> : <Illu k={illuDe(p)} col={couleurDe(p)} />}</div>
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 600, fontSize: 15.5 }}>{p.name}{bx && bx.noel && <span style={{ fontSize: 12.5, fontWeight: 700, background: C.jam, color: "#fff", padding: "2px 7px", borderRadius: 99, marginLeft: 6, verticalAlign: 2 }}>NOËL</span>}</div>
-                    {bx && <div style={{ fontSize: 14, color: C.soft2, lineHeight: 1.35, marginTop: 1 }}>{bx.desc}</div>}
-                    <div style={{ fontSize: 14, color: C.soft2 }}>
-                      <span style={{ fontFamily: SCRIPT, color: C.jam, fontSize: 15 }}>{eur(p.price)}</span>{bx ? "" : <> · {p.unit}</>}
-                      {out && <span style={{ color: C.caramel, fontWeight: 600 }}> · sur commande</span>}
-                    </div>
-                  </div>
-                  {p.soon ? <Pill>Bientôt</Pill> : q === 0 ? (
-                    <button onClick={() => add(p.id)} className="ca-tap" style={{ border: `1.5px solid ${out ? C.caramel : C.jam}`, background: out ? C.paper : C.jam, color: out ? C.caramel : "#fff", borderRadius: 10, padding: "9px 15px", fontSize: 15, fontWeight: 600, display: "flex", alignItems: "center", gap: 6, cursor: "pointer", flexShrink: 0 }}>{out ? <ShoppingBag size={15} /> : <Plus size={16} />} Ajouter</button>
-                  ) : (
-                    <div style={{ display: "flex", alignItems: "center", gap: 4, background: C.jam, borderRadius: 10, padding: 3, flexShrink: 0 }}>
-                      <Sq onClick={() => sub1(p.id)}><Minus size={15} color="#fff" /></Sq>
-                      <span style={{ minWidth: 18, textAlign: "center", color: "#fff", fontWeight: 700, fontSize: 15 }}>{q}</span>
-                      <Sq onClick={() => add(p.id)}><Plus size={15} color="#fff" /></Sq>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+      {(() => {
+        const itemsDe = (cat) => cat === FETES ? fetes : products.filter((p) => p.active !== false && p.cat === cat);
+        const imgDe = (p, sz) => { const bx = p.cat === "Coffrets" ? boxInfo(p) : null; return bx ? <Illu k={bx.vis[0][0]} col={bx.vis[0][1]} s={sz} /> : <Illu k={illuDe(p)} col={couleurDe(p)} s={sz} />; };
+        const cur = cats.find((c) => open[c]);
+        const nbCat = (cat) => itemsDe(cat).reduce((a, p) => a + (cart[p.id] || 0), 0);
+        if (!cur) return (
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12, padding: "4px 18px 8px" }}>
+            {cats.map((cat) => { const items = itemsDe(cat); const n = nbCat(cat); return (
+              <button key={cat} onClick={() => toggle(cat)} className="ca-tap" aria-label={"Ouvrir " + cat} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: 8, background: "#fff", border: `1.5px solid ${C.line}`, borderRadius: 18, cursor: "pointer", minWidth: 0, fontFamily: "inherit" }}>
+                {n > 0 && <span style={{ position: "absolute", top: 8, right: 8, zIndex: 1, background: C.jam, color: "#fff", borderRadius: 99, minWidth: 24, height: 24, padding: "0 7px", display: "grid", placeItems: "center", fontSize: 13, fontWeight: 800 }}>{n}</span>}
+                <span style={{ width: "100%", height: 112, background: C.cream, borderRadius: 13, display: "grid", placeItems: "center" }}>{items[0] ? imgDe(items[0], 92) : null}</span>
+                <span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 17, color: C.jam, lineHeight: 1.2, textAlign: "center", padding: "0 2px 6px", overflowWrap: "anywhere" }}>{cat}</span>
+              </button>
+            ); })}
           </div>
         );
-      })}
+        const items = itemsDe(cur);
+        return (
+          <div>
+            <div className="ca-noscroll" style={{ display: "flex", gap: 8, overflowX: "auto", padding: "2px 18px 12px" }}>
+              <button onClick={() => setOpen({})} className="ca-tap" aria-label="Toutes les catégories" style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, border: `1.5px solid ${C.line}`, background: "#fff", color: C.jam, borderRadius: 99, padding: "9px 14px", fontSize: 14, fontWeight: 800, cursor: "pointer" }}><LayoutGrid size={16} /> Tout</button>
+              {cats.map((c) => (<button key={c} onClick={() => setOpen({ [c]: true })} className="ca-tap" style={{ flex: "none", display: "inline-flex", alignItems: "center", gap: 6, border: `1.5px solid ${c === cur ? C.jam : C.line}`, background: c === cur ? C.jam : "#fff", color: c === cur ? "#fff" : C.jam, borderRadius: 99, padding: "9px 14px", fontSize: 14, fontWeight: 800, cursor: "pointer", whiteSpace: "nowrap" }}>{c}</button>))}
+            </div>
+            {CAT_SUB[cur] && <div style={{ padding: "0 22px 10px", fontSize: 14.5, color: C.soft2 }}>{CAT_SUB[cur]}</div>}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 12, padding: "0 18px 8px" }}>
+              {items.map((p) => {
+                const q = cart[p.id] || 0; const out = p.stock === 0 && !p.soon; const bx = p.cat === "Coffrets" ? boxInfo(p) : null;
+                return (
+                  <div key={p.id} style={{ display: "flex", flexDirection: "column", gap: 6, padding: 8, background: "#fff", border: `1.5px solid ${q ? C.jam : C.line}`, borderRadius: 18, opacity: p.soon ? .6 : 1, minWidth: 0 }}>
+                    <div style={{ position: "relative", height: 112, background: C.cream, borderRadius: 13, display: "grid", placeItems: "center" }}>
+                      {imgDe(p, 92)}
+                      {bx && bx.noel && <span style={{ position: "absolute", top: 6, left: 6, background: C.jam, color: "#fff", fontSize: 12.5, fontWeight: 800, padding: "2px 8px", borderRadius: 99 }}>Noël</span>}
+                    </div>
+                    <div style={{ fontWeight: 800, fontSize: 15.5, lineHeight: 1.25, minHeight: 38, overflowWrap: "anywhere" }}>{p.name}</div>
+                    {bx ? <div style={{ fontSize: 13.5, color: C.soft2, lineHeight: 1.3 }}>{bx.desc}</div> : <div style={{ fontSize: 13.5, color: C.soft2 }}>{p.unit}</div>}
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, marginTop: "auto" }}>
+                      <span style={{ fontFamily: TITRE, fontWeight: 800, color: C.jam, fontSize: 20 }}>{eur(p.price)}</span>
+                      {out && <span style={{ color: C.caramel, fontWeight: 700, fontSize: 12.5 }}>sur commande</span>}
+                    </div>
+                    {p.soon ? <Pill>Bientôt</Pill> : q === 0 ? (
+                      <button onClick={() => add(p.id)} className="ca-tap" aria-label={"Ajouter " + p.name} style={{ border: `1.5px solid ${out ? C.caramel : C.jam}`, background: out ? C.paper : C.jam, color: out ? C.caramel : "#fff", borderRadius: 12, height: 44, fontSize: 15, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: 6, cursor: "pointer" }}>{out ? <ShoppingBag size={17} /> : <Plus size={18} />} Ajouter</button>
+                    ) : (
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: C.jam, borderRadius: 12, height: 44, padding: "0 4px" }}>
+                        <Sq onClick={() => sub1(p.id)}><Minus size={17} color="#fff" /></Sq>
+                        <span style={{ color: "#fff", fontWeight: 800, fontSize: 17 }}>{q}</span>
+                        <Sq onClick={() => add(p.id)}><Plus size={17} color="#fff" /></Sq>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
       <div style={{ borderTop: `1px solid ${C.line}`, paddingTop: 18, marginTop: 4 }}>
         <ReviewsCarousel reviews={reviews} setStep={setStep} />
       </div>
@@ -998,7 +1016,7 @@ function Shop({ products, cart, add, sub1, count, total, setStep, reviews, shopF
         <div style={{ position: "fixed", left: 0, right: 0, bottom: 0, zIndex: 60, display: "flex", justifyContent: "center", padding: "0 14px max(14px, env(safe-area-inset-bottom))", pointerEvents: "none" }}>
           <button onClick={() => setStep("cart")} className="ca-tap" style={{ pointerEvents: "auto", width: "100%", maxWidth: 432, background: C.board, color: C.chalk, border: "none", borderRadius: 14, padding: "14px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", cursor: "pointer", boxShadow: "0 12px 30px -10px #16140faa" }}>
             <span style={{ display: "flex", alignItems: "center", gap: 9, fontWeight: 600, fontSize: 15 }}><ShoppingBag size={17} /> Mon panier · {count}</span>
-            <span style={{ fontFamily: SCRIPT, fontSize: 17, color: "#e9c980" }}>{eur(total)}</span>
+            <span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 17, color: "#e9c980" }}>{eur(total)}</span>
           </button>
         </div>
       )}
@@ -1020,7 +1038,7 @@ function Cart({ cartLines, add, sub1, sub, discount, total, promoInput, setPromo
             <span style={{ minWidth: 16, textAlign: "center", fontWeight: 700, fontSize: 14 }}>{l.qty}</span>
             <Sq onClick={() => add(l.id)}><Plus size={14} color={C.ink} /></Sq>
           </div>
-          <div style={{ fontFamily: SCRIPT, fontSize: 15, color: C.jam, minWidth: 52, textAlign: "right" }}>{eur(l.price * l.qty)}</div>
+          <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 15, color: C.jam, minWidth: 52, textAlign: "right" }}>{eur(l.price * l.qty)}</div>
         </div>
       ))}
       <div style={{ display: "flex", gap: 8, margin: "16px 0 12px" }}>
@@ -1051,7 +1069,7 @@ function Checkout({ pickupDay, setPickupDay, sub, discount, total, paymentEnable
       <div style={{ display: "flex", gap: 8, overflowX: "auto", paddingBottom: 6, marginBottom: 8, WebkitOverflowScrolling: "touch" }}>
         {days.map((d) => { const lbl = fmt(d); const sel = pickupDay === lbl; return (
           <button key={lbl} onClick={() => setPickupDay(lbl)} className="ca-tap" style={{ flexShrink: 0, cursor: "pointer", borderRadius: 13, padding: "9px 4px", width: 64, textAlign: "center", border: `1.5px solid ${sel ? C.jam : C.line}`, background: sel ? C.jam : C.cream, color: sel ? "#fff" : C.ink, transition: "all .15s" }}>
-            <div style={{ fontSize: 12.5, textTransform: "uppercase", letterSpacing: ".06em", opacity: sel ? .85 : .55, fontWeight: 700 }}>{JJ[d.getDay()]}</div>
+            <div style={{ fontSize: 13.5, textTransform: "uppercase", letterSpacing: ".06em", opacity: sel ? .85 : .55, fontWeight: 700 }}>{JJ[d.getDay()]}</div>
             <div style={{ fontSize: 21, fontWeight: 700, lineHeight: 1.15, margin: "1px 0" }}>{d.getDate()}</div>
             <div style={{ fontSize: 12.5, opacity: sel ? .85 : .55, fontWeight: 600 }}>{MM[d.getMonth()]}</div>
           </button>
@@ -1112,13 +1130,13 @@ function Done({ lastOrder, resetClient, paymentEnabled, cust, profile, setStep }
   return (
     <div className="ca-anim" style={{ padding: "30px 22px 30px", textAlign: "center" }}>
       <div style={{ width: 58, height: 58, borderRadius: 18, background: "#3F7A4B18", display: "grid", placeItems: "center", margin: "0 auto 12px" }}><Check size={28} color={C.ok} /></div>
-      <h2 style={{ fontFamily: SCRIPT, fontSize: 25, margin: "0 0 6px", color: C.jam }}>Votre commande est prête</h2>
+      <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 25, margin: "0 0 6px", color: C.jam }}>Votre commande est prête</h2>
       <p style={{ color: C.soft2, fontSize: 15, margin: "0 0 16px", lineHeight: 1.5 }}>Réf. <b style={{ color: C.ink }}>{o.id}</b> · envoyez-la au stand pour qu'on vous la prépare.</p>
       <div style={{ background: C.cream, borderRadius: 14, padding: 16, textAlign: "left", border: `1px solid ${C.line}`, marginBottom: 18 }}>
         {o.lines.map((l) => (
-          <div key={l.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "4px 0" }}><span>{l.qty}× {l.name}</span><span style={{ fontFamily: SCRIPT, color: C.jam }}>{eur(l.price * l.qty)}</span></div>
+          <div key={l.id} style={{ display: "flex", justifyContent: "space-between", fontSize: 15, padding: "4px 0" }}><span>{l.qty}× {l.name}</span><span style={{ fontFamily: TITRE, fontWeight: 800, color: C.jam }}>{eur(l.price * l.qty)}</span></div>
         ))}
-        <div style={{ borderTop: `1px solid ${C.line}`, marginTop: 8, paddingTop: 8, display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>Total</span><span style={{ fontFamily: SCRIPT, color: C.jam }}>{eur(o.total)}</span></div>
+        <div style={{ borderTop: `1px solid ${C.line}`, marginTop: 8, paddingTop: 8, display: "flex", justifyContent: "space-between", fontWeight: 700 }}><span>Total</span><span style={{ fontFamily: TITRE, fontWeight: 800, color: C.jam }}>{eur(o.total)}</span></div>
         <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 13.5, color: C.soft2, marginTop: 10 }}><Calendar size={14} /> Retrait au stand{o.pickup ? ` · ${o.pickup}` : ""}{!paymentEnabled && " · règlement à l'enlèvement"}</div>
       </div>
       <div style={{ background: sent ? "#3F7A4B14" : "#B5722B1f", border: `1.5px solid ${sent ? "#3F7A4B55" : C.caramel}`, borderRadius: 13, padding: "13px 15px", textAlign: "left", marginBottom: 16, display: "flex", gap: 10, alignItems: "flex-start" }}>
@@ -1129,7 +1147,7 @@ function Done({ lastOrder, resetClient, paymentEnabled, cust, profile, setStep }
             : <><b>Dernière étape obligatoire : envoyez votre commande.</b> Sans cet envoi, nous ne sommes pas prévenus et votre commande ne sera pas préparée.</>}
         </div>
       </div>
-      <div style={{ fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, textAlign: "left", marginBottom: 10 }}>Envoyer ma commande</div>
+      <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, textAlign: "left", marginBottom: 10 }}>Envoyer ma commande</div>
       <a href={wa} target="_blank" rel="noreferrer" onClick={markSent} className="ca-tap" style={{ width: "100%", background: "#1FA855", color: "#fff", borderRadius: 13, padding: "18px", fontWeight: 700, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 10, textDecoration: "none", boxSizing: "border-box", boxShadow: sent ? "none" : "0 10px 28px -10px #1FA855aa", animation: sent ? "none" : "capulse 1.8s ease-in-out infinite" }}><MessageCircle size={20} /> {sent ? "Renvoyer par WhatsApp" : "Envoyer par WhatsApp"}</a>
       <a href={mailto} className="ca-tap" style={{ width: "100%", marginTop: 10, background: C.board, color: C.chalk, borderRadius: 13, padding: "14px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 9, textDecoration: "none", boxSizing: "border-box" }}><Mail size={16} /> Envoyer par email</a>
       <button onClick={copy} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.jam, borderRadius: 13, padding: "12px 18px", fontWeight: 600, fontSize: 14, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{copied ? <><Check size={15} /> Copié</> : <><Copy size={15} /> Copier le récapitulatif</>}</button>
@@ -1138,7 +1156,7 @@ function Done({ lastOrder, resetClient, paymentEnabled, cust, profile, setStep }
       {ask && (
         <div onClick={() => setAsk(false)} style={{ position: "fixed", inset: 0, zIndex: 95, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, borderRadius: 20, padding: "22px 18px", textAlign: "center", boxShadow: "0 24px 60px -16px #000" }}>
-            <div style={{ fontFamily: SCRIPT, fontSize: 25, color: C.jam, marginBottom: 4 }}>Merci {cust?.prenom || ""} !</div>
+            <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 25, color: C.jam, marginBottom: 4 }}>Merci {cust?.prenom || ""} !</div>
             <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, margin: "0 0 14px" }}>Votre plaisir compte. Donnez une note et un mot — ça aide beaucoup la petite fabrique</p>
             <div style={{ marginBottom: 16 }}><Stars value={0} size={36} onChange={() => { setAsk(false); setStep("avis"); }} /></div>
             <BigBtn onClick={() => { setAsk(false); setStep("avis"); }}>Donner mon avis <ChevronRight size={16} /></BigBtn>
@@ -1192,7 +1210,7 @@ function Tuile({ label, value, sub, variante }) {
   const jam = variante === "jam", dk = variante === "dk";
   return (
     <div style={{ flex: "1 1 130px", minWidth: 130, boxSizing: "border-box", background: jam ? C.jam : dk ? C.board : C.paper, color: jam || dk ? "#fff" : C.ink, border: jam || dk ? "none" : "1px solid #e3d9c0", borderRadius: 12, padding: "10px 14px" }}>
-      <div style={{ fontSize: 10.5, letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: 600, color: jam ? "#e8c9cd" : dk ? "#cfc6b0" : C.soft }}>{label}</div>
+      <div style={{ fontSize: 13.5, letterSpacing: "1.5px", textTransform: "uppercase", fontWeight: 600, color: jam ? "#e8c9cd" : dk ? "#cfc6b0" : C.soft }}>{label}</div>
       <div style={{ ...NUM, fontSize: 21, fontWeight: 600, marginTop: 1 }}>{value}</div>
       {sub ? <div style={{ ...NUM, fontSize: 12, lineHeight: 1.4, color: jam ? "#f1dde0" : C.soft }}>{sub}</div> : null}
     </div>
@@ -1318,13 +1336,13 @@ function ProAujourdhui({ sales, orders, products, onGo }) {
     const d = new Date(ts); const hm = d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
     return d >= j0 ? hm : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }) + " " + hm;
   };
-  const lbl = { fontSize: 10.5, letterSpacing: "1.3px", fontWeight: 600, color: C.soft, textTransform: "uppercase" };
+  const lbl = { fontSize: 13.5, letterSpacing: "1.3px", fontWeight: 600, color: C.soft, textTransform: "uppercase" };
   const carte = { background: C.paper, borderRadius: 14, padding: "14px 16px", border: "none", textAlign: "left", font: "inherit", color: C.ink, minWidth: 0 };
   return (
     <div className="ca-anim" style={{ maxWidth: 820, paddingBottom: 24, ...NUM }}>
       <div style={{ fontSize: 12.5, color: C.soft, fontWeight: 600 }}>Aujourd&apos;hui · {dateTxt}</div>
       <div style={{ background: C.jam, color: "#fff", borderRadius: 14, padding: "14px 16px", marginTop: 8 }}>
-        <div style={{ fontSize: 10.5, letterSpacing: "1.5px", fontWeight: 600, color: "#e8c9cd" }}>CHIFFRE D&apos;AFFAIRES DU JOUR</div>
+        <div style={{ fontSize: 12.5, letterSpacing: "1.5px", fontWeight: 600, color: "#e8c9cd" }}>CHIFFRE D&apos;AFFAIRES DU JOUR</div>
         <div style={{ fontSize: 34, fontWeight: 600, lineHeight: 1.2 }}>{eurF(auj.total)}</div>
         <div style={{ fontSize: 12.5, color: "#f1dde0", lineHeight: 1.45 }}>
           Caisse {eurF(auj.caisse)} + commandes retirées {eurF(auj.enLigne)}<br />
@@ -1465,7 +1483,7 @@ function CalGrid({ sales, selected, onPick }) {
         <button onClick={() => nav(1)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 8, width: 30, height: 30, cursor: "pointer", display: "grid", placeItems: "center", color: C.jam }}><ChevronRight size={16} /></button>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: 3, marginBottom: 3 }}>
-        {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => <div key={i} style={{ textAlign: "center", fontSize: 10, color: C.soft, fontWeight: 700 }}>{d}</div>)}
+        {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => <div key={i} style={{ textAlign: "center", fontSize: 12, color: C.soft, fontWeight: 700 }}>{d}</div>)}
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", gap: "clamp(3px, 0.8vw, 6px)" }}>
         {cells.map((d, i) => {
@@ -1487,7 +1505,7 @@ function CalGrid({ sales, selected, onPick }) {
           );
         })}
       </div>
-      <div style={{ fontSize: 11, color: C.soft, marginTop: 8, lineHeight: 1.4 }}>Touchez un jour pour y enregistrer une vente. L'intensité indique le chiffre d'affaires.</div>
+      <div style={{ fontSize: 12, color: C.soft, marginTop: 8, lineHeight: 1.4 }}>Touchez un jour pour y enregistrer une vente. L'intensité indique le chiffre d'affaires.</div>
     </div>
   );
 }
@@ -1560,7 +1578,7 @@ function ProMatieres({ pass }) {
     <div className="ca-anim">
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
         <div>
-          <h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>Matières & achats</h2>
+          <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>Matières & achats</h2>
           <div style={{ fontSize: 13, color: C.soft, marginTop: 3, lineHeight: 1.45 }}>Ce qui est parti en fournée est déjà compté. Saisissez ce que vous achetez : le reste se déduit.</div>
         </div>
         <button onClick={() => setEdit({ id: null, nom: "", unite: "kg", categorie: "ingredient", seuil: "", actif: true, alias: [] })} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 10, padding: "10px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}><Plus size={14} /> Matière</button>
@@ -1589,11 +1607,11 @@ function ProMatieres({ pass }) {
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
               <div style={{ minWidth: 0, flex: "1 1 180px" }}>
                 <div style={{ fontSize: 15, fontWeight: 700, color: C.ink }}>{m.nom}</div>
-                <div style={{ fontSize: 11.5, color: C.soft, marginTop: 2 }}>{(CATS.find((c) => c[0] === m.categorie) || ["", m.categorie])[1]} · en {(UNITES.find((u) => u[0] === m.unite) || ["", m.unite])[1]}</div>
+                <div style={{ fontSize: 12.5, color: C.soft, marginTop: 2 }}>{(CATS.find((c) => c[0] === m.categorie) || ["", m.categorie])[1]} · en {(UNITES.find((u) => u[0] === m.unite) || ["", m.unite])[1]}</div>
               </div>
               <div style={{ textAlign: "right", flexShrink: 0 }}>
                 <div style={{ fontSize: 22, fontWeight: 800, color: col, lineHeight: 1.1 }}>{fmtQ(stock, m.unite)}</div>
-                <div style={{ fontSize: 11, color: C.soft }}>{alerte === "vide" ? "déjà utilisé, aucun achat saisi" : alerte === "bas" ? `sous le seuil de ${fmtQ(seuil, m.unite)}` : "en stock"}</div>
+                <div style={{ fontSize: 12, color: C.soft }}>{alerte === "vide" ? "déjà utilisé, aucun achat saisi" : alerte === "bas" ? `sous le seuil de ${fmtQ(seuil, m.unite)}` : "en stock"}</div>
               </div>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 10, fontSize: 12, fontWeight: 700 }}>
@@ -1617,7 +1635,7 @@ function ProMatieres({ pass }) {
                     <button onClick={() => delAchat(a.id, m.nom)} className="ca-tap" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0, padding: 4 }}><Trash2 size={13} /></button>
                   </div>
                 ))}
-                {(m.achats || []).length > 4 && <div style={{ fontSize: 11.5, color: C.soft, paddingTop: 4 }}>+ {(m.achats || []).length - 4} achat(s) plus ancien(s)</div>}
+                {(m.achats || []).length > 4 && <div style={{ fontSize: 12.5, color: C.soft, paddingTop: 4 }}>+ {(m.achats || []).length - 4} achat(s) plus ancien(s)</div>}
               </div>
             )}
           </div>
@@ -1632,7 +1650,7 @@ function ProMatieres({ pass }) {
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 0", borderTop: i ? `1px solid ${C.line}` : "none", fontSize: 12.5 }}>
               <span style={{ flex: 1, minWidth: 0, color: C.ink, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis" }}>{o.libelle}</span>
               <span style={{ color: C.soft, flexShrink: 0 }}>{fmtQ(o.qte_totale, o.unite)}</span>
-              <button onClick={() => setEdit({ id: null, nom: o.libelle, unite: o.unite, categorie: "ingredient", seuil: "", actif: true, alias: [] })} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.jam}`, color: C.jam, borderRadius: 8, padding: "5px 10px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Créer</button>
+              <button onClick={() => setEdit({ id: null, nom: o.libelle, unite: o.unite, categorie: "ingredient", seuil: "", actif: true, alias: [] })} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.jam}`, color: C.jam, borderRadius: 8, padding: "5px 10px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", flexShrink: 0 }}>Créer</button>
             </div>
           ))}
         </div>
@@ -1641,7 +1659,7 @@ function ProMatieres({ pass }) {
       {achat && (
         <div onClick={() => !busy && setAchat(null)} style={{ position: "fixed", inset: 0, zIndex: 120, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 420, background: C.paper, borderRadius: 20, padding: "20px 18px", margin: "auto", maxHeight: "90vh", overflowY: "auto" }}>
-            <div style={{ fontFamily: SCRIPT, fontSize: 23, color: C.jam, marginBottom: 2 }}>{achat.id ? "Modifier l'achat" : "Nouvel achat"}</div>
+            <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 23, color: C.jam, marginBottom: 2 }}>{achat.id ? "Modifier l'achat" : "Nouvel achat"}</div>
             <div style={{ fontSize: 13, color: C.soft, marginBottom: 14 }}>{achat.nom}</div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 130px" }}><Lbl>Date</Lbl><input type="date" value={achat.date || ""} onChange={(e) => setAchat({ ...achat, date: e.target.value })} style={{ ...inp(), marginTop: 4 }} /></div>
@@ -1657,7 +1675,7 @@ function ProMatieres({ pass }) {
                 <option value="">— non précisé —</option>
                 {fournisseurs.map((f) => <option key={f.id} value={f.id}>{f.societe}</option>)}
               </select>
-              {fournisseurs.length === 0 && <div style={{ fontSize: 11.5, color: C.soft, marginTop: 5 }}>Aucun fournisseur enregistré pour l'instant — l'onglet Fournisseurs permet d'en créer.</div>}
+              {fournisseurs.length === 0 && <div style={{ fontSize: 12.5, color: C.soft, marginTop: 5 }}>Aucun fournisseur enregistré pour l'instant — l'onglet Fournisseurs permet d'en créer.</div>}
             </div>
             <div style={{ marginTop: 12 }}><Lbl>Note (facultatif)</Lbl><input value={achat.notes || ""} placeholder="ex. marché de gros, promo" onChange={(e) => setAchat({ ...achat, notes: e.target.value })} style={{ ...inp(), marginTop: 4 }} /></div>
             <button onClick={saveAchat} disabled={busy || !pfNum(achat.qte)} className="ca-tap" style={{ width: "100%", marginTop: 16, background: pfNum(achat.qte) ? C.jam : C.line, color: "#fff", border: "none", borderRadius: 13, padding: "15px", fontWeight: 700, fontSize: 15, cursor: pfNum(achat.qte) ? "pointer" : "default" }}>{busy ? "Enregistrement…" : "Enregistrer l'achat"}</button>
@@ -1669,7 +1687,7 @@ function ProMatieres({ pass }) {
       {edit && (
         <div onClick={() => !busy && setEdit(null)} style={{ position: "fixed", inset: 0, zIndex: 120, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 420, background: C.paper, borderRadius: 20, padding: "20px 18px", margin: "auto", maxHeight: "90vh", overflowY: "auto" }}>
-            <div style={{ fontFamily: SCRIPT, fontSize: 23, color: C.jam, marginBottom: 14 }}>{edit.id ? "Réglages de la matière" : "Nouvelle matière"}</div>
+            <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 23, color: C.jam, marginBottom: 14 }}>{edit.id ? "Réglages de la matière" : "Nouvelle matière"}</div>
             <div><Lbl>Nom</Lbl><input value={edit.nom || ""} placeholder="ex. Oignons" onChange={(e) => setEdit({ ...edit, nom: e.target.value })} style={{ ...inp(), marginTop: 4 }} /></div>
             <div style={{ display: "flex", gap: 10, marginTop: 12, flexWrap: "wrap" }}>
               <div style={{ flex: "1 1 120px" }}><Lbl>S'achète en</Lbl><select value={edit.unite || "kg"} onChange={(e) => setEdit({ ...edit, unite: e.target.value })} style={{ ...inp(), marginTop: 4, cursor: "pointer" }}>{UNITES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></div>
@@ -1678,17 +1696,17 @@ function ProMatieres({ pass }) {
             <div style={{ marginTop: 12 }}>
               <Lbl>Me prévenir sous ({edit.unite === "piece" ? "pièces" : edit.unite || "kg"})</Lbl>
               <input inputMode="decimal" value={edit.seuil == null ? "" : String(edit.seuil).replace(".", ",")} placeholder="0" onChange={(e) => setEdit({ ...edit, seuil: e.target.value.replace(",", ".") })} style={{ ...inp(), marginTop: 4, fontSize: 17, fontWeight: 700, maxWidth: 140 }} />
-              <div style={{ fontSize: 11.5, color: C.soft, marginTop: 5 }}>La matière remonte dans « À acheter » dès que le stock passe sous ce chiffre.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 5 }}>La matière remonte dans « À acheter » dès que le stock passe sous ce chiffre.</div>
             </div>
             <div style={{ marginTop: 12 }}>
               <Lbl>Autres noms utilisés dans les fournées</Lbl>
               <input value={(edit.alias || []).join(", ")} placeholder="ex. sel fin, gros sel" onChange={(e) => setEdit({ ...edit, alias: e.target.value.split(",").map((s) => s.trim().toLowerCase()).filter(Boolean) })} style={{ ...inp(), marginTop: 4 }} />
-              <div style={{ fontSize: 11.5, color: C.soft, marginTop: 5 }}>Séparés par des virgules. Sert à rattacher un ingrédient écrit autrement dans une recette.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 5 }}>Séparés par des virgules. Sert à rattacher un ingrédient écrit autrement dans une recette.</div>
             </div>
             {edit.id && (
               <button onClick={() => setEdit({ ...edit, actif: edit.actif === false })} className="ca-tap" style={{ width: "100%", marginTop: 14, display: "flex", alignItems: "center", gap: 10, background: edit.actif === false ? "#faece5" : C.cream, border: `1.5px solid ${edit.actif === false ? PF.warn : C.line}`, borderRadius: 12, padding: "11px 13px", cursor: "pointer", textAlign: "left" }}>
                 <span style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${edit.actif === false ? PF.warn : C.soft}`, background: edit.actif === false ? PF.warn : "transparent", display: "grid", placeItems: "center", flexShrink: 0 }}>{edit.actif === false && <Check size={13} color="#fff" />}</span>
-                <span style={{ fontSize: 13, color: C.ink, fontWeight: 600 }}>Masquer cette matière<span style={{ display: "block", fontSize: 11.5, color: C.soft, fontWeight: 400 }}>Elle reste en base avec son historique, mais sort des listes.</span></span>
+                <span style={{ fontSize: 13, color: C.ink, fontWeight: 600 }}>Masquer cette matière<span style={{ display: "block", fontSize: 12.5, color: C.soft, fontWeight: 400 }}>Elle reste en base avec son historique, mais sort des listes.</span></span>
               </button>
             )}
             <button onClick={saveMat} disabled={busy || !edit.nom} className="ca-tap" style={{ width: "100%", marginTop: 16, background: edit.nom ? C.jam : C.line, color: "#fff", border: "none", borderRadius: 13, padding: "15px", fontWeight: 700, fontSize: 15, cursor: edit.nom ? "pointer" : "default" }}>{busy ? "Enregistrement…" : "Enregistrer"}</button>
@@ -1746,7 +1764,7 @@ function ProFournisseurs({ pass }) {
   const selS = rows.find((s2) => s2.id === sel) || null;
   const th = (k, label) => (
     <th onClick={() => setSort((s2) => ({ k, dir: s2.k === k ? -s2.dir : 1 }))}
-      style={{ padding: "9px 8px", textAlign: (k === "total" || k === "nb") ? "right" : "left", fontSize: 11, textTransform: "uppercase", letterSpacing: ".07em", color: sort.k === k ? C.jam : C.soft, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", borderBottom: `2px solid ${C.line}`, background: C.paper, position: "sticky", top: 0, userSelect: "none" }}>
+      style={{ padding: "9px 8px", textAlign: (k === "total" || k === "nb") ? "right" : "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".07em", color: sort.k === k ? C.jam : C.soft, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", borderBottom: `2px solid ${C.line}`, background: C.paper, position: "sticky", top: 0, userSelect: "none" }}>
       {label} <span style={{ opacity: sort.k === k ? 1 : .3 }}>{sort.k === k ? (sort.dir === 1 ? "▲" : "▼") : "↕"}</span>
     </th>
   );
@@ -1758,7 +1776,7 @@ function ProFournisseurs({ pass }) {
   return (
     <div className="ca-anim">
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 14, flexWrap: "wrap" }}>
-        <div><h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>Fournisseurs</h2><div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>{list.length} professionnel(s) · triez en cliquant sur les colonnes</div></div>
+        <div><h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>Fournisseurs</h2><div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>{list.length} professionnel(s) · triez en cliquant sur les colonnes</div></div>
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={() => setEdit({ ...blank })} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 10, padding: "10px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, whiteSpace: "nowrap" }}><Plus size={14} /> Nouveau</button>
           <button onClick={exportCsv} disabled={!rows.length} className="ca-tap" style={{ background: rows.length ? C.board : C.line, color: C.chalk, border: "none", borderRadius: 10, padding: "10px 14px", fontSize: 12.5, fontWeight: 600, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}><Send size={14} /> CSV</button>
@@ -1789,7 +1807,7 @@ function ProFournisseurs({ pass }) {
           </table>
         </div>
       </div>
-      <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>Touchez une ligne pour ouvrir la fiche fournisseur et ses achats.</div>
+      <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>Touchez une ligne pour ouvrir la fiche fournisseur et ses achats.</div>
 
       {selS && (() => {
         const fs = (selS.factures || []).slice().sort((a, b) => String(b.date_facture || "").localeCompare(String(a.date_facture || "")));
@@ -1799,28 +1817,28 @@ function ProFournisseurs({ pass }) {
           <div onClick={() => setSel(null)} style={{ position: "fixed", inset: 0, zIndex: 100, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
             <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 520, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 14, background: C.board, color: C.chalk, display: "grid", placeItems: "center", fontFamily: SCRIPT, fontSize: 19, flexShrink: 0, paddingTop: 3 }}>{(selS.societe || "?")[0].toUpperCase()}</div>
+                <div style={{ width: 48, height: 48, borderRadius: 14, background: C.board, color: C.chalk, display: "grid", placeItems: "center", fontFamily: TITRE, fontWeight: 800, fontSize: 19, flexShrink: 0, paddingTop: 3 }}>{(selS.societe || "?")[0].toUpperCase()}</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, lineHeight: 1.15 }}>{selS.societe}</div>
+                  <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam, lineHeight: 1.15 }}>{selS.societe}</div>
                   <div style={{ fontSize: 12, color: C.soft }}>{selS.categorie || "Fournisseur"}</div>
                 </div>
                 <button onClick={() => setSel(null)} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
               </div>
 
               <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
-                <div style={{ flex: 1, background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Total achats</div><div style={{ fontSize: 21, fontWeight: 700 }}>{eur(totalTtc)}</div></div>
-                <div style={{ flex: 1, background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Factures</div><div style={{ fontSize: 21, fontWeight: 700 }}>{fs.length}</div></div>
-                <div style={{ flex: 1, background: impaye ? C.caramel : C.board, color: impaye ? "#fff" : C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 10, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Impayé</div><div style={{ fontSize: 21, fontWeight: 700 }}>{eur(impaye)}</div></div>
+                <div style={{ flex: 1, background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13, opacity: .75, textTransform: "uppercase", letterSpacing: ".05em" }}>Total achats</div><div style={{ fontSize: 21, fontWeight: 700 }}>{eur(totalTtc)}</div></div>
+                <div style={{ flex: 1, background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13, opacity: .7, textTransform: "uppercase", letterSpacing: ".05em" }}>Factures</div><div style={{ fontSize: 21, fontWeight: 700 }}>{fs.length}</div></div>
+                <div style={{ flex: 1, background: impaye ? C.caramel : C.board, color: impaye ? "#fff" : C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13, opacity: .75, textTransform: "uppercase", letterSpacing: ".05em" }}>Impayé</div><div style={{ fontSize: 21, fontWeight: 700 }}>{eur(impaye)}</div></div>
               </div>
 
               <div style={{ ...h2 }}>Coordonnées</div>
               <div className="pro-cols2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 14px", fontSize: 13, marginBottom: 14 }}>
-                <div><span style={{ color: C.soft, fontSize: 11.5 }}>Contact</span><br /><b>{[selS.contact_prenom, selS.contact_nom].filter(Boolean).join(" ") || "—"}</b></div>
-                <div><span style={{ color: C.soft, fontSize: 11.5 }}>Téléphone</span><br /><b>{selS.tel || "—"}</b></div>
-                <div><span style={{ color: C.soft, fontSize: 11.5 }}>Email</span><br /><b style={{ wordBreak: "break-all", fontSize: 12.5 }}>{selS.email || "—"}</b></div>
-                <div><span style={{ color: C.soft, fontSize: 11.5 }}>SIRET</span><br /><b>{selS.siret || "—"}</b></div>
-                <div style={{ gridColumn: "1 / -1" }}><span style={{ color: C.soft, fontSize: 11.5 }}>Adresse</span><br /><b>{[selS.adresse, selS.cp, selS.ville].filter(Boolean).join(", ") || "—"}</b></div>
-                {selS.notes && <div style={{ gridColumn: "1 / -1" }}><span style={{ color: C.soft, fontSize: 11.5 }}>Notes</span><br />{selS.notes}</div>}
+                <div><span style={{ color: C.soft, fontSize: 12.5 }}>Contact</span><br /><b>{[selS.contact_prenom, selS.contact_nom].filter(Boolean).join(" ") || "—"}</b></div>
+                <div><span style={{ color: C.soft, fontSize: 12.5 }}>Téléphone</span><br /><b>{selS.tel || "—"}</b></div>
+                <div><span style={{ color: C.soft, fontSize: 12.5 }}>Email</span><br /><b style={{ wordBreak: "break-all", fontSize: 12.5 }}>{selS.email || "—"}</b></div>
+                <div><span style={{ color: C.soft, fontSize: 12.5 }}>SIRET</span><br /><b>{selS.siret || "—"}</b></div>
+                <div style={{ gridColumn: "1 / -1" }}><span style={{ color: C.soft, fontSize: 12.5 }}>Adresse</span><br /><b>{[selS.adresse, selS.cp, selS.ville].filter(Boolean).join(", ") || "—"}</b></div>
+                {selS.notes && <div style={{ gridColumn: "1 / -1" }}><span style={{ color: C.soft, fontSize: 12.5 }}>Notes</span><br />{selS.notes}</div>}
               </div>
 
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
@@ -1832,10 +1850,10 @@ function ProFournisseurs({ pass }) {
                   <div key={f.id} onClick={() => setInv({ ...f, supplier_id: selS.id })} style={{ display: "flex", alignItems: "center", gap: 8, padding: "9px 0", borderBottom: `1px solid ${C.line}`, cursor: "pointer" }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ fontSize: 13, fontWeight: 700, color: C.ink }}>{f.numero || "sans n°"}</div>
-                      <div style={{ fontSize: 11.5, color: C.soft }}>{f.date_facture ? new Date(f.date_facture).toLocaleDateString("fr-FR") : "—"} · HT {eur(f.montant_ht)}</div>
+                      <div style={{ fontSize: 12.5, color: C.soft }}>{f.date_facture ? new Date(f.date_facture).toLocaleDateString("fr-FR") : "—"} · HT {eur(f.montant_ht)}</div>
                     </div>
                     <span style={{ fontSize: 14, fontWeight: 700, color: C.ink, flexShrink: 0 }}>{eur(f.montant_ttc)}</span>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: f.payee ? C.ok : C.caramel, borderRadius: 5, padding: "2px 6px", flexShrink: 0 }}>{f.payee ? "PAYÉE" : "À PAYER"}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", background: f.payee ? C.ok : C.caramel, borderRadius: 5, padding: "2px 6px", flexShrink: 0 }}>{f.payee ? "PAYÉE" : "À PAYER"}</span>
                   </div>
                 ))}
 
@@ -1852,7 +1870,7 @@ function ProFournisseurs({ pass }) {
         <div onClick={() => !busy && setEdit(null)} style={{ position: "fixed", inset: 0, zIndex: 101, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 500, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam }}>{edit.id ? "Modifier" : "Nouveau fournisseur"}</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 21, color: C.jam }}>{edit.id ? "Modifier" : "Nouveau fournisseur"}</div>
               <button onClick={() => setEdit(null)} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -1877,7 +1895,7 @@ function ProFournisseurs({ pass }) {
         <div onClick={() => !busy && setInv(null)} style={{ position: "fixed", inset: 0, zIndex: 102, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, borderRadius: 20, padding: "18px 16px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam }}>{inv.id ? "Modifier la facture" : "Nouvel achat"}</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 21, color: C.jam }}>{inv.id ? "Modifier la facture" : "Nouvel achat"}</div>
               <button onClick={() => setInv(null)} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -2478,7 +2496,7 @@ function RechercheLot({ batches, products, sales, profile, onOuvrir }) {
   return (
     <div style={{ marginBottom: 16, background: "#f6efdd", borderRadius: 16, padding: "12px 14px" }}>
       <form onSubmit={(e) => { e.preventDefault(); if (res.length) onOuvrir(res[0].f); }} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-        <span style={{ fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 600, whiteSpace: "nowrap" }}>Retrouver un lot</span>
+        <span style={{ fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 600, whiteSpace: "nowrap" }}>Retrouver un lot</span>
         <label style={{ flex: "1 1 200px", minWidth: 0, display: "flex", alignItems: "center", gap: 9, background: "#fff", border: `1px solid ${C.line}`, borderRadius: 12, padding: "0 13px" }}>
           <Search size={18} color={C.soft} style={{ flexShrink: 0 }} />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="20261122-01" aria-label="N° de lot" style={{ ...inp(), border: "none", background: "transparent", padding: "13px 0", fontSize: 16, boxShadow: "none", outline: "none", minWidth: 0, ...NUM }} />
@@ -2624,7 +2642,7 @@ function TuileSuivi({ libelle, valeur, pct, couleur, detail, onClick }) {
   const sansJauge = pct === null;
   const corps = (
     <>
-      <span style={{ display: "block", minHeight: 32, fontSize: 11, lineHeight: "16px", letterSpacing: ".1em", textTransform: "uppercase", color: C.soft, fontWeight: 600 }}>{libelle}</span>
+      <span style={{ display: "block", minHeight: 32, fontSize: 13, lineHeight: "16px", letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 600 }}>{libelle}</span>
       <span style={{ display: "block", fontSize: "clamp(20px, 6vw, 26px)", lineHeight: "34px", fontWeight: 700, color: C.ink, marginTop: 4, whiteSpace: "nowrap", ...NUM }}>{valeur}</span>
       <span style={{ display: "block", height: 8, borderRadius: 4, background: sansJauge ? "transparent" : "#e6dec9", marginTop: 8, overflow: "hidden" }}><span style={{ display: "block", width: p + "%", height: "100%", background: couleur, borderRadius: 4 }} /></span>
       <span style={{ display: "block", minHeight: 36, fontSize: 12, lineHeight: "18px", color: C.soft, marginTop: 8, ...NUM }}>{detail}</span>
@@ -2713,11 +2731,11 @@ function PanneauNouvelle({ batches, famDefaut, titreDefaut, onCreer, onAnnuler }
       </button>
     );
   };
-  const etiq = (n, t) => <div style={{ fontSize: 11.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 600, margin: "18px 0 8px" }}>{n} · {t}</div>;
+  const etiq = (n, t) => <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 600, margin: "18px 0 8px" }}>{n} · {t}</div>;
   return (
     <div onClick={onAnnuler} style={{ position: "fixed", inset: 0, zIndex: 130, background: "#16140f99", display: "flex", alignItems: "center", justifyContent: "center", padding: "14px 10px", overflowY: "auto" }}>
       <div role="dialog" aria-modal="true" aria-label="Nouvelle fournée" className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 1000, background: C.paper, borderRadius: 22, padding: "20px 22px 0", maxHeight: "min(92vh, 980px)", margin: "auto", overflowY: "auto", boxShadow: "0 24px 60px -20px #000a" }}>
-        <div style={{ fontFamily: SCRIPT, fontSize: 34, color: C.jam, lineHeight: 1.2 }}>Nouvelle fournée</div>
+        <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 34, color: C.jam, lineHeight: 1.2 }}>Nouvelle fournée</div>
 
         {etiq(1, "Départ")}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12 }}>
@@ -2737,7 +2755,7 @@ function PanneauNouvelle({ batches, famDefaut, titreDefaut, onCreer, onAnnuler }
             return (
               <button key={k} type="button" onClick={() => { setFam(k); if (mode === "copie" && !derniereFournee((batches || []).filter((b) => (b.famille || "pissaladiere") === k))) setMode(null); setTitre(null); }} aria-pressed={on} className="ca-tap" style={{ background: on ? "#fff" : C.paper, border: `${on ? 2 : 1}px solid ${on ? C.jam : C.line}`, boxShadow: on ? `0 0 0 3px ${C.jam}22` : "none", borderRadius: 14, padding: "10px 6px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, cursor: "pointer", minWidth: 0, font: "inherit" }}>
                 <span style={{ width: 64, height: 64, borderRadius: 12, background: "#fff", display: "grid", placeItems: "center" }}><Illu k={fm.illu} col={COUL_PAR_ILLU[fm.illu] || fm.col} s={46} /></span>
-                <span style={{ minHeight: 38, fontSize: 14, lineHeight: "19px", color: C.ink, fontWeight: 500, display: "flex", alignItems: "flex-start", textAlign: "center", flexDirection: "column", alignItems: "center" }}>{NOM_TYPE[k]}{k === "grande_fournee" && <span style={{ fontSize: 11.5, color: C.soft, lineHeight: "14px" }}>(grande fournée)</span>}</span>
+                <span style={{ minHeight: 38, fontSize: 14, lineHeight: "19px", color: C.ink, fontWeight: 500, display: "flex", alignItems: "flex-start", textAlign: "center", flexDirection: "column", alignItems: "center" }}>{NOM_TYPE[k]}{k === "grande_fournee" && <span style={{ fontSize: 12.5, color: C.soft, lineHeight: "14px" }}>(grande fournée)</span>}</span>
               </button>
             );
           })}
@@ -2760,7 +2778,7 @@ function PanneauNouvelle({ batches, famDefaut, titreDefaut, onCreer, onAnnuler }
 
         {apercu && (
           <div style={{ marginTop: 14, background: "#fff", borderRadius: 14, padding: "13px 16px", fontSize: 14, lineHeight: 1.65, color: C.ink, ...NUM }}>
-            <div style={{ fontSize: 11.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 600, marginBottom: 4 }}>Préremplissage proposé</div>
+            <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 600, marginBottom: 4 }}>Préremplissage proposé</div>
             {resumeRecette(apercu)}
             <br /><b>{frDate(apercu.date)}</b> · {apercu.lieu || "Casa Mama"} · lot proposé <b>{lot}</b> · fiche sanitaire préremplie à son ouverture
           </div>
@@ -2830,7 +2848,7 @@ function FicheHygiene({ f, change, onClose, profile, batches }) {
 
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 10, marginBottom: 14 }}>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: SCRIPT, fontSize: 23, color: C.jam, lineHeight: 1.15 }}>Contrôle hygiène</div>
+            <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 23, color: C.jam, lineHeight: 1.15 }}>Contrôle hygiène</div>
             <div style={{ fontSize: 12.5, color: C.soft, marginTop: 2 }}>Étape {Math.min(etape + 1, 5)} sur 5 · {ETAPES[etape].t}</div>
           </div>
           <button onClick={onClose} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0, flexShrink: 0 }}><X size={21} /></button>
@@ -2922,7 +2940,7 @@ function FicheHygiene({ f, change, onClose, profile, batches }) {
           <button onClick={() => imprimer(`Fiche ${h.lot || ""}`, ficheHTML(h, enseigne))} className="ca-tap" style={{ width: "100%", background: "#fff", color: C.jam, border: `1.5px solid ${C.jam}`, borderRadius: 13, padding: "14px", fontWeight: 700, fontSize: 14.5, cursor: "pointer" }}>
             Imprimer la fiche de fabrication
           </button>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 12, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 12, lineHeight: 1.5 }}>
             Seuils par défaut : arrêté du 21 décembre 2009 et règlement CE 852/2004. Vérifiez-les avec votre guide de bonnes pratiques — c&apos;est lui qui fait foi, pas cette application.
           </div>
         </>)}
@@ -2933,7 +2951,7 @@ function FicheHygiene({ f, change, onClose, profile, batches }) {
             ? <button onClick={() => setEtape(etape + 1)} className="ca-tap" style={{ flex: 1, background: C.jam, color: "#fff", border: "none", borderRadius: 12, padding: "14px", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>Continuer</button>
             : <button onClick={onClose} className="ca-tap" style={{ flex: 1, background: C.ok, color: "#fff", border: "none", borderRadius: 12, padding: "14px", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>Terminé</button>}
         </div>
-        <div style={{ fontSize: 11.5, color: C.soft, textAlign: "center", marginTop: 10 }}>Tout est enregistré au fur et à mesure.</div>
+        <div style={{ fontSize: 12.5, color: C.soft, textAlign: "center", marginTop: 10 }}>Tout est enregistré au fur et à mesure.</div>
       </div>
     </div>
   );
@@ -2943,9 +2961,9 @@ function FicheHygiene({ f, change, onClose, profile, batches }) {
    ProProduction, chaque frappe au clavier en recréerait le type et React démonterait
    tout le sous-arbre — le champ en cours de saisie perdrait le focus. */
 function PastilleCtrl({ rempli, ok, texte }) {
-  if (!rempli) return <span style={{ fontSize: 11, color: C.soft, marginTop: 5, display: "inline-block" }}>à relever</span>;
+  if (!rempli) return <span style={{ fontSize: 12, color: C.soft, marginTop: 5, display: "inline-block" }}>à relever</span>;
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: 5, fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: "3px 9px", background: ok ? "#3F7A4B1c" : "#a6482a22", color: ok ? C.ok : PF.warn, alignSelf: "flex-start" }}>
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: 5, fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: "3px 9px", background: ok ? "#3F7A4B1c" : "#a6482a22", color: ok ? C.ok : PF.warn, alignSelf: "flex-start" }}>
       {ok ? <Ok size={12} /> : <Warn size={12} />}{texte}
     </span>
   );
@@ -2969,7 +2987,7 @@ function FicheSanitaire({ f, change, batches, profile, onOuvrir }) {
   const horsSeuil = ctrl.some((c) => c.rempli && !c.ok);
   const champT = (k, ph) => <input inputMode="decimal" value={h[k] == null ? "" : String(h[k]).replace(".", ",")} placeholder={ph} onChange={(e) => set(k, e.target.value.replace(",", "."))} style={{ ...inp(), padding: "7px 9px", fontSize: 15, fontWeight: 700, maxWidth: 110 }} />;
   const heure = (k, lab) => (
-    <label style={{ display: "block", fontSize: 11, color: C.soft }}>{lab}
+    <label style={{ display: "block", fontSize: 12, color: C.soft }}>{lab}
       <input type="time" value={h[k] || ""} onChange={(e) => set(k, e.target.value)} style={{ ...inp(), padding: "6px 8px", fontSize: 14, fontWeight: 700, marginTop: 2, maxWidth: 130 }} />
     </label>
   );
@@ -3015,7 +3033,7 @@ function FicheSanitaire({ f, change, batches, profile, onOuvrir }) {
         <button disabled={!cree} title={cree ? "" : "Saisissez ou proposez un lot d'abord"} onClick={() => imprimer(`Etiquette ${h.lot || ""}`, ticketHTML(h, enseigne), 62)} className="ca-tap" style={{ background: "#fff", color: C.jam, border: `1.5px solid ${C.jam}`, borderRadius: 11, padding: "10px 16px", fontSize: 13.5, fontWeight: 700, cursor: "pointer", opacity: cree ? 1 : .5 }}>Étiquette du bac</button>
         <button onClick={onOuvrir} className="ca-tap" style={{ background: "transparent", border: "none", color: C.soft, fontSize: 12.5, fontWeight: 600, cursor: "pointer", textDecoration: "underline", padding: "6px 4px" }}>ouvrir la fiche complète</button>
       </div>
-      <div style={{ fontSize: 11.5, color: C.soft, marginTop: 10, lineHeight: 1.5 }}>Seuils par défaut (arrêté du 21 décembre 2009, règlement CE 852/2004). Le guide de bonnes pratiques de l&apos;atelier et la DDPP font foi, pas cette application.</div>
+      <div style={{ fontSize: 12.5, color: C.soft, marginTop: 10, lineHeight: 1.5 }}>Seuils par défaut (arrêté du 21 décembre 2009, règlement CE 852/2004). Le guide de bonnes pratiques de l&apos;atelier et la DDPP font foi, pas cette application.</div>
     </div>
   );
 }
@@ -3024,8 +3042,8 @@ function EtapeFournee({ n, titre, sous }) {
     <div style={{ display: "flex", alignItems: "center", gap: 11, marginBottom: 14 }}>
       <span style={{ width: 30, height: 30, borderRadius: 10, background: PF.navy, color: "#fff", display: "grid", placeItems: "center", fontSize: 15, fontWeight: 800, flexShrink: 0 }}>{n}</span>
       <span style={{ minWidth: 0 }}>
-        <span style={{ display: "block", fontFamily: SCRIPT, fontSize: 20, color: PF.navy, lineHeight: 1.15 }}>{titre}</span>
-        {sous && <span style={{ display: "block", fontSize: 11.5, color: C.soft, marginTop: 2 }}>{sous}</span>}
+        <span style={{ display: "block", fontFamily: TITRE, fontWeight: 800, fontSize: 20, color: PF.navy, lineHeight: 1.15 }}>{titre}</span>
+        {sous && <span style={{ display: "block", fontSize: 12.5, color: C.soft, marginTop: 2 }}>{sous}</span>}
       </span>
     </div>
   );
@@ -3267,7 +3285,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
       <div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
           <span style={{ fontSize: big ? 30 : 22, fontWeight: 800, color: PF.navy }}>{pct ? p.toFixed(0) : "—"}<span style={{ fontSize: 14 }}>%</span></span>
-          {tag && <span style={{ fontSize: 10.5, fontWeight: 700, color: "#fff", background: tag === "Mesuré" ? PF.good : PF.ochre, borderRadius: 5, padding: "2px 7px" }}>{tag}</span>}
+          {tag && <span style={{ fontSize: 12.5, fontWeight: 700, color: "#fff", background: tag === "Mesuré" ? PF.good : PF.ochre, borderRadius: 5, padding: "2px 7px" }}>{tag}</span>}
         </div>
         <div style={{ height: 9, background: "#ebdcb8", borderRadius: 5, overflow: "hidden", marginTop: 6 }}>
           <div style={{ width: p + "%", height: "100%", background: `linear-gradient(90deg, ${PF.ochre}, ${PF.yellow})`, borderRadius: 5, transition: "width .3s" }} />
@@ -3279,7 +3297,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
   const heroCards = (r, fam) => {
     const sgn = r.margeMoyenne != null && r.margeMoyenne < 0 ? "−" : "+";
     const tuile = { background: "#fff", border: `1px solid ${C.line}`, borderRadius: 14, padding: "13px 15px" };
-    const cap = { fontSize: 10.5, textTransform: "uppercase", letterSpacing: ".12em", fontWeight: 700 };
+    const cap = { fontSize: 13.5, textTransform: "uppercase", letterSpacing: ".05em", fontWeight: 700 };
     const h = cur && cur.hygiene ? cur.hygiene : {};
     return (
       <>
@@ -3287,15 +3305,15 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
           <div style={{ ...cap, opacity: .75 }}>Coût de revient</div>
           <div style={{ fontSize: 28, fontWeight: 800, marginTop: 3, fontVariantNumeric: "lining-nums tabular-nums" }}>{eur2(r.coutKg)}<span style={{ fontSize: 14, opacity: .8 }}>/kg</span></div>
           {r.coutMatieresKg != null && r.coutTempsKg != null ? (
-            <div style={{ fontSize: 11.5, opacity: .85, marginTop: 3 }}>matières <b>{(Math.round(r.coutMatieresKg * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })}</b> · temps et frais <b>{(Math.round(r.coutTempsKg * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })}</b></div>
+            <div style={{ fontSize: 12.5, opacity: .85, marginTop: 3 }}>matières <b>{(Math.round(r.coutMatieresKg * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })}</b> · temps et frais <b>{(Math.round(r.coutTempsKg * 100) / 100).toLocaleString("fr-FR", { minimumFractionDigits: 2 })}</b></div>
           ) : null}
-          <div style={{ fontSize: 11.5, opacity: .7, marginTop: 2 }}>coût total fournée {eur2(r.revientHE)}</div>
+          <div style={{ fontSize: 12.5, opacity: .7, marginTop: 2 }}>coût total fournée {eur2(r.revientHE)}</div>
         </div>
         <div style={{ ...tuile, background: r.margeMoyenne >= 0 ? "#fff" : "#faece5" }}>
           <div style={{ ...cap, color: C.soft }}>Marge / unité</div>
           <div style={{ fontSize: 28, fontWeight: 800, marginTop: 3, color: r.margeMoyenne >= 0 ? PF.good : PF.warn, fontVariantNumeric: "lining-nums tabular-nums" }}>{r.margeMoyenne != null ? sgn + " " + eur2(Math.abs(r.margeMoyenne)) : "—"}</div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 3 }}>vendu <b style={{ color: C.ink }}>{eur2(r.prixVenteMoyen)}</b> · coef <b style={{ color: C.ink }}>{r.coefMoyen ? r.coefMoyen.toFixed(1).replace(".", ",") : "—"}</b></div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 2 }}>marge totale {eur2(r.margeTotale)}</div>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 3 }}>vendu <b style={{ color: C.ink }}>{eur2(r.prixVenteMoyen)}</b> · coef <b style={{ color: C.ink }}>{r.coefMoyen ? r.coefMoyen.toFixed(1).replace(".", ",") : "—"}</b></div>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 2 }}>marge totale {eur2(r.margeTotale)}</div>
         </div>
         <div style={{ ...tuile }}>
           <div style={{ ...cap, color: C.soft, marginBottom: 7 }}>Cette fournée</div>
@@ -3312,7 +3330,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
         <div style={{ ...card(), background: "#fff", margin: 0 }}>
           <div style={{ ...h2, marginBottom: 8 }}>Transformation</div>
           <Gauge pct={r.rendement ? r.rendement * 100 : 0} tag={r.rendement ? (r.isEstimated ? "Estimé" : "Mesuré") : null} big />
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 7 }}>{r.poidsFini ? `${r.poidsFini.toFixed(2)} kg cuits` : "poids à peser"}</div>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 7 }}>{r.poidsFini ? `${r.poidsFini.toFixed(2)} kg cuits` : "poids à peser"}</div>
         </div>
       ) : (
         <div style={{ ...card(), background: "#fff", margin: 0 }}>
@@ -3323,7 +3341,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
               <div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
                   <span style={{ fontSize: 30, fontWeight: 800, color: PF.navy }}>{pct != null ? pct.toFixed(0) : "—"}<span style={{ fontSize: 14 }}>%</span></span>
-                  {pct != null && <span style={{ fontSize: 10.5, fontWeight: 700, color: "#fff", background: PF.good, borderRadius: 5, padding: "2px 7px" }}>Mesuré</span>}
+                  {pct != null && <span style={{ fontSize: 12.5, fontWeight: 700, color: "#fff", background: PF.good, borderRadius: 5, padding: "2px 7px" }}>Mesuré</span>}
                 </div>
                 <div style={{ height: 9, background: "#ebdcb8", borderRadius: 5, overflow: "hidden", marginTop: 6 }}>
                   <div style={{ width: Math.max(0, Math.min(100, pct || 0)) + "%", height: "100%", background: `linear-gradient(90deg, ${PF.ochre}, ${PF.yellow})`, borderRadius: 5, transition: "width .3s" }} />
@@ -3331,19 +3349,19 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
               </div>
             );
           })()}
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 7 }}>{(r.poidsFini && r.poidsBrut) ? `${r.poidsFini.toFixed(2)} kg cuit / ${r.poidsBrut.toFixed(2)} kg cru` : "poids cru (ingrédients) et cuit à renseigner"}</div>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 7 }}>{(r.poidsFini && r.poidsBrut) ? `${r.poidsFini.toFixed(2)} kg cuit / ${r.poidsBrut.toFixed(2)} kg cru` : "poids cru (ingrédients) et cuit à renseigner"}</div>
         </div>
       )}
       <div style={{ ...card(), background: "#fff", margin: 0 }}>
-        <div style={{ fontSize: 10.5, textTransform: "uppercase", letterSpacing: ".1em", color: C.soft }}>Coût / {fam.unitWord} moyen</div>
+        <div style={{ fontSize: 13.5, textTransform: "uppercase", letterSpacing: ".05em", color: C.soft }}>Coût / {fam.unitWord} moyen</div>
         <div style={{ fontSize: 26, fontWeight: 800, marginTop: 4, color: PF.navy }}>{eur3(r.coutPotMoyen)}</div>
         {/* produits finis : les plaques comptent autant que les pots, elles sortent aussi de la fournée */}
-        <div style={{ fontSize: 11.5, color: C.soft, marginTop: 3 }}>{r.nbPotsTotal || 0} {fam.unitWord}(s){isPissaFam(fam.key) && r.nbPlaques > 0 ? ` + ${r.nbPlaques} plaque(s)` : ""}</div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginTop: 3 }}>{r.nbPotsTotal || 0} {fam.unitWord}(s){isPissaFam(fam.key) && r.nbPlaques > 0 ? ` + ${r.nbPlaques} plaque(s)` : ""}</div>
       </div>
       <div style={{ ...card(), background: "#fff", margin: 0 }}>
-        <div style={{ fontSize: 10.5, textTransform: "uppercase", letterSpacing: ".1em", color: C.soft }}>Coefficient moyen</div>
+        <div style={{ fontSize: 13.5, textTransform: "uppercase", letterSpacing: ".05em", color: C.soft }}>Coefficient moyen</div>
         <div style={{ fontSize: 26, fontWeight: 800, marginTop: 4, color: PF.ochre }}>{r.coefMoyen ? "×" + r.coefMoyen.toFixed(2) : "—"}</div>
-        <div style={{ fontSize: 11.5, color: C.soft, marginTop: 3 }}>PV moyen {eur2(r.prixVenteMoyen)}</div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginTop: 3 }}>PV moyen {eur2(r.prixVenteMoyen)}</div>
       </div>
           </div>
         </details>
@@ -3374,7 +3392,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
     return (
       <div className="ca-anim">
         <div style={{ marginBottom: 12 }}>
-          <h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>Production</h2>
+          <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>Production</h2>
           <div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>Retrouvez un lot, ou choisissez la rubrique puis le produit fabriqué</div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 11, marginBottom: 16 }}>
@@ -3392,7 +3410,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                 style={{ textAlign: "left", background: C.paper, border: `1px solid ${C.line}`, borderRadius: 13, padding: 11, cursor: "pointer", display: "flex", flexDirection: "column", gap: 7, minHeight: 112 }}>
                 <span style={{ width: 40, height: 40, borderRadius: 11, background: C.cream, display: "grid", placeItems: "center", flexShrink: 0 }}><Illu k={fm.illu} col={fm.col} s={31} /></span>
                 <span style={{ fontSize: 13.5, fontWeight: 700, color: C.ink, lineHeight: 1.2 }}>{fm.label}</span>
-                <span style={{ marginTop: "auto", fontSize: 10.5, color: C.soft, lineHeight: 1.45, fontVariantNumeric: "lining-nums tabular-nums" }}>
+                <span style={{ marginTop: "auto", fontSize: 12.5, color: C.soft, lineHeight: 1.45, fontVariantNumeric: "lining-nums tabular-nums" }}>
                   {s.n === 0 ? "aucune fournée" : <>{s.nbProduits} produit{s.nbProduits > 1 ? "s" : ""} · {s.n} fournée{s.n > 1 ? "s" : ""}{s.derniere ? ` · ${new Date(s.derniere).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" })}` : ""}</>}
                   {s.coutKg != null && <span style={{ display: "block", color: PF.navy, fontWeight: 700 }}>{eur2(s.coutKg)}/kg</span>}
                   {s.finis > 0 && <span style={{ display: "block", color: PF.good, fontWeight: 700 }}>{s.finis} produit{s.finis > 1 ? "s" : ""} fini{s.finis > 1 ? "s" : ""}</span>}
@@ -3405,7 +3423,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
               style={{ textAlign: "left", background: "#faece5", border: `1px solid ${PF.warn}55`, borderRadius: 13, padding: 11, cursor: "pointer", display: "flex", flexDirection: "column", gap: 7, minHeight: 112 }}>
               <span style={{ width: 40, height: 40, borderRadius: 11, background: "#fff", display: "grid", placeItems: "center", flexShrink: 0, color: PF.warn }}><Package size={21} /></span>
               <span style={{ fontSize: 13.5, fontWeight: 700, color: PF.warn, lineHeight: 1.2 }}>Non classées</span>
-              <span style={{ marginTop: "auto", fontSize: 10.5, color: C.soft, lineHeight: 1.45 }}>{nonClassees.length} fournée{nonClassees.length > 1 ? "s" : ""} à reclasser</span>
+              <span style={{ marginTop: "auto", fontSize: 12.5, color: C.soft, lineHeight: 1.45 }}>{nonClassees.length} fournée{nonClassees.length > 1 ? "s" : ""} à reclasser</span>
             </button>
           )}
         </div>
@@ -3413,7 +3431,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
           <button onClick={() => setView("dash")} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, color: C.jam, borderRadius: 10, padding: "10px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}><BarChart3 size={15} /> Analyse</button>
           <button onClick={() => openNew()} className="ca-tap" style={{ background: C.jam, color: "#fff", border: "none", borderRadius: 10, padding: "10px 14px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}><Plus size={15} /> Fournée « {famOf(famille).label} »</button>
         </div>
-        <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>{busy ? "Chargement…" : "Touchez une rubrique pour voir ses produits fabriqués."}</div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>{busy ? "Chargement…" : "Touchez une rubrique pour voir ses produits fabriqués."}</div>
         <div style={{ marginTop: 16 }}>{rechercheLot}</div>
         {modalNouvelle(null, "")}
       </div>
@@ -3469,7 +3487,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
     const barreFamilles = (
       <div role="tablist" style={{ display: "flex", gap: 4, marginBottom: 12, flexWrap: "nowrap", overflowX: "auto", padding: 6, background: "#e9dfc8", borderRadius: 16, width: "100%", maxWidth: "100%", boxSizing: "border-box" }}>
         {ONGLETS.map((o) => { const on = onglet.key === o.key; return (
-          <button key={o.key} role="tab" aria-selected={on} onClick={(e) => { setFamille(o.fams[0]); setSousProduit(null); try { e.currentTarget.scrollIntoView({ inline: "center", block: "nearest" }); } catch (x) {} }} className="ca-tap" style={{ flex: "1 0 auto", border: "none", background: on ? C.jam : "transparent", color: on ? "#fff" : C.soft, borderRadius: 12, padding: "11px 14px", fontSize: 14.5, fontWeight: on ? 600 : 500, cursor: "pointer", whiteSpace: "nowrap" }}>{o.label}{o.key === "autres" && nbNonClassees > 0 ? <span title={`${nbNonClassees} fournée(s) non classée(s)`} style={{ marginLeft: 6, background: PF.warn, color: "#fff", borderRadius: 999, padding: "1px 7px", fontSize: 11.5, fontWeight: 700 }}>{nbNonClassees}</span> : null}</button>
+          <button key={o.key} role="tab" aria-selected={on} onClick={(e) => { setFamille(o.fams[0]); setSousProduit(null); try { e.currentTarget.scrollIntoView({ inline: "center", block: "nearest" }); } catch (x) {} }} className="ca-tap" style={{ flex: "1 0 auto", border: "none", background: on ? C.jam : "transparent", color: on ? "#fff" : C.soft, borderRadius: 12, padding: "11px 14px", fontSize: 14.5, fontWeight: on ? 600 : 500, cursor: "pointer", whiteSpace: "nowrap" }}>{o.label}{o.key === "autres" && nbNonClassees > 0 ? <span title={`${nbNonClassees} fournée(s) non classée(s)`} style={{ marginLeft: 6, background: PF.warn, color: "#fff", borderRadius: 999, padding: "1px 7px", fontSize: 12.5, fontWeight: 700 }}>{nbNonClassees}</span> : null}</button>
         ); })}
       </div>
     );
@@ -3478,7 +3496,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
           <button onClick={retour.on} title={retour.titre} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 9, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: C.jam, flexShrink: 0 }}><ChevronLeft size={18} /></button>
           <div style={{ minWidth: 0 }}>
-            <h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{titre}</h2>
+            <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>{titre}</h2>
             <div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>{soustitre}</div>
           </div>
         </div>
@@ -3513,7 +3531,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
         <div className="ca-anim">
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
             <div style={{ minWidth: 0 }}>
-              <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: 0, color: C.jam, lineHeight: 1.2 }}>Production</h2>
+              <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 30, margin: 0, color: C.jam, lineHeight: 1.2 }}>Production</h2>
               <div style={{ fontSize: 14, color: C.soft, marginTop: 3 }}>Touchez un produit pour sa fiche recette, ou créez une nouvelle fournée.</div>
             </div>
             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -3564,7 +3582,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                   <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 560 }}>
                     <thead><tr>
                       {["Produit fabriqué", "Fournées", "Dernière", "Poids fini", "Coût/kg", "Produits finis"].map((t, i) => (
-                        <th key={i} style={{ padding: "9px 8px", textAlign: i > 0 ? "right" : "left", fontSize: 11, textTransform: "uppercase", letterSpacing: ".06em", color: C.soft, fontWeight: 700, borderBottom: `2px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>
+                        <th key={i} style={{ padding: "9px 8px", textAlign: i > 0 ? "right" : "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".06em", color: C.soft, fontWeight: 700, borderBottom: `2px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>
                       ))}
                     </tr></thead>
                     <tbody>
@@ -3572,7 +3590,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                         <tr key={g.cle} onClick={() => setSousProduit(g.cle)} className="ca-tap" style={{ cursor: "pointer", background: i % 2 ? "#ffffff66" : "transparent", borderBottom: `1px solid ${C.line}` }}>
                           <td style={{ padding: "11px 8px", maxWidth: 240 }}>
                             <div style={{ fontWeight: 700, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{g.sansTitre ? `${g.label} · sans titre` : g.label}</div>
-                            {g.cond && <div style={{ fontSize: 11, color: C.soft, marginTop: 2 }}>unité : {g.cond}</div>}
+                            {g.cond && <div style={{ fontSize: 12, color: C.soft, marginTop: 2 }}>unité : {g.cond}</div>}
                           </td>
                           <td style={{ padding: "11px 8px", textAlign: "right", ...NUM }}>{g.batches.length}</td>
                           <td style={{ padding: "11px 8px", textAlign: "right", whiteSpace: "nowrap", ...NUM }}>{g.derniere ? new Date(g.derniere).toLocaleDateString("fr-FR") : <span style={{ color: "#C9C0AE" }}>—</span>}</td>
@@ -3585,7 +3603,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                   </table>
                 </div>
               </div>
-              <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>Touchez un produit pour voir ses fournées. Les fournées sans titre sont regroupées sous le nom de la rubrique.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>Touchez un produit pour voir ses fournées. Les fournées sans titre sont regroupées sous le nom de la rubrique.</div>
             </BlocPliant>
           )}
 
@@ -3642,15 +3660,15 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
         {avecOignon && oignonsCuitsProduits > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
             <div style={{ flex: "1 1 140px", background: C.jam, color: "#fff", borderRadius: 12, padding: "12px 14px" }}>
-              <div style={{ fontSize: 12, opacity: .85, textTransform: "uppercase", letterSpacing: ".07em" }}>Stock oignons cuits</div>
+              <div style={{ fontSize: 13, opacity: .85, textTransform: "uppercase", letterSpacing: ".07em" }}>Stock oignons cuits</div>
               <div style={{ fontSize: 24, fontWeight: 800, marginTop: 2, fontVariantNumeric: "lining-nums tabular-nums" }}>{stockOignonsCuits.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} kg</div>
             </div>
             <div style={{ flex: "1 1 120px", background: "#f6efdd", borderRadius: 12, padding: "12px 14px" }}>
-              <div style={{ fontSize: 12, color: C.soft, textTransform: "uppercase", letterSpacing: ".07em" }}>Produit</div>
+              <div style={{ fontSize: 13, color: C.soft, textTransform: "uppercase", letterSpacing: ".07em" }}>Produit</div>
               <div style={{ fontSize: 21, fontWeight: 700, color: PF.good, marginTop: 2, fontVariantNumeric: "lining-nums tabular-nums" }}>{oignonsCuitsProduits.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} kg</div>
             </div>
             <div style={{ flex: "1 1 120px", background: "#f6efdd", borderRadius: 12, padding: "12px 14px" }}>
-              <div style={{ fontSize: 12, color: C.soft, textTransform: "uppercase", letterSpacing: ".07em" }}>Consommé (ventes)</div>
+              <div style={{ fontSize: 13, color: C.soft, textTransform: "uppercase", letterSpacing: ".07em" }}>Consommé (ventes)</div>
               <div style={{ fontSize: 21, fontWeight: 700, color: PF.navy, marginTop: 2, fontVariantNumeric: "lining-nums tabular-nums" }}>{oignonsCuitsConsommes.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} kg</div>
             </div>
           </div>
@@ -3661,7 +3679,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: avecOignon ? 780 : 700 }}>
                 <thead><tr>
-                  {cols.map((t, i) => <th key={i} style={{ padding: "9px 8px", textAlign: (avecOignon ? i > 2 : i > 1) && t !== "Lot / fiche" ? "right" : "left", fontSize: 11, textTransform: "uppercase", letterSpacing: ".06em", color: C.soft, fontWeight: 700, borderBottom: `2px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>)}
+                  {cols.map((t, i) => <th key={i} style={{ padding: "9px 8px", textAlign: (avecOignon ? i > 2 : i > 1) && t !== "Lot / fiche" ? "right" : "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".06em", color: C.soft, fontWeight: 700, borderBottom: `2px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>)}
                 </tr></thead>
                 <tbody>
                   {grpBatches.map((f, i) => { const r = pfCalc(f, rendementEstime); const checked = selectionManuelle && selectionManuelle.has(f.id); return (
@@ -3675,7 +3693,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                           {!f.estimation && !fourneeComptee(f) && <span title="Non comptée dans la consommation matières et le stock d'oignons cuits" style={{ marginLeft: 6, fontSize: 9, fontWeight: 800, color: "#fff", background: PF.warn, borderRadius: 5, padding: "1px 5px" }}>HORS STATS</span>}
                         </div>
                         {/* le lieu n'est pas un nom de produit : affiché tel quel il faisait passer « casa mama » pour une recette */}
-                        {!f.titre && f.lieu && <div style={{ fontSize: 10.5, color: C.soft, fontStyle: "italic", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>chez {f.lieu}</div>}
+                        {!f.titre && f.lieu && <div style={{ fontSize: 12.5, color: C.soft, fontStyle: "italic", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>chez {f.lieu}</div>}
                       </td>
                       {avecOignon && <td style={{ padding: "10px 8px", textAlign: "right", fontVariantNumeric: "lining-nums tabular-nums" }}>{r.oignonTotalRondes ? r.oignonTotalRondes.toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " kg" : <span style={{ color: "#C9C0AE" }}>—</span>}{(f.rounds_extra || []).length > 0 && <span style={{ marginLeft: 4, fontSize: 9.5, color: C.soft }}>({1 + (f.rounds_extra || []).length} fournées)</span>}</td>}
                       <td style={{ padding: "10px 8px", textAlign: "right", fontVariantNumeric: "lining-nums tabular-nums" }}>{r.poidsFini ? r.poidsFini.toFixed(2) + " kg" : <span style={{ color: "#C9C0AE" }}>—</span>}{r.poidsFini && r.isEstimated ? "*" : ""}</td>
@@ -3687,7 +3705,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                       <td style={{ padding: "10px 8px", textAlign: "right", fontWeight: 700, fontVariantNumeric: "lining-nums tabular-nums", color: !r.coefMoyen ? PF.ochre : (r.coefMoyen < 1.5 ? PF.warn : (r.coefMoyen < 2.5 ? PF.ochre : PF.good)) }}>{r.coefMoyen ? "×" + r.coefMoyen.toFixed(2) : "—"}</td>
                       <td style={{ padding: "10px 8px", whiteSpace: "nowrap", fontVariantNumeric: "lining-nums tabular-nums" }}>
                         <PastilleFiche f={f} />
-                        {f.hygiene && f.hygiene.lot ? <div style={{ fontSize: 11, color: C.soft, marginTop: 3 }}>{f.hygiene.lot}</div> : null}
+                        {f.hygiene && f.hygiene.lot ? <div style={{ fontSize: 12, color: C.soft, marginTop: 3 }}>{f.hygiene.lot}</div> : null}
                       </td>
                     </tr>
                   ); })}
@@ -3710,9 +3728,9 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
           <BlocPliant ouvert={!!blocsProd.cumul} onToggle={() => setBlocsProd((b) => ({ ...b, cumul: !b.cumul }))} titre="Cumul de plusieurs fournées" resume={batchesPeriode.length ? `${batchesPeriode.length} fournée(s) · ${cumulCuit.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} kg cuit` : "aucune fournée retenue"}>
             <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
               {selectionManuelle ? (
-                <button onClick={() => setSelectionManuelle(null)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, color: C.soft, borderRadius: 9, padding: "6px 11px", fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>← Revenir aux dates</button>
+                <button onClick={() => setSelectionManuelle(null)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, color: C.soft, borderRadius: 9, padding: "6px 11px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>← Revenir aux dates</button>
               ) : (
-                <button onClick={() => setSelectionManuelle(new Set())} className="ca-tap" style={{ background: "#fff", border: `1px solid ${PF.navy}`, color: PF.navy, borderRadius: 9, padding: "6px 11px", fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>Sélectionner des fournées à la main</button>
+                <button onClick={() => setSelectionManuelle(new Set())} className="ca-tap" style={{ background: "#fff", border: `1px solid ${PF.navy}`, color: PF.navy, borderRadius: 9, padding: "6px 11px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Sélectionner des fournées à la main</button>
               )}
             </div>
             {selectionManuelle ? (
@@ -3746,7 +3764,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                     <div style={{ fontSize: 13, color: C.ink, paddingBottom: 10 }}>→ <b style={{ color: PF.navy }}>{cumulNbFormat} unité(s)</b> de {pfNum(cumulFormat)} g possibles avec ce cumul</div>
                   )}
                 </div>
-                {cumulEstime && <div style={{ fontSize: 11, color: C.soft, marginTop: 6, fontStyle: "italic" }}>* au moins une fournée de la période a un poids cuit estimé (non pesé)</div>}
+                {cumulEstime && <div style={{ fontSize: 12, color: C.soft, marginTop: 6, fontStyle: "italic" }}>* au moins une fournée de la période a un poids cuit estimé (non pesé)</div>}
               </div>
             ) : (
               <div style={{ fontSize: 12.5, color: C.soft, marginTop: 10 }}>Aucune fournée {selectionManuelle ? "sélectionnée" : "dans cette période"}.</div>
@@ -3754,7 +3772,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
           </BlocPliant>
         )}
 
-        <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>{avecOignon ? "* rendement estimé (poids non pesé). " : ""}Touchez une ligne pour ouvrir la fournée.{fourneesExclues > 0 ? ` ${fourneesExclues} fournée(s) marquée(s) « hors stats » ou « estimation » ne sont pas comptées dans la consommation matières ni dans le stock d'oignons cuits.` : ""}</div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>{avecOignon ? "* rendement estimé (poids non pesé). " : ""}Touchez une ligne pour ouvrir la fournée.{fourneesExclues > 0 ? ` ${fourneesExclues} fournée(s) marquée(s) « hors stats » ou « estimation » ne sont pas comptées dans la consommation matières ni dans le stock d'oignons cuits.` : ""}</div>
         <div style={{ marginTop: 16 }}>{rechercheLot}</div>
         {modalNouvelle((grpBatches[0] && grpBatches[0].famille) || null, groupe.sansTitre ? "" : groupe.label)}
       </div>
@@ -3864,7 +3882,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
       <div className="ca-anim">
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
           <button onClick={() => setView("list")} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 9, width: 36, height: 36, cursor: "pointer", display: "grid", placeItems: "center", color: C.jam }}><ChevronLeft size={18} /></button>
-          <div><h2 style={{ fontFamily: SCRIPT, fontSize: 23, margin: 0, color: C.jam }}>Analyse — {famOf(famille).label}</h2><div style={{ fontSize: 12.5, color: C.soft }}>{rows.length} fournée(s) exploitable(s)</div></div>
+          <div><h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 23, margin: 0, color: C.jam }}>Analyse — {famOf(famille).label}</h2><div style={{ fontSize: 12.5, color: C.soft }}>{rows.length} fournée(s) exploitable(s)</div></div>
         </div>
 
         {/* CE QU'IL FAUT RACHETER — on part du besoin de production, pas d'un inventaire :
@@ -3919,7 +3937,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, minWidth: 380 }}>
                 <thead><tr>
-                  {["Matière", "Quantité", "Prix moyen", "Dépensé"].map((t, i) => <th key={i} style={{ padding: "8px", textAlign: i ? "right" : "left", fontSize: 11, textTransform: "uppercase", letterSpacing: ".06em", color: C.soft, fontWeight: 700, borderBottom: `2px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>)}
+                  {["Matière", "Quantité", "Prix moyen", "Dépensé"].map((t, i) => <th key={i} style={{ padding: "8px", textAlign: i ? "right" : "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".06em", color: C.soft, fontWeight: 700, borderBottom: `2px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>)}
                 </tr></thead>
                 <tbody>
                   {matieres.map((m, i) => (
@@ -3933,7 +3951,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                 </tbody>
               </table>
             </div>
-            <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>Lu directement dans les recettes de vos fournées — rien à ressaisir.</div>
+            <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>Lu directement dans les recettes de vos fournées — rien à ressaisir.</div>
           </div>
         )}
         {bar("Transformation par fournée — cru → cuit (%)", (x) => isPissa ? (x.r.rendement ? x.r.rendement * 100 : null) : (x.r.rendementGeneric != null ? x.r.rendementGeneric * 100 : null), (v) => v.toFixed(0) + "%", PF.navy)}
@@ -4015,8 +4033,8 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
               </div>
               <div style={{ flex: "1 1 190px", minWidth: 0 }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-                  <h2 style={{ fontFamily: SCRIPT, fontSize: "clamp(25px, 6.5vw, 32px)", lineHeight: 1.15, margin: 0, color: C.jam, overflowWrap: "anywhere" }}>{f.titre ? f.titre : `Fournée · ${FAM.label}`}</h2>
-                  {f.estimation && <span style={{ fontSize: 10, fontWeight: 800, color: "#fff", background: PF.ochre, borderRadius: 6, padding: "3px 8px", flexShrink: 0, letterSpacing: ".03em" }}>ESTIMATION</span>}
+                  <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: "clamp(25px, 6.5vw, 32px)", lineHeight: 1.15, margin: 0, color: C.jam, overflowWrap: "anywhere" }}>{f.titre ? f.titre : `Fournée · ${FAM.label}`}</h2>
+                  {f.estimation && <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", background: PF.ochre, borderRadius: 6, padding: "3px 8px", flexShrink: 0, letterSpacing: ".03em" }}>ESTIMATION</span>}
                 </div>
                 <div style={{ fontSize: 12, color: C.soft, marginTop: 2 }}>{f.titre ? FAM.label : ""}</div>
               </div>
@@ -4103,7 +4121,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                             change({ [ing.qf]: stored });
                           }
                         }} style={{ ...inp(), padding: "8px 8px", fontSize: 14, fontWeight: 700, flex: 1, minWidth: 0 }} />
-                        <select value={chosenUnit} onChange={(e) => change({ [ing.key + "_unit"]: e.target.value })} style={{ ...inp(), padding: "8px 1px", fontSize: 10.5, width: 38, flexShrink: 0 }}>
+                        <select value={chosenUnit} onChange={(e) => change({ [ing.key + "_unit"]: e.target.value })} style={{ ...inp(), padding: "8px 1px", fontSize: 12.5, width: 38, flexShrink: 0 }}>
                           {opts.map((o) => <option key={o} value={o}>{o}</option>)}
                         </select>
                       </div>
@@ -4111,7 +4129,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                         <Lbl>Prix <span style={{ fontWeight: 400, color: C.soft }}>({ing.pu})</span></Lbl>
                         <div style={{ display: "flex", gap: 4, marginTop: 3 }}>
                           {ing.key !== "oignon" && (
-                            <input inputMode="decimal" title="Réf. /kg oignon" value={String(Math.round(pfRefRatio(f, ing) * 1000) / 1000).replace(".", ",")} onChange={(e) => change({ [ing.key + "_ref"]: e.target.value.replace(",", ".") })} style={{ ...inp(), padding: "8px 4px", fontSize: 11.5, color: PF.navy, fontWeight: 700, width: 44, flexShrink: 0 }} />
+                            <input inputMode="decimal" title="Réf. /kg oignon" value={String(Math.round(pfRefRatio(f, ing) * 1000) / 1000).replace(".", ",")} onChange={(e) => change({ [ing.key + "_ref"]: e.target.value.replace(",", ".") })} style={{ ...inp(), padding: "8px 4px", fontSize: 12.5, color: PF.navy, fontWeight: 700, width: 44, flexShrink: 0 }} />
                           )}
                           <input inputMode="decimal" value={f[ing.pf] == null ? "" : String(f[ing.pf]).replace(".", ",")} placeholder="0" onChange={(e) => change({ [ing.pf]: e.target.value.replace(",", ".") })} style={{ ...inp(), padding: "8px 7px", fontSize: 13.5, fontWeight: 700, flex: 1, minWidth: 0 }} />
                         </div>
@@ -4149,9 +4167,9 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             </div>
           )}
 
-          <div style={{ marginTop: 18, ...h2 }}>Ingrédients libres <span style={{ fontWeight: 400, fontSize: 11.5, color: C.soft }}>(ex. vin blanc)</span></div>
+          <div style={{ marginTop: 18, ...h2 }}>Ingrédients libres <span style={{ fontWeight: 400, fontSize: 12.5, color: C.soft }}>(ex. vin blanc)</span></div>
           {isPissa && R.nbRondesTotal > 1 && (f.extra || []).length > 0 && (
-            <div style={{ fontSize: 11.5, color: PF.navy, marginBottom: 8, lineHeight: 1.4, background: "#f6efdd", borderRadius: 8, padding: "6px 10px" }}>
+            <div style={{ fontSize: 12.5, color: PF.navy, marginBottom: 8, lineHeight: 1.4, background: "#f6efdd", borderRadius: 8, padding: "6px 10px" }}>
               Comptés une fois <b>par fournée</b> — {R.nbRondesTotal} fournées ce jour → détail visible dans chaque bloc « Fournée N » ci-dessous.
             </div>
           )}
@@ -4186,7 +4204,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             ? <button onClick={() => change({ extra: [...(f.extra || []), { label: "", qty: "", price: "", unit: "g" }] })} className="ca-tap" style={{ marginTop: 10, background: "#fff", border: `1px dashed ${C.jam}`, color: C.jam, borderRadius: 10, padding: "9px 13px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}><Plus size={14} /> Ajouter un ingrédient</button>
             : <button onClick={() => change({ extra: [...(f.extra || []), { label: "", qty: "", price: "", unit: "g" }] })} className="ca-tap fiche-add" style={{ marginTop: 10, width: "100%", maxWidth: 240 }}><span>+ Ajouter un ingrédient</span></button>}
           <div style={{ marginTop: 14, background: PF.navy, color: "#fff", borderRadius: 14, padding: "16px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".12em", opacity: .8 }}>Total matières</span>
+            <span style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: ".05em", opacity: .8 }}>Total matières</span>
             <b style={{ fontSize: 30, fontWeight: 800 }}>{eur2(R.totalMatieres)}</b>
           </div>
           <div style={{ marginTop: 16, paddingTop: 12, borderTop: `1px solid ${C.line}` }}>
@@ -4195,14 +4213,14 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             <span style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${f.estimation ? PF.ochre : C.soft}`, background: f.estimation ? PF.ochre : "transparent", display: "grid", placeItems: "center", flexShrink: 0 }}>{f.estimation && <Check size={13} color="#fff" />}</span>
             <span style={{ flex: 1 }}>
               <span style={{ fontSize: 13.5, fontWeight: 700, color: C.ink }}>Estimation / pronostic</span>
-              <span style={{ display: "block", fontSize: 11.5, color: C.soft, marginTop: 1 }}>Fournée hypothétique (ex. simulation grande capacité) — n'affecte pas tes vraies statistiques de production.</span>
+              <span style={{ display: "block", fontSize: 12.5, color: C.soft, marginTop: 1 }}>Fournée hypothétique (ex. simulation grande capacité) — n'affecte pas tes vraies statistiques de production.</span>
             </span>
           </button>
           <button onClick={() => change({ exclu_stats: !f.exclu_stats })} className="ca-tap" style={{ width: "100%", marginBottom: 14, display: "flex", alignItems: "center", gap: 10, background: f.exclu_stats ? "#faece5" : "#f7f4ec", border: `1.5px solid ${f.exclu_stats ? PF.warn : C.line}`, borderRadius: 12, padding: "11px 13px", cursor: "pointer", textAlign: "left" }}>
             <span style={{ width: 20, height: 20, borderRadius: 6, border: `2px solid ${f.exclu_stats ? PF.warn : C.soft}`, background: f.exclu_stats ? PF.warn : "transparent", display: "grid", placeItems: "center", flexShrink: 0 }}>{f.exclu_stats && <Check size={13} color="#fff" />}</span>
             <span style={{ flex: 1 }}>
               <span style={{ fontSize: 13.5, fontWeight: 700, color: C.ink }}>Ne pas compter dans les statistiques</span>
-              <span style={{ display: "block", fontSize: 11.5, color: C.soft, marginTop: 1 }}>Fournée d'essai ou de démonstration : conservée ici, mais retirée de la consommation matières et du stock d'oignons cuits.</span>
+              <span style={{ display: "block", fontSize: 12.5, color: C.soft, marginTop: 1 }}>Fournée d'essai ou de démonstration : conservée ici, mais retirée de la consommation matières et du stock d'oignons cuits.</span>
             </span>
           </button>
           </div>
@@ -4214,7 +4232,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             <EtapeFournee n={numEtape("cuis")} titre="Cuisson" sous="Feux, cycles et durée" />
             <div>
               <div style={{ ...h2 }}>Mode de préparation</div>
-              <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 10, lineHeight: 1.4 }}>Combien de feux, combien de kilos par feu, combien de temps par cycle. Le temps de production saisi dans &laquo;&nbsp;Main d&apos;&#339;uvre &amp; frais&nbsp;&raquo; dit combien de cycles rentrent dans la journée.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 10, lineHeight: 1.4 }}>Combien de feux, combien de kilos par feu, combien de temps par cycle. Le temps de production saisi dans &laquo;&nbsp;Main d&apos;&#339;uvre &amp; frais&nbsp;&raquo; dit combien de cycles rentrent dans la journée.</div>
               <div className="pf-row" >
                 {NF("Nombre de feux", "nb_feux", "", "0", f, (k, v) => change({ [k]: v }))}
                 {NF("Kg d'oignons par feu", "kg_par_feu", "kg", "0", f, (k, v) => change({ [k]: v }))}
@@ -4247,7 +4265,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                   <div style={{ ...h2 }}>Temps d'épluchage</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-end" }}>
                     {NF("Kg épluchés / min / personne", "epluchage_kg_par_min", "kg", "0,5", f, (k, v) => change({ [k]: v }))}
-                    <div style={{ fontSize: 11.5, color: C.soft, paddingBottom: 10 }}>ex. 5 kg épluchés en 10 min par une personne → 0,5 kg/min</div>
+                    <div style={{ fontSize: 12.5, color: C.soft, paddingBottom: 10 }}>ex. 5 kg épluchés en 10 min par une personne → 0,5 kg/min</div>
                   </div>
                   {R.tempsEpluchageTotalMin > 0 && (
                     <div style={{ marginTop: 8, background: "#f6efdd", borderRadius: 10, padding: "10px 12px", fontSize: 12.5, color: C.ink, lineHeight: 1.6 }}>
@@ -4272,9 +4290,9 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             return (
               <div style={{ marginTop: 18 }}>
                 <div style={{ ...h2 }}>Fournées supplémentaires (même jour)</div>
-                <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 10, lineHeight: 1.4 }}>Pour saisir plusieurs cuissons distinctes faites le même jour, avec des quantités différentes à chaque fois. « Dupliquer » recopie les unités déjà choisies — modifie juste les chiffres.</div>
+                <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 10, lineHeight: 1.4 }}>Pour saisir plusieurs cuissons distinctes faites le même jour, avec des quantités différentes à chaque fois. « Dupliquer » recopie les unités déjà choisies — modifie juste les chiffres.</div>
                 <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 8 }}>
-                  <button onClick={() => cloneFrom(f)} className="ca-tap" style={{ background: "#fff", border: `1px dashed ${C.jam}`, color: C.jam, borderRadius: 8, padding: "7px 12px", fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>+ Dupliquer la fournée ci-dessus</button>
+                  <button onClick={() => cloneFrom(f)} className="ca-tap" style={{ background: "#fff", border: `1px dashed ${C.jam}`, color: C.jam, borderRadius: 8, padding: "7px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>+ Dupliquer la fournée ci-dessus</button>
                 </div>
                 {rondes.map((r, idx) => {
                   const rNbFeux = pfNum(r.nb_feux);
@@ -4287,7 +4305,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
                       <b style={{ fontSize: 12.5, color: PF.navy }}>Fournée {idx + 2}</b>
                       <div style={{ display: "flex", gap: 6 }}>
-                        <button onClick={() => cloneFrom(r)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, color: C.soft, borderRadius: 6, padding: "4px 9px", fontSize: 10.5, fontWeight: 700, cursor: "pointer" }}>Dupliquer</button>
+                        <button onClick={() => cloneFrom(r)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, color: C.soft, borderRadius: 6, padding: "4px 9px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Dupliquer</button>
                         <button onClick={() => removeRonde(idx)} className="ca-tap" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><Trash2 size={14} /></button>
                       </div>
                     </div>
@@ -4325,7 +4343,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                             <Lbl>Ratio</Lbl>
                             <div style={{ display: "flex", alignItems: "baseline", gap: 6, marginTop: 4 }}>
                               <span style={{ fontSize: 22, fontWeight: 800, color: PF.navy }}>{rRatio}<span style={{ fontSize: 12 }}>%</span></span>
-                              <span style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: rEstime ? PF.ochre : PF.good, borderRadius: 5, padding: "2px 6px" }}>{rEstime ? "Estimé" : "Mesuré"}</span>
+                              <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", background: rEstime ? PF.ochre : PF.good, borderRadius: 5, padding: "2px 6px" }}>{rEstime ? "Estimé" : "Mesuré"}</span>
                             </div>
                           </div>
                         );
@@ -4341,7 +4359,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                         <input inputMode="decimal" value={r.temps_cuisson_min == null ? "" : String(r.temps_cuisson_min).replace(".", ",")} placeholder="40" onChange={(e) => updateRonde(idx, { temps_cuisson_min: e.target.value.replace(",", ".") })} style={{ ...inp(), marginTop: 4, fontSize: 14, fontWeight: 700, padding: "8px 8px" }} />
                       </div>
                       {rTournees > 0 && (
-                        <div style={{ flex: "2 1 200px", minWidth: 180, display: "flex", alignItems: "center", fontSize: 11.5, color: C.ink }}>
+                        <div style={{ flex: "2 1 200px", minWidth: 180, display: "flex", alignItems: "center", fontSize: 12.5, color: C.ink }}>
                           {rOignon} kg ÷ ({rNbFeux} feux × {rKgParFeu} kg/feu réf.) = <b style={{ margin: "0 4px", color: PF.navy }}>{rTournees} rotation{rTournees > 1 ? "s" : ""}</b> × {pfNum(r.temps_cuisson_min)} min = <b style={{ marginLeft: 4, color: PF.navy }}>{Math.round(rTempsTotal)} min</b>
                         </div>
                       )}
@@ -4430,7 +4448,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
               la main — et c'est le nombre affiché ici qui entre en stock à la validation.
               Même grammaire que les recettes : une cellule par format (CLAUDE.md §7.1 bis). */}
           <div style={{ marginTop: 18, ...h2 }}>Produits finis obtenus</div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 10, lineHeight: 1.45 }}>
+          <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 10, lineHeight: 1.45 }}>
             Calculé d&apos;après le poids obtenu divisé par le format de chaque contenant. Si tu as compté autrement, tape le vrai nombre : c&apos;est lui qui fait foi, et c&apos;est lui qui entrera en stock à la validation.
           </div>
           {(f.pots || []).length === 0 ? (
@@ -4452,12 +4470,12 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                       onChange={(ev) => { const pots = [...f.pots]; pots[i] = { ...pots[i], nb: ev.target.value.replace(/^0+(?=\d)/, "") }; change({ pots }); }}
                       style={{ ...inp(), marginTop: 3, fontSize: 18, fontWeight: 800, textAlign: "center", background: pl.isAutoNb ? "#f6efdd" : "#fff" }} />
                     <div style={{ marginTop: 5, display: "flex", alignItems: "center", gap: 7, flexWrap: "wrap" }}>
-                      <span style={{ fontSize: 10, fontWeight: 800, color: "#fff", background: pl.isAutoNb ? PF.ochre : PF.good, borderRadius: 5, padding: "2px 6px", letterSpacing: ".04em" }}>{pl.isAutoNb ? "CALCULÉ" : "SAISI"}</span>
+                      <span style={{ fontSize: 12, fontWeight: 800, color: "#fff", background: pl.isAutoNb ? PF.ochre : PF.good, borderRadius: 5, padding: "2px 6px", letterSpacing: ".04em" }}>{pl.isAutoNb ? "CALCULÉ" : "SAISI"}</span>
                       {pl.isAutoNb
-                        ? (pl.nb > 0 ? <button onClick={figer} className="ca-tap" style={{ background: "transparent", border: "none", color: C.jam, fontSize: 11, fontWeight: 700, cursor: "pointer", padding: 0, textDecoration: "underline" }}>figer</button> : null)
-                        : <button onClick={recalculer} className="ca-tap" style={{ background: "transparent", border: "none", color: C.jam, fontSize: 11, fontWeight: 700, cursor: "pointer", padding: 0, textDecoration: "underline" }}>recalculer</button>}
+                        ? (pl.nb > 0 ? <button onClick={figer} className="ca-tap" style={{ background: "transparent", border: "none", color: C.jam, fontSize: 12, fontWeight: 700, cursor: "pointer", padding: 0, textDecoration: "underline" }}>figer</button> : null)
+                        : <button onClick={recalculer} className="ca-tap" style={{ background: "transparent", border: "none", color: C.jam, fontSize: 12, fontWeight: 700, cursor: "pointer", padding: 0, textDecoration: "underline" }}>recalculer</button>}
                     </div>
-                    {pl.coutUnitaireTotal != null && <div style={{ fontSize: 11, color: C.soft, marginTop: 4, fontVariantNumeric: "lining-nums tabular-nums" }}>{eur3(pl.coutUnitaireTotal)} / {motUnite}</div>}
+                    {pl.coutUnitaireTotal != null && <div style={{ fontSize: 12, color: C.soft, marginTop: 4, fontVariantNumeric: "lining-nums tabular-nums" }}>{eur3(pl.coutUnitaireTotal)} / {motUnite}</div>}
                   </div>
                 );
               })}
@@ -4465,21 +4483,21 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                 <div>
                   <Lbl><span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}><span style={{ width: 8, height: 8, borderRadius: 3, background: C.jam, display: "inline-block", flexShrink: 0 }} />Plaques{pfNum(f.pissa_poids_plaque) > 0 ? ` · ${pfNum(f.pissa_poids_plaque)} kg` : ""}</span></Lbl>
                   <input inputMode="numeric" value={f.pissa_nb_plaques == null ? "" : String(f.pissa_nb_plaques).replace(".", ",")} placeholder="0" onChange={(e) => change({ pissa_nb_plaques: e.target.value.replace(",", ".") })} style={{ ...inp(), marginTop: 3, fontSize: 18, fontWeight: 800, textAlign: "center" }} />
-                  <div style={{ marginTop: 5 }}><span style={{ fontSize: 10, fontWeight: 800, color: "#fff", background: PF.good, borderRadius: 5, padding: "2px 6px", letterSpacing: ".04em" }}>SAISI</span></div>
-                  {R.coutPlaque != null && <div style={{ fontSize: 11, color: C.soft, marginTop: 4, fontVariantNumeric: "lining-nums tabular-nums" }}>{eur3(R.coutPlaque)} / plaque</div>}
+                  <div style={{ marginTop: 5 }}><span style={{ fontSize: 12, fontWeight: 800, color: "#fff", background: PF.good, borderRadius: 5, padding: "2px 6px", letterSpacing: ".04em" }}>SAISI</span></div>
+                  {R.coutPlaque != null && <div style={{ fontSize: 12, color: C.soft, marginTop: 4, fontVariantNumeric: "lining-nums tabular-nums" }}>{eur3(R.coutPlaque)} / plaque</div>}
                 </div>
               )}
             </div>
           )}
           <div style={{ marginTop: 14, background: PF.navy, color: "#fff", borderRadius: 14, padding: "16px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".12em", opacity: .8 }}>Produits finis</span>
+            <span style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: ".05em", opacity: .8 }}>Produits finis</span>
             <span style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
               {R.coutPotMoyen != null && <span style={{ fontSize: 12, opacity: .85 }}>{eur3(R.coutPotMoyen)} / {FAM.unitWord}</span>}
               <b style={{ fontSize: 30, fontWeight: 800 }}>{nbFinisTotal}</b>
             </span>
           </div>
           {R.ecartPoids != null && Math.abs(R.ecartPoids) > 0.05 && (
-            <div style={{ fontSize: 11.5, marginTop: 8, lineHeight: 1.45, color: R.ecartPoids > 0 ? C.soft : PF.warn }}>
+            <div style={{ fontSize: 12.5, marginTop: 8, lineHeight: 1.45, color: R.ecartPoids > 0 ? C.soft : PF.warn }}>
               {R.ecartPoids > 0
                 ? <>Il reste {R.ecartPoids.toLocaleString("fr-FR", { maximumFractionDigits: 2 })} kg non mis en {FAM.unitWord} — ajoute un format ou augmente les quantités.</>
                 : <><Warn /> {Math.abs(R.ecartPoids).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} kg de plus que le poids obtenu : les quantités saisies dépassent la fournée.</>}
@@ -4524,7 +4542,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             {NF("dont", "temps_min", "min", "0", f, (k, v) => change({ [k]: v }))}
             {NF("Pour cette fournée", "part_temps", "%", "100", f, (k, v) => change({ [k]: v }))}
           </div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 14, lineHeight: 1.45, background: "#f7f4ec", borderRadius: 9, padding: "8px 11px" }}>
+          <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 14, lineHeight: 1.45, background: "#f7f4ec", borderRadius: 9, padding: "8px 11px" }}>
             Pendant cette heure, on ne fabrique pas que ce produit. <b style={{ color: C.ink }}>« Pour cette fournée »</b> dit quelle part du temps lui revient — le reste appartient aux autres produits faits en même temps. À 100 %, toute l&apos;heure tombe sur cette seule fournée.
           </div>
           <div style={{ ...h2 }}>Personnel (€/h par personne)</div>
@@ -4546,7 +4564,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             {NF("Location du local", "taux_local", "€/h", "0", f, (k, v) => change({ [k]: v }))}
             {NF("Transport", "transport", "€", "0", f, (k, v) => change({ [k]: v }))}
           </div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8, lineHeight: 1.45 }}>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8, lineHeight: 1.45 }}>
             La production se fait à la maison : ce tarif de local est un <b style={{ color: C.ink }}>loyer fictif</b>, utile pour savoir si le produit tiendrait dans un vrai atelier. Mettez 0 pour ne compter que les dépenses réelles.
           </div>
           {(f.frais_extra || []).length > 0 && (
@@ -4577,7 +4595,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                   <div className="fiche-tuile" style={{ minHeight: 76, background: PF.navy, border: "none" }}><span className="k" style={{ color: "#fff", opacity: .8 }}>Coût de revient total</span><b style={{ fontSize: 22, color: "#fff" }}>{eur2(R.revientHE)}</b></div>
                 </div>
                 {tempsManquant && (
-                  <div style={{ fontSize: 11.5, color: PF.warn, marginTop: 8, background: "#faece5", borderRadius: 8, padding: "7px 10px", lineHeight: 1.4 }}><Warn /> Temps de production à 0 h → la main d'œuvre et le local ne sont pas comptés. Renseigne « Temps » et « dont (min) » ci-dessus si la fournée a pris du temps.</div>
+                  <div style={{ fontSize: 12.5, color: PF.warn, marginTop: 8, background: "#faece5", borderRadius: 8, padding: "7px 10px", lineHeight: 1.4 }}><Warn /> Temps de production à 0 h → la main d'œuvre et le local ne sont pas comptés. Renseigne « Temps » et « dont (min) » ci-dessus si la fournée a pris du temps.</div>
                 )}
               </div>
             );
@@ -4697,7 +4715,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                             );
                           })}
                           {f.autres_du && f.autres_au && (
-                            <button onClick={() => change({ autres_du: "", autres_au: "" })} className="ca-tap" style={{ background: "transparent", border: "none", color: C.soft, fontSize: 11.5, fontWeight: 700, cursor: "pointer", padding: "5px 4px", textDecoration: "underline" }}>Tout désélectionner</button>
+                            <button onClick={() => change({ autres_du: "", autres_au: "" })} className="ca-tap" style={{ background: "transparent", border: "none", color: C.soft, fontSize: 12.5, fontWeight: 700, cursor: "pointer", padding: "5px 4px", textDecoration: "underline" }}>Tout désélectionner</button>
                           )}
                         </div>
                       )}
@@ -4727,13 +4745,13 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
               <Lbl>Prix de vente au kg (repère)</Lbl>
               <input inputMode="decimal" value={f.px_vente_kg == null ? "" : String(f.px_vente_kg).replace(".", ",")} placeholder="ex. 35" onChange={(e) => change({ px_vente_kg: e.target.value.replace(",", ".") })} style={{ ...inp(), marginTop: 4, fontSize: 17, fontWeight: 700 }} />
             </div>
-            <div style={{ fontSize: 11.5, color: C.soft, flex: "2 1 220px" }}>Renseigne un prix au kg : chaque format ci-dessous affiche et calcule automatiquement son prix de vente suggéré (tape un chiffre pour le remplacer).</div>
+            <div style={{ fontSize: 12.5, color: C.soft, flex: "2 1 220px" }}>Renseigne un prix au kg : chaque format ci-dessous affiche et calcule automatiquement son prix de vente suggéré (tape un chiffre pour le remplacer).</div>
           </div>
 
           {isPissa && (
             <div style={{ background: "#eef3f6", border: `1px solid ${PF.navy}33`, borderRadius: 12, padding: 13, marginBottom: 14 }}>
               <div style={{ fontSize: 12.5, fontWeight: 700, color: PF.navy, marginBottom: 8, display: "flex", alignItems: "center", gap: 7 }}><Package size={15} /> Pissaladière — vendue en plaque (hors pots)</div>
-              <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 9, lineHeight: 1.4 }}>Ce poids est déduit du total avant le calcul des pots. Renseigne aussi le prix de vente pour suivre la marge des plaques séparément des pots.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 9, lineHeight: 1.4 }}>Ce poids est déduit du total avant le calcul des pots. Renseigne aussi le prix de vente pour suivre la marge des plaques séparément des pots.</div>
               <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {NF("Poids par plaque", "pissa_poids_plaque", "kg", "0", f, (k, v) => change({ [k]: v }))}
                 {NF("Nombre de plaques", "pissa_nb_plaques", "", "0", f, (k, v) => change({ [k]: v }))}
@@ -4775,7 +4793,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                   {isPissa && (
                     <div style={{ display: "flex", background: "#f3ede0", borderRadius: 8, padding: 2 }}>
                       {["pot", "kit"].map((t) => (
-                        <button key={t} onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], type: t }; change({ pots }); }} className="ca-tap" style={{ border: "none", borderRadius: 6, padding: "5px 12px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", background: (p.type || "pot") === t ? PF.navy : "transparent", color: (p.type || "pot") === t ? "#fff" : C.soft, textTransform: "capitalize" }}>{t}</button>
+                        <button key={t} onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], type: t }; change({ pots }); }} className="ca-tap" style={{ border: "none", borderRadius: 6, padding: "5px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", background: (p.type || "pot") === t ? PF.navy : "transparent", color: (p.type || "pot") === t ? "#fff" : C.soft, textTransform: "capitalize" }}>{t}</button>
                       ))}
                     </div>
                   )}
@@ -4833,7 +4851,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                       </div>
                     ))}
                   </div>
-                  <button onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], accompagnements: [...(pots[i].accompagnements || []), { label: "", qty: "", price: "", unit: "piece" }] }; change({ pots }); }} className="ca-tap" style={{ marginTop: 8, background: "#fff", border: `1px dashed ${C.jam}`, color: C.jam, borderRadius: 8, padding: "6px 11px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}><Plus size={12} /> Ajouter un accompagnement</button>
+                  <button onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], accompagnements: [...(pots[i].accompagnements || []), { label: "", qty: "", price: "", unit: "piece" }] }; change({ pots }); }} className="ca-tap" style={{ marginTop: 8, background: "#fff", border: `1px dashed ${C.jam}`, color: C.jam, borderRadius: 8, padding: "6px 11px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}><Plus size={12} /> Ajouter un accompagnement</button>
                 </div>
               )}
               {FAM.key === "grande_fournee" && pfNum(p.nb) > 0 && pfNum(p.format_g) > 0 && (
@@ -4846,7 +4864,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                       ...pfSuggestRecipe(f, q),
                       poids_fini_kg: Math.round(poidsCuitNecessaire * 100) / 100,
                     });
-                  }} className="ca-tap" style={{ background: "#fff", border: `1.5px dashed ${PF.navy}`, color: PF.navy, borderRadius: 8, padding: "8px 12px", fontSize: 11.5, fontWeight: 700, cursor: "pointer" }}>← Calculer les achats nécessaires pour {p.nb} {unitWord}(s)</button>
+                  }} className="ca-tap" style={{ background: "#fff", border: `1.5px dashed ${PF.navy}`, color: PF.navy, borderRadius: 8, padding: "8px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>← Calculer les achats nécessaires pour {p.nb} {unitWord}(s)</button>
                 </div>
               )}
               <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginTop: 9, alignItems: "flex-end" }}>
@@ -4875,7 +4893,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#f3ece0", borderRadius: 8, padding: "4px 9px" }}>
                       <Percent size={13} color={PF.navy} />
                       <span>≈ <span style={{ color: PF.navy }}>{eur2(suggestion)}</span> suggéré (coût {eur3(cTot)} × {coef.toLocaleString("fr-FR")}) → marge <span style={{ color: PF.good }}>{eur3(suggestion - cTot)}</span></span>
-                      {!dejaBon && <button onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], px_vente: suggestion }; change({ pots }); }} className="ca-tap" style={{ background: PF.navy, color: "#fff", border: "none", borderRadius: 6, padding: "3px 9px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>Appliquer</button>}
+                      {!dejaBon && <button onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], px_vente: suggestion }; change({ pots }); }} className="ca-tap" style={{ background: PF.navy, color: "#fff", border: "none", borderRadius: 6, padding: "3px 9px", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Appliquer</button>}
                     </span>
                   );
                 })()}
@@ -4890,7 +4908,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 7, background: "#eef3f6", borderRadius: 8, padding: "4px 9px" }}>
                       <Wallet size={13} color={PF.navy} />
                       <span>≈ <span style={{ color: PF.navy }}>{eur2(suggestion)}</span> suggéré ({pxKg.toLocaleString("fr-FR")} €/kg × {pfNum(p.format_g)} g)</span>
-                      {!dejaBon && <button onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], px_vente: suggestion }; change({ pots }); }} className="ca-tap" style={{ background: PF.navy, color: "#fff", border: "none", borderRadius: 6, padding: "3px 9px", fontSize: 11, fontWeight: 700, cursor: "pointer" }}>Appliquer</button>}
+                      {!dejaBon && <button onClick={() => { const pots = [...f.pots]; pots[i] = { ...pots[i], px_vente: suggestion }; change({ pots }); }} className="ca-tap" style={{ background: PF.navy, color: "#fff", border: "none", borderRadius: 6, padding: "3px 9px", fontSize: 12, fontWeight: 700, cursor: "pointer" }}>Appliquer</button>}
                     </span>
                   );
                 })()}
@@ -4903,7 +4921,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
                 {pfNum(p.nb) > 0 && pl.margeUnitaire != null && <span style={{ display: "inline-flex", alignItems: "center", gap: 6, background: "#f6efdd", borderRadius: 8, padding: "6px 10px", fontSize: 12.5, fontWeight: 700, color: C.ink }}>Marge totale <span style={{ color: pl.margeUnitaire >= 0 ? PF.good : PF.warn }}>{eur2(pfNum(p.nb) * pl.margeUnitaire)}</span></span>}
               </div>
               {cTot !== null && (
-                <div style={{ fontSize: 11, color: C.ink, fontWeight: 700, marginTop: 6, lineHeight: 1.5 }}>
+                <div style={{ fontSize: 12, color: C.ink, fontWeight: 700, marginTop: 6, lineHeight: 1.5 }}>
                   détail matière : coût de revient {eur3(R.coutKg)}/kg × {pfNum(p.format_g)} g = <span style={{ color: PF.navy }}>{eur3(pl.coutUnitaireProduit)}</span> (produit)
                   <br />détail emballage : {p.type === "kit"
                     ? [labels[0] && `${eur3(p.px_bocal)} (${labels[0]})`, labels[1] && `${eur3(p.px_capuchon)} (${labels[1]})`, ...(p.accompagnements || []).map((a) => a.label && `${eur3((pfNum(a.qty) / (EXTRA_UNITS[a.unit] || EXTRA_UNITS.piece).div) * pfNum(a.price))} (${a.label})`)].filter(Boolean).join(" + ")
@@ -4930,7 +4948,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
           {(R.revenuTotalGlobal > 0 || R.nbPotsTotal > 0) && (
             <div style={{ marginTop: 14, background: PF.navy, color: "#fff", borderRadius: 14, padding: "15px 18px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <span style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".1em", opacity: .8 }}>Total ventes ({R.nbPotsTotal} {FAM.unitWord}(s){isPissa && R.nbPlaques > 0 ? ` + ${R.nbPlaques} plaque(s)` : ""})</span>
+                <span style={{ fontSize: 13, textTransform: "uppercase", letterSpacing: ".05em", opacity: .8 }}>Total ventes ({R.nbPotsTotal} {FAM.unitWord}(s){isPissa && R.nbPlaques > 0 ? ` + ${R.nbPlaques} plaque(s)` : ""})</span>
                 <b style={{ fontSize: 26, fontWeight: 800 }}>{eur2(R.revenuTotalGlobal)}</b>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontSize: 12.5, opacity: .85 }}>
@@ -4969,7 +4987,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
           <div style={{ background: C.paper, borderRadius: 18, width: "100%", maxWidth: 460, maxHeight: "90vh", overflowY: "auto", padding: "22px 20px 18px" }}>
             <div style={{ textAlign: "center", marginBottom: 14 }}>
               <div style={{ width: 50, height: 50, borderRadius: "50%", background: "#3F7A4B18", display: "grid", placeItems: "center", margin: "0 auto 8px" }}><Check size={26} color={C.ok} /></div>
-              <h2 style={{ fontFamily: SCRIPT, fontSize: 26, margin: 0, color: C.jam }}>Valider la fournée</h2>
+              <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 26, margin: 0, color: C.jam }}>Valider la fournée</h2>
               <p style={{ fontSize: 12.5, color: C.soft, margin: "4px 0 0" }}>Le stock et le prix d'achat de ces produits vont être mis à jour. Un prix de vente déjà fixé n'est jamais modifié.</p>
             </div>
             {/* §5.11 — Ce qui entre en stock entre sous un numéro de lot. Sans fiche de fabrication,
@@ -5072,7 +5090,7 @@ function ProProduction({ pass, products, setProducts, sales, clients, profile, o
             <div style={{ background: C.paper, borderRadius: 18, width: "100%", maxWidth: 460, maxHeight: "90vh", overflowY: "auto", padding: "22px 20px 18px" }}>
               <div style={{ textAlign: "center", marginBottom: 14 }}>
                 <div style={{ width: 50, height: 50, borderRadius: "50%", background: "#3F7A4B18", display: "grid", placeItems: "center", margin: "0 auto 8px" }}><Check size={26} color={C.ok} /></div>
-                <h2 style={{ fontFamily: SCRIPT, fontSize: 26, margin: 0, color: C.jam }}>Fournée enregistrée</h2>
+                <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 26, margin: 0, color: C.jam }}>Fournée enregistrée</h2>
                 <p style={{ fontSize: 12.5, color: C.soft, margin: "4px 0 0" }}>Le stock est à jour. Prévenez les clients qui ont demandé à l'être.</p>
               </div>
               <div style={{ background: "#fff", border: `1px solid ${C.line}`, borderRadius: 12, padding: "12px 14px", fontSize: 13, color: C.ink, lineHeight: 1.55, whiteSpace: "pre-wrap", marginBottom: 12 }}>{msg}</div>
@@ -5441,7 +5459,7 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
 
   const kpi = (l, v, sub, accent, onClick) => (
     <div onClick={onClick} role={onClick ? "button" : undefined} className={onClick ? "ca-tap" : undefined} style={{ cursor: onClick ? "pointer" : "default", flex: "1 1 130px", minWidth: 128, background: accent ? C.jam : C.paper, border: accent ? "none" : `1px solid ${C.line}`, color: accent ? "#fff" : C.ink, borderRadius: 14, padding: "13px 14px", display: "flex", flexDirection: "column" }}>
-      <div style={{ fontSize: 12.5, textTransform: "uppercase", letterSpacing: ".12em", opacity: .7, minHeight: 26 }}>{l}</div>
+      <div style={{ fontSize: 13.5, textTransform: "uppercase", letterSpacing: ".05em", opacity: .7, minHeight: 26 }}>{l}</div>
       <div style={{ fontSize: "clamp(20px, 2.4vw, 26px)", fontWeight: 700, marginTop: "auto" }}>{v}</div>
       <div style={{ fontSize: 13, opacity: .68, marginTop: 2, minHeight: 15 }}>{sub || ""}</div>
     </div>
@@ -5597,7 +5615,7 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
         {prods.length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente sur cette période.</div> : (
           <div style={{ width: "100%", maxWidth: "100%", overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, fontVariantNumeric: "tabular-nums", minWidth: 560 }} className="st-marge">
-              <thead><tr style={{ textAlign: "right", color: C.soft2, fontSize: 12.5, letterSpacing: ".1em", textTransform: "uppercase" }}>
+              <thead><tr style={{ textAlign: "right", color: C.soft2, fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase" }}>
                 <th style={{ textAlign: "left", padding: "6px 4px", fontWeight: 600 }}>Produit</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Coût/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Vente/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge/u.</th><th className="m-hide" style={{ padding: "6px 4px", fontWeight: 600 }}>Vendus</th><th className="m-hide" style={{ padding: "6px 4px", fontWeight: 600 }}>CA</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge</th>
               </tr></thead>
               <tbody>
@@ -5659,14 +5677,14 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
             <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 520, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                 <div>
-                  <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, textTransform: "capitalize", lineHeight: 1.15 }}>{titre}</div>
+                  <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam, textTransform: "capitalize", lineHeight: 1.15 }}>{titre}</div>
                   <div style={{ fontSize: 14, color: C.soft2 }}>{D.nb} vente(s) · {D.qty} article(s)</div>
                 </div>
                 <button onClick={closeAll} style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
               </div>
               <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
-                <div style={{ flex: 1, background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Chiffre d'affaires</div><div style={{ fontSize: 22, fontWeight: 700 }}>{eur(D.ca)}</div></div>
-                <div style={{ flex: 1, background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Marge</div><div style={{ fontSize: 22, fontWeight: 700 }}>{D.caAvecCout > 0 ? eur(D.marge) : "—"}</div>{D.ca > 0 && <div style={{ fontSize: 12, opacity: .65, marginTop: 2 }}>{D.caAvecCout > 0 ? `sur ${Math.round((D.caAvecCout / D.ca) * 100)}% du CA` : "coûts non renseignés"}</div>}</div>
+                <div style={{ flex: 1, background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13.5, opacity: .75, textTransform: "uppercase", letterSpacing: ".05em" }}>Chiffre d'affaires</div><div style={{ fontSize: 22, fontWeight: 700 }}>{eur(D.ca)}</div></div>
+                <div style={{ flex: 1, background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13.5, opacity: .7, textTransform: "uppercase", letterSpacing: ".05em" }}>Marge</div><div style={{ fontSize: 22, fontWeight: 700 }}>{D.caAvecCout > 0 ? eur(D.marge) : "—"}</div>{D.ca > 0 && <div style={{ fontSize: 13, opacity: .65, marginTop: 2 }}>{D.caAvecCout > 0 ? `sur ${Math.round((D.caAvecCout / D.ca) * 100)}% du CA` : "coûts non renseignés"}</div>}</div>
               </div>
               {onCaisse && <button onClick={() => { closeAll(); onCaisse(); }} className="ca-tap" style={{ width: "100%", marginBottom: 14, background: C.board, color: C.chalk, border: "none", borderRadius: 13, padding: "14px 16px", fontWeight: 700, fontSize: 16, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><CreditCard size={18} /> Ouvrir la caisse · historique par jour</button>}
               <div style={{ ...h2 }}>Produits vendus</div>
@@ -5735,14 +5753,14 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
             <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 520, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto" }}>
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
                 <div>
-                  <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, lineHeight: 1.15 }}>{libMat(matiere)}</div>
+                  <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam, lineHeight: 1.15 }}>{libMat(matiere)}</div>
                   <div style={{ fontSize: 14, color: C.soft2 }}>{cur.label}</div>
                 </div>
                 <button onClick={() => setMatiere(null)} style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
               </div>
               <div style={{ display: "flex", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
-                <div style={{ flex: "1 1 120px", background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .75, textTransform: "uppercase", letterSpacing: ".1em" }}>Consommé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{fmtQty(m.g)}</div></div>
-                <div style={{ flex: "1 1 120px", background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 12.5, opacity: .7, textTransform: "uppercase", letterSpacing: ".1em" }}>Coût estimé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{px > 0 ? eur((m.g / 1000) * px) : "—"}</div><div style={{ fontSize: 12, opacity: .65, marginTop: 2 }}>{px > 0 ? `${eur2(px)}/kg` : "prix d'achat inconnu"}</div></div>
+                <div style={{ flex: "1 1 120px", background: C.jam, color: "#fff", borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13.5, opacity: .75, textTransform: "uppercase", letterSpacing: ".05em" }}>Consommé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{fmtQty(m.g)}</div></div>
+                <div style={{ flex: "1 1 120px", background: C.board, color: C.chalk, borderRadius: 12, padding: "11px 12px" }}><div style={{ fontSize: 13.5, opacity: .7, textTransform: "uppercase", letterSpacing: ".05em" }}>Coût estimé</div><div style={{ fontSize: 20, fontWeight: 700 }}>{px > 0 ? eur((m.g / 1000) * px) : "—"}</div><div style={{ fontSize: 13, opacity: .65, marginTop: 2 }}>{px > 0 ? `${eur2(px)}/kg` : "prix d'achat inconnu"}</div></div>
               </div>
               {rSem > 0 && (
                 <div style={{ background: "#B5722B14", border: `1px solid ${C.caramel}55`, borderRadius: 11, padding: "9px 12px", fontSize: 14, color: C.ink, marginBottom: 14, lineHeight: 1.5 }}>
@@ -5916,7 +5934,7 @@ function CarteCommande({ o, onStatut, onModifier, onPrete }) {
           <div style={{ fontSize: 17, fontWeight: 700, color: C.ink, lineHeight: 1.25, overflowWrap: "anywhere" }}>{o.id} {capNom(o.name)}</div>
           {o.tel ? <a href={`tel:${o.tel.replace(/\s/g, "")}`} style={{ display: "inline-block", fontSize: 12.5, fontWeight: 700, color: C.soft, textDecoration: "none", marginTop: 2, ...NUM_CMD }}>{formatTel(o.tel)}</a> : <div style={{ fontSize: 12.5, color: C.soft, marginTop: 2 }}>pas de téléphone</div>}
         </div>
-        <span style={{ flexShrink: 0, fontSize: 11.5, fontWeight: 700, borderRadius: 999, padding: "3px 10px", background: o.paid ? "#3F7A4B22" : "#B5722B22", color: o.paid ? C.ok : "#9A5C1E" }}>{o.paid ? "Payée" : "À payer"}</span>
+        <span style={{ flexShrink: 0, fontSize: 12.5, fontWeight: 700, borderRadius: 999, padding: "3px 10px", background: o.paid ? "#3F7A4B22" : "#B5722B22", color: o.paid ? C.ok : "#9A5C1E" }}>{o.paid ? "Payée" : "À payer"}</span>
       </div>
       <div style={{ fontSize: 13.5, color: C.soft, marginTop: 14, display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}><Calendar size={14} style={{ flexShrink: 0 }} /> Retrait : <b style={{ color: C.ink, fontWeight: 700 }}>{o.pickup || "à convenir"}</b></div>
       <div style={{ flex: 1, borderTop: `1px solid ${C.line}`, marginTop: 12, paddingTop: 4 }}>
@@ -5964,7 +5982,7 @@ function ASortir({ aPreparer, products, nonRegle }) {
   const alertes = rows.map((a) => { const p = prod(a); if (!p) return null; const st = Number(p.stock) || 0; return st < a.qty ? { a, st } : null; }).filter(Boolean);
   return (
     <aside className="cmd-aside" style={{ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 16, padding: "16px 18px", minWidth: 0 }}>
-      <div style={{ fontSize: 12, letterSpacing: ".12em", textTransform: "uppercase", fontWeight: 700, color: C.soft, lineHeight: 1.4 }}>À sortir pour ces commandes</div>
+      <div style={{ fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", fontWeight: 700, color: C.soft, lineHeight: 1.4 }}>À sortir pour ces commandes</div>
       {rows.length === 0 ? <div style={{ fontSize: 13, color: C.soft, marginTop: 10 }}>Rien à préparer.</div> : (
         <div style={{ marginTop: 8 }}>
           {rows.map((a, k) => (
@@ -6049,7 +6067,7 @@ function ProOrders({ orders, setOrders, onRefresh, loading, pass, products, setP
     <div className="ca-anim">
       <BandeauErreur msg={erreur} onClose={() => setErreur(null)} />
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 14 }}>
-        <div><h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: 0, color: C.jam, lineHeight: 1.2 }}>Commandes</h2><div style={{ fontSize: 14, color: C.soft, marginTop: 3 }}>Commandes passées en ligne par vos clients. <span style={NUM_CMD}>{orders.length} commande{orders.length > 1 ? "s" : ""} · {eur(orders.reduce((s, o) => s + o.total, 0))}</span></div></div>
+        <div><h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 30, margin: 0, color: C.jam, lineHeight: 1.2 }}>Commandes</h2><div style={{ fontSize: 14, color: C.soft, marginTop: 3 }}>Commandes passées en ligne par vos clients. <span style={NUM_CMD}>{orders.length} commande{orders.length > 1 ? "s" : ""} · {eur(orders.reduce((s, o) => s + o.total, 0))}</span></div></div>
         {onRefresh && <button onClick={onRefresh} disabled={loading} className="ca-tap" style={{ background: C.board, color: C.chalk, border: "none", borderRadius: 10, padding: "10px 14px", fontWeight: 600, cursor: loading ? "default" : "pointer", fontSize: 12.5, whiteSpace: "nowrap", flexShrink: 0, opacity: loading ? .6 : 1 }}>{loading ? "Actualisation…" : "↻ Actualiser"}</button>}
       </div>
       <div role="tablist" className="cmd-onglets" style={{ display: "inline-flex", maxWidth: "100%", overflowX: "auto", gap: 2, background: "#E8DEC6", borderRadius: 14, padding: 5, marginBottom: 16 }}>
@@ -6066,7 +6084,7 @@ function ProOrders({ orders, setOrders, onRefresh, loading, pass, products, setP
             return (
               <div key={day} style={{ marginBottom: 18 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", margin: "0 2px 8px" }}>
-                  <div style={{ fontFamily: SCRIPT, fontSize: 18, color: C.jam, textTransform: "capitalize" }}>{day}</div>
+                  <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 18, color: C.jam, textTransform: "capitalize" }}>{day}</div>
                   <div style={{ fontSize: 12, color: C.soft, ...NUM_CMD }}>{list.length} cmd · {eur(list.reduce((s, o) => s + o.total, 0))}</div>
                 </div>
                 <div className="cmd-grid">{list.map(carte)}</div>
@@ -6080,7 +6098,7 @@ function ProOrders({ orders, setOrders, onRefresh, loading, pass, products, setP
         <div onClick={() => !busy && setEdit(null)} style={{ position: "fixed", inset: 0, zIndex: 100, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto", boxShadow: "0 24px 60px -16px #000" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>Modifier la commande</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>Modifier la commande</div>
               <button onClick={() => !busy && setEdit(null)} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", padding: 2, lineHeight: 0 }}><X size={20} /></button>
             </div>
             <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 12 }}>{edit.name} · {edit.ref}</div>
@@ -6090,7 +6108,7 @@ function ProOrders({ orders, setOrders, onRefresh, loading, pass, products, setP
                 <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13.5, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i.name}{i.unit ? <span style={{ color: C.soft }}> · {i.unit}</span> : null}</div>
-                    <div style={{ fontSize: 11.5, color: C.soft }}>{eur(i.price)} l'unité · {eur(i.price * i.qty)}</div>
+                    <div style={{ fontSize: 12.5, color: C.soft }}>{eur(i.price)} l'unité · {eur(i.price * i.qty)}</div>
                   </div>
                   <button onClick={() => setQty(k, -1)} className="ca-tap" style={{ width: 30, height: 30, borderRadius: 8, border: `1px solid ${C.line}`, background: "#fff", color: C.jam, cursor: "pointer", fontSize: 17, lineHeight: 1 }}>−</button>
                   <span style={{ minWidth: 20, textAlign: "center", fontWeight: 700 }}>{i.qty}</span>
@@ -6106,7 +6124,7 @@ function ProOrders({ orders, setOrders, onRefresh, loading, pass, products, setP
             <div style={{ marginTop: 14 }}><Lbl>Jour de retrait</Lbl><input value={edit.pickup} onChange={(e) => setEdit({ ...edit, pickup: e.target.value })} placeholder="ex. Samedi 14 juin" style={{ ...inp(), marginTop: 4 }} /></div>
             <div style={{ marginTop: 12 }}><Lbl>Statut</Lbl><select value={edit.status} onChange={(e) => setEdit({ ...edit, status: e.target.value })} style={{ ...inp(), marginTop: 4 }}>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select></div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "14px 0", fontSize: 15 }}>
-              <span style={{ color: C.soft }}>Total</span><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(editTotal)}</span>
+              <span style={{ color: C.soft }}>Total</span><span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>{eur(editTotal)}</span>
             </div>
             <button onClick={saveEdit} disabled={busy} className="ca-tap" style={{ width: "100%", background: C.ok, color: "#fff", border: "none", borderRadius: 13, padding: "14px", fontWeight: 700, fontSize: 15, cursor: busy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Check size={18} /> {busy ? "…" : "Valider les modifications"}</button>
             <button onClick={delOrder} disabled={busy} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", color: C.jam, border: `1px solid ${C.line}`, borderRadius: 13, padding: "12px", fontWeight: 600, fontSize: 13.5, cursor: busy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Trash2 size={15} /> Supprimer la commande</button>
@@ -6435,7 +6453,7 @@ function NouveauProduit({ pass, batches, rendement, onCree, onClose, onCoffret }
   const col = couleurDe({ name: nom, illu, col: "" });
   const kilo = mode === "kilo";
   const carte = (actif) => ({ textAlign: "left", background: actif ? "#fff" : C.paper, border: `1.5px solid ${actif ? C.jam : C.line}`, boxShadow: actif ? `0 0 0 3px ${C.jam}18` : "none", borderRadius: 14, padding: "14px 16px", cursor: "pointer", minWidth: 0, fontFamily: "inherit", color: C.ink });
-  const lbl = (t) => <div style={{ fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase", fontWeight: 700, color: C.soft, marginBottom: 6 }}>{t}</div>;
+  const lbl = (t) => <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", fontWeight: 700, color: C.soft, marginBottom: 6 }}>{t}</div>;
   const peutCreer = nom.trim() && prix > 0 && !busy;
   const creer = async (actif) => {
     if (!nom.trim() || !(prix > 0) || busy) return;
@@ -6455,7 +6473,7 @@ function NouveauProduit({ pass, batches, rendement, onCree, onClose, onCoffret }
   const champ = { ...inp(), fontSize: 16, minHeight: 44 };
   return (
     <div className="ca-anim" style={{ marginBottom: 14 }}>
-      <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 700, marginBottom: 8 }}>1 · Comment l'obtenez-vous ?</div>
+      <div style={{ fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 700, marginBottom: 8 }}>1 · Comment l'obtenez-vous ?</div>
       <div className="np-top">
         {NP_ORIGINES.map(([k, l, t, s]) => (
           <button key={k} type="button" onClick={() => { if (k === "coffret") { onCoffret && onCoffret(); return; } setOrigine(k); if (k === "achete") setFid(""); }} className="ca-tap" style={carte(origine === k && k !== "coffret")}>
@@ -6467,7 +6485,7 @@ function NouveauProduit({ pass, batches, rendement, onCree, onClose, onCoffret }
       </div>
       <div className="np-main">
         <div style={{ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 16, padding: 16, minWidth: 0 }}>
-          <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 700, marginBottom: 10 }}>2 · Fiche</div>
+          <div style={{ fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 700, marginBottom: 10 }}>2 · Fiche</div>
           <div className="np-g2 np-nom">
             <div className="np-box">{lbl("Nom")}<input value={nom} onChange={(e) => setNom(e.target.value)} placeholder="Confiture de coings" style={champ} /></div>
             <div className="np-box">{lbl("Catégorie")}<select value={cat} onChange={(e) => setCat(e.target.value)} style={{ ...champ, cursor: "pointer" }}>{CAT_ORDER.map((c) => <option key={c}>{c}</option>)}</select></div>
@@ -6485,7 +6503,7 @@ function NouveauProduit({ pass, batches, rendement, onCree, onClose, onCoffret }
           </div>
           {origine === "fabrique" && fSel && !(fSel.c && fSel.c.coutKg > 0) && <div style={{ fontSize: 12.5, color: PF.warn, fontWeight: 600, marginTop: 8 }}><Warn /> Cette fournée n'a pas de coût exploitable : saisissez le prix d'achat à la main.</div>}
 
-          <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 700, margin: "18px 0 10px" }}>3 · Prix</div>
+          <div style={{ fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 700, margin: "18px 0 10px" }}>3 · Prix</div>
           <div style={{ display: "inline-flex", background: C.cream, borderRadius: 12, padding: 4, gap: 4, maxWidth: "100%" }}>
             {[["kilo", "Achat au kilo"], ["unite", "Achat à l'unité"]].map(([k, t]) => (
               <button key={k} type="button" onClick={() => setMode(k)} className="ca-tap" style={{ border: "none", borderRadius: 9, padding: "10px 18px", fontWeight: 700, fontSize: 14, cursor: "pointer", background: mode === k ? C.jam : "transparent", color: mode === k ? "#fff" : C.soft, fontFamily: "inherit" }}>{t}</button>
@@ -6513,7 +6531,7 @@ function NouveauProduit({ pass, batches, rendement, onCree, onClose, onCoffret }
           </div>
         </div>
         <div style={{ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 16, padding: 16, minWidth: 0 }}>
-          <div style={{ fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.soft, fontWeight: 700, marginBottom: 10 }}>Aperçu client</div>
+          <div style={{ fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 700, marginBottom: 10 }}>Aperçu client</div>
           <div style={{ background: "#fff", borderRadius: 14, padding: 14, display: "flex", gap: 14, alignItems: "center" }}>
             <div style={{ width: 62, height: 62, borderRadius: 12, background: col + "22", display: "grid", placeItems: "center", flexShrink: 0 }}>
               {illu ? <Illu k={illu} col={col} s={46} /> : <span style={{ fontSize: 26, fontWeight: 700, color: col }}>{(nom.trim()[0] || "?").toUpperCase()}</span>}
@@ -6614,7 +6632,7 @@ function StockLots({ rows, lots }) {
   const auj = new Date().toISOString().slice(0, 10);
   const liste = rows.filter((p) => lots[p.id] && lots[p.id].lots.length > 0)
     .sort((a, b) => (lots[b.id].perimes.length - lots[a.id].perimes.length) || String(a.name).localeCompare(String(b.name), "fr"));
-  const th = { textAlign: "right", padding: "6px 8px", fontSize: 10.5, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft, fontWeight: 600 };
+  const th = { textAlign: "right", padding: "6px 8px", fontSize: 13.5, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft, fontWeight: 600 };
   if (!liste.length) return (
     <div style={{ ...card(), color: C.soft, fontSize: 14, lineHeight: 1.5 }}>
       Aucun lot suivi pour l&apos;instant. Un lot apparaît quand une fournée est <b>validée</b> avec un format relié à un produit du catalogue : ses unités entrent alors en stock sous son n° de lot, avec sa date de fabrication et sa DLC.
@@ -6643,7 +6661,7 @@ function StockLots({ rows, lots }) {
                     const enVente = r.enCours === l;
                     return (
                       <tr key={i} style={{ borderTop: `1px solid ${C.line}`, color: l.restant > 0 ? C.ink : "#C9C0AE" }}>
-                        <td style={{ padding: "8px", fontWeight: 600, whiteSpace: "nowrap" }}>{l.lot || <i style={{ fontWeight: 400, color: C.soft }}>sans n° de lot</i>}{enVente && <span style={{ marginLeft: 8, background: C.board, color: "#fff", borderRadius: 6, padding: "2px 7px", fontSize: 10.5, letterSpacing: ".06em", fontWeight: 700 }}>EN VENTE</span>}</td>
+                        <td style={{ padding: "8px", fontWeight: 600, whiteSpace: "nowrap" }}>{l.lot || <i style={{ fontWeight: 400, color: C.soft }}>sans n° de lot</i>}{enVente && <span style={{ marginLeft: 8, background: C.board, color: "#fff", borderRadius: 6, padding: "2px 7px", fontSize: 12.5, letterSpacing: ".06em", fontWeight: 700 }}>EN VENTE</span>}</td>
                         <td style={{ padding: "8px", textAlign: "right", whiteSpace: "nowrap" }}>{fmtJM(l.dateFab)}</td>
                         <td style={{ padding: "8px", textAlign: "right", whiteSpace: "nowrap", color: dep ? "#a6482a" : undefined, fontWeight: dep ? 700 : 400 }}>{l.dlc ? fmtJM(l.dlc) : "—"}{dep && " · dépassée"}</td>
                         <td style={{ padding: "8px", textAlign: "right", whiteSpace: "nowrap" }}>{l.entre}</td>
@@ -6658,7 +6676,7 @@ function StockLots({ rows, lots }) {
           </div>
         );
       })}
-      <div style={{ fontSize: 11.5, color: C.soft, lineHeight: 1.5 }}>Les ventes sortent les lots du plus ancien au plus récent (convention de valorisation, pas une traçabilité physique). Le stock de la fiche n&apos;est jamais corrigé par ce registre. Les DLC sont des propositions : le guide de bonnes pratiques de l&apos;atelier fait foi.</div>
+      <div style={{ fontSize: 12.5, color: C.soft, lineHeight: 1.5 }}>Les ventes sortent les lots du plus ancien au plus récent (convention de valorisation, pas une traçabilité physique). Le stock de la fiche n&apos;est jamais corrigé par ce registre. Les DLC sont des propositions : le guide de bonnes pratiques de l&apos;atelier fait foi.</div>
     </div>
   );
 }
@@ -6706,7 +6724,7 @@ function ProStock({ pass, products, setProducts, batches, sales, orders }) {
   const onglets = [["refaire", `À refaire · ${refaire.length}`], ["tout", `Tout · ${visibles.length}`], ["masques", `Masqués · ${masques.length}`], ["lots", "Lots · DLC"]];
   return (
     <div className="ca-anim">
-      <h2 style={{ fontFamily: SCRIPT, fontSize: 40, margin: "0 0 14px", color: C.jam, fontWeight: 400, lineHeight: 1.1 }}>Stock</h2>
+      <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 40, margin: "0 0 14px", color: C.jam, fontWeight: 400, lineHeight: 1.1 }}>Stock</h2>
       {err && <div style={{ ...card(), color: "#a6482a", fontWeight: 600 }}><Warn /> {err} <button onClick={charger} className="ca-tap" style={{ marginLeft: 8, cursor: "pointer" }}>Réessayer</button></div>}
       <div className="stk-tiles">
         <StockTuile dark label="Valeur du stock (au prix d'achat)" value={valeur > 0 ? eur(Math.round(valeur * 100) / 100) : "—"}
@@ -6844,7 +6862,7 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
   const nbManuel = products.filter((p) => (origines[p.id] || {}).src === "manuel").length;
   const nbLien = products.filter((p) => (origines[p.id] || {}).src === "lien").length;
   const jourCourt = (d) => { if (!d) return ""; const x = new Date(d); return isNaN(x) ? "" : x.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }); };
-  const puce = (fond, bord, couleur) => ({ background: fond, border: `1px solid ${bord}`, color: couleur, borderRadius: 20, padding: "3px 9px", fontSize: 10.5, fontWeight: 700, whiteSpace: "nowrap" });
+  const puce = (fond, bord, couleur) => ({ background: fond, border: `1px solid ${bord}`, color: couleur, borderRadius: 20, padding: "3px 9px", fontSize: 12.5, fontWeight: 700, whiteSpace: "nowrap" });
   const badgeOrigine = (p) => {
     const o = origines[p.id] || {};
     if (o.src === "fournee") return <span title={`Coût de revient descendu de la fournée${o.titre ? ` « ${o.titre} »` : ""} lors de sa validation. Il se met à jour à chaque nouvelle fournée validée.`} style={puce("#123a5212", PF.navy + "33", PF.navy)}>↓ fournée {jourCourt(o.date)}</span>;
@@ -6889,8 +6907,8 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
         </div>
       )}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 16 }}>
-        <div><h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{creating ? "Nouveau produit" : "Produits & stock"}</h2><div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>{creating ? "3 questions, puis c'est en rayon." : "Rangés par catégorie · cliquez pour déplier"}</div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 5, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+        <div><h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>{creating ? "Nouveau produit" : "Produits & stock"}</h2><div style={{ fontSize: 13, color: C.soft, marginTop: 3 }}>{creating ? "3 questions, puis c'est en rayon." : "Rangés par catégorie · cliquez pour déplier"}</div>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 5, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
             <span>Prix d&apos;achat :</span>
             <span style={puce("#123a5212", PF.navy + "33", PF.navy)}>{nbFournee} depuis les fournées</span>
             <span style={puce(C.cream, C.line, C.soft)}>{nbManuel} saisis à la main</span>
@@ -6936,21 +6954,21 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
               <div key={p.id} style={{ padding: "9px 0", borderBottom: `1px solid ${C.line}` }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 9, flexWrap: "wrap", marginBottom: 4 }}>
                   <div style={{ flex: "1 1 170px", minWidth: 0, fontSize: 13.5, fontWeight: 600, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}<span style={{ color: C.soft, fontWeight: 500 }}> · {p.unit}</span></div>
-                  {Number(p.cost) > 0 && <span style={{ fontSize: 11.5, color: C.soft, textDecoration: "line-through", flexShrink: 0 }}>{eur2(Number(p.cost))}</span>}
+                  {Number(p.cost) > 0 && <span style={{ fontSize: 12.5, color: C.soft, textDecoration: "line-through", flexShrink: 0 }}>{eur2(Number(p.cost))}</span>}
                   <b style={{ fontSize: 14, color: PF.navy, flexShrink: 0 }}>{eur2(cost)}</b>
-                  {pv > 0 && <span style={{ fontSize: 11.5, color: C.soft, flexShrink: 0 }}>vente {eur(pv)} · coef <b style={{ color: pv / cost >= 2 ? PF.good : PF.warn }}>{(pv / cost).toFixed(1)}</b></span>}
+                  {pv > 0 && <span style={{ fontSize: 12.5, color: C.soft, flexShrink: 0 }}>vente {eur(pv)} · coef <b style={{ color: pv / cost >= 2 ? PF.good : PF.warn }}>{(pv / cost).toFixed(1)}</b></span>}
                 </div>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                  <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: PF.navy }}>lot du {jourCourt(l.date)}{f.epuise ? " · dernier produit" : ""}</span>
-                  <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.ink }}>matières {eur2(l.matieresKg)}/kg</span>
-                  {l.fraisKg > 0 && <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.ink }}>main d&apos;œuvre + frais {eur2(l.fraisKg)}/kg</span>}
-                  {l.emb > 0 && <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.ink }}>emballage {eur2(l.emb)}</span>}
-                  <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.soft }}>{f.lots.length} achat{f.lots.length > 1 ? "s" : ""}</span>
-                  {moy && Math.abs(moy.cost - cost) >= 0.01 && <span title="Moyenne sur toutes les fournées de cette recette — repère, pas la valeur appliquée" style={{ background: C.cream, borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.soft }}>moyenne {eur2(moy.cost)}</span>}
-                  {f.ecart >= 0.01 && <span title="Écart entre la fournée la moins chère et la plus chère de ce produit" style={{ background: "#fff7e0", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.caramel }}>écart entre fournées {eur2(f.ecart)}</span>}
-                  {l.manquants.length > 0 && <span title="Ingrédients sans prix saisi, trop légers pour fausser le calcul" style={{ background: "#faece5", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: PF.warn }}>hors {l.manquants.join(", ")}</span>}
-                  {l.embInconnu && <span title={`Aucun format de fournée ne correspond à « ${p.unit} » : bocal, capuchon et étiquette ne sont pas comptés.`} style={{ background: "#fff7e0", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: C.caramel }}>emballage non compté</span>}
-                  {f.nbSuspects > 0 && <span title="Fournées dont les ingrédients pèsent moins de la moitié du poids fini : quantité saisie en grammes au lieu de kilos." style={{ background: "#faece5", borderRadius: 7, padding: "3px 8px", fontSize: 11, fontWeight: 700, color: PF.warn }}>{f.nbSuspects} fournée{f.nbSuspects > 1 ? "s" : ""} écartée{f.nbSuspects > 1 ? "s" : ""}</span>}
+                  <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: PF.navy }}>lot du {jourCourt(l.date)}{f.epuise ? " · dernier produit" : ""}</span>
+                  <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.ink }}>matières {eur2(l.matieresKg)}/kg</span>
+                  {l.fraisKg > 0 && <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.ink }}>main d&apos;œuvre + frais {eur2(l.fraisKg)}/kg</span>}
+                  {l.emb > 0 && <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.ink }}>emballage {eur2(l.emb)}</span>}
+                  <span style={{ background: "#f6efdd", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.soft }}>{f.lots.length} achat{f.lots.length > 1 ? "s" : ""}</span>
+                  {moy && Math.abs(moy.cost - cost) >= 0.01 && <span title="Moyenne sur toutes les fournées de cette recette — repère, pas la valeur appliquée" style={{ background: C.cream, borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.soft }}>moyenne {eur2(moy.cost)}</span>}
+                  {f.ecart >= 0.01 && <span title="Écart entre la fournée la moins chère et la plus chère de ce produit" style={{ background: "#fff7e0", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.caramel }}>écart entre fournées {eur2(f.ecart)}</span>}
+                  {l.manquants.length > 0 && <span title="Ingrédients sans prix saisi, trop légers pour fausser le calcul" style={{ background: "#faece5", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: PF.warn }}>hors {l.manquants.join(", ")}</span>}
+                  {l.embInconnu && <span title={`Aucun format de fournée ne correspond à « ${p.unit} » : bocal, capuchon et étiquette ne sont pas comptés.`} style={{ background: "#fff7e0", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: C.caramel }}>emballage non compté</span>}
+                  {f.nbSuspects > 0 && <span title="Fournées dont les ingrédients pèsent moins de la moitié du poids fini : quantité saisie en grammes au lieu de kilos." style={{ background: "#faece5", borderRadius: 7, padding: "3px 8px", fontSize: 12, fontWeight: 700, color: PF.warn }}>{f.nbSuspects} fournée{f.nbSuspects > 1 ? "s" : ""} écartée{f.nbSuspects > 1 ? "s" : ""}</span>}
                 </div>
               </div>
             );
@@ -6965,7 +6983,7 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
               <div style={{ fontSize: 12, color: C.ink, lineHeight: 1.5 }}>
                 Dans leurs fournées, l&apos;ingrédient principal n&apos;a pas de prix au kilo — il pèse trop lourd pour être ignoré, un coût calculé sans lui serait faux. Saisissez ces prix dans l&apos;onglet Production et ils se débloqueront tous seuls :
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
-                  {prixASaisir.map((m, i) => <span key={i} style={{ background: "#fff", borderRadius: 7, padding: "4px 9px", fontSize: 11.5, fontWeight: 700, color: PF.warn, border: `1px solid ${PF.warn}33` }}>{m}</span>)}
+                  {prixASaisir.map((m, i) => <span key={i} style={{ background: "#fff", borderRadius: 7, padding: "4px 9px", fontSize: 12.5, fontWeight: 700, color: PF.warn, border: `1px solid ${PF.warn}33` }}>{m}</span>)}
                 </div>
               </div>
             </div>
@@ -7015,9 +7033,10 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
           <div key={cat} style={{ marginBottom: 10 }}>
             <button onClick={() => setOpenCat((o) => ({ ...o, [cat]: !o[cat] }))} className="ca-tap" style={{ width: "100%", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "13px 15px", borderRadius: 12, border: `1px solid ${C.line}`, background: isOpen ? "#7A2B3308" : C.paper, cursor: "pointer" }}>
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <span style={{ fontFamily: SCRIPT, fontSize: 19, color: C.jam }}>{cat}</span>
-                <span style={{ fontSize: 11.5, color: C.soft, background: C.cream, padding: "3px 9px", borderRadius: 20, fontWeight: 600 }}>{items.length}</span>
-                {sansAchat > 0 && <span title="Produits sans prix d'achat renseigné" style={{ fontSize: 11, color: PF.warn, background: "#faece5", padding: "3px 9px", borderRadius: 20, fontWeight: 700 }}><Warn /> {sansAchat} sans prix d'achat</span>}
+                {items[0] && <span style={{ width: 44, height: 44, borderRadius: 12, background: "#fff", display: "grid", placeItems: "center", flexShrink: 0 }}><Illu k={illuDe(items[0])} col={couleurDe(items[0])} s={34} /></span>}
+                <span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 19, color: C.jam }}>{cat}</span>
+                <span style={{ fontSize: 12.5, color: C.soft, background: C.cream, padding: "3px 9px", borderRadius: 20, fontWeight: 600 }}>{items.length}</span>
+                {sansAchat > 0 && <span title="Produits sans prix d'achat renseigné" style={{ fontSize: 12, color: PF.warn, background: "#faece5", padding: "3px 9px", borderRadius: 20, fontWeight: 700 }}><Warn /> {sansAchat} sans prix d'achat</span>}
               </span>
               <ChevronDown size={18} color={C.soft} style={{ transform: isOpen ? "rotate(180deg)" : "none", transition: "transform .2s" }} />
             </button>
@@ -7032,15 +7051,15 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                       <div><MiniLabel>Prix vente €{(!p.price || +p.price === 0) ? <> <Warn size={11} /></> : null}</MiniLabel><input inputMode="decimal" value={dval(p, "price")} onChange={(e) => dset(p, "price", e.target.value, (n) => onPrice(p, n))} onBlur={() => dblur(p, "price")} style={{ ...inp(), borderColor: (!p.price || +p.price === 0) ? PF.warn : C.line, background: (!p.price || +p.price === 0) ? "#faece5" : "#fff" }} /></div>
                       <div><MiniLabel>Stock</MiniLabel><input inputMode="numeric" value={dval(p, "stock")} onChange={(e) => dset(p, "stock", e.target.value, (n) => updField(p.id, "stock", Math.round(n)))} onBlur={() => dblur(p, "stock")} style={{ ...inp(), borderColor: p.stock <= 5 ? C.caramel : C.line }} /></div>
                       <div style={{ display: "flex", gap: 6, alignSelf: "center" }}>
-                        <button onClick={() => toggle(p.id)} className="ca-tap" style={{ border: `1px solid ${C.line}`, background: p.active === false ? "transparent" : "#3F7A4B14", color: p.active === false ? C.soft : C.ok, borderRadius: 9, padding: "9px 10px", fontWeight: 600, fontSize: 11.5, cursor: "pointer", whiteSpace: "nowrap" }}>{p.active === false ? "Masqué" : "En ligne"}</button>
+                        <button onClick={() => toggle(p.id)} className="ca-tap" style={{ border: `1px solid ${C.line}`, background: p.active === false ? "transparent" : "#3F7A4B14", color: p.active === false ? C.soft : C.ok, borderRadius: 9, padding: "9px 10px", fontWeight: 600, fontSize: 12.5, cursor: "pointer", whiteSpace: "nowrap" }}>{p.active === false ? "Masqué" : "En ligne"}</button>
                         <button onClick={() => remove(p.id)} className="ca-tap" title="Supprimer" style={{ border: `1px solid ${C.line}`, background: "transparent", color: C.jam, borderRadius: 9, padding: "9px 10px", cursor: "pointer", display: "grid", placeItems: "center" }}><Trash2 size={15} /></button>
                       </div>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 9, flexWrap: "wrap", minWidth: 0 }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minWidth: 0 }}>
-                        <span style={{ fontSize: 11, color: (!p.cost || +p.cost === 0) ? PF.warn : C.soft, fontWeight: (!p.cost || +p.cost === 0) ? 700 : 400 }}>Achat</span>
+                        <span style={{ fontSize: 12, color: (!p.cost || +p.cost === 0) ? PF.warn : C.soft, fontWeight: (!p.cost || +p.cost === 0) ? 700 : 400 }}>Achat</span>
                         <input inputMode="decimal" value={dvalCout(p)} onChange={(e) => dset(p, "cost", e.target.value, (n) => onCost(p, n))} onBlur={() => dblur(p, "cost")} placeholder="manquant" style={{ ...inp(), width: 74, padding: "7px 9px", borderColor: (!p.cost || +p.cost === 0) ? PF.warn : C.line, background: (!p.cost || +p.cost === 0) ? "#faece5" : "#fff" }} />
-                        <span style={{ fontSize: 11, color: C.soft }}>€</span>
+                        <span style={{ fontSize: 12, color: C.soft }}>€</span>
                         {badgeOrigine(p)}
                         {(fifo[p.id] || {}).lots && fifo[p.id].lots.length > 0 && (
                           <button onClick={() => setHisto((v) => (v === p.id ? null : p.id))} className="ca-tap" title="Historique des prix d'achat, fournée par fournée" style={{ ...puce(histo === p.id ? PF.navy : "#123a5212", PF.navy + "33", histo === p.id ? "#fff" : PF.navy), cursor: "pointer" }}>
@@ -7055,7 +7074,7 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                       </div>
                       <span style={{ fontSize: 13, color: C.soft, fontWeight: 700 }}>×</span>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <span style={{ fontSize: 11, color: C.soft }}>Coef</span>
+                        <span style={{ fontSize: 12, color: C.soft }}>Coef</span>
                         <input inputMode="decimal" value={dval(p, "coef")} onChange={(e) => dset(p, "coef", e.target.value, (n) => onCoef(p, n))} onBlur={() => dblur(p, "coef")} placeholder="—" style={{ ...inp(), width: 62, padding: "7px 9px" }} />
                       </div>
                       <span style={{ fontSize: 13, color: C.soft, fontWeight: 700 }}>=</span>
@@ -7070,14 +7089,14 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                       return (
                       <div style={{ marginTop: 10, background: C.paper, border: `1px solid ${C.ok}44`, borderRadius: 11, padding: "10px 12px", minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
                         <div style={{ fontSize: 12.5, fontWeight: 700, color: C.ok, marginBottom: 2 }}>Traçabilité — quel lot est en rayon</div>
-                        <div style={{ fontSize: 11.5, color: C.soft, lineHeight: 1.45, marginBottom: 8 }}>
+                        <div style={{ fontSize: 12.5, color: C.soft, lineHeight: 1.45, marginBottom: 8 }}>
                           Une ligne par fournée validée (touchez-la pour ouvrir la fournée). Les ventes écoulent les lots du plus ancien au plus récent : le lot marqué <b style={{ color: C.ok }}>EN VENTE</b> est celui que vous servez aujourd&apos;hui, et c&apos;est son numéro qui va sur l&apos;étiquette.
                         </div>
                         <div style={{ width: "100%", maxWidth: "100%", overflowX: "auto" }}>
                           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, minWidth: 430 }}>
                             <thead><tr>
                               {["N° de lot", "Fabriqué", "DLC", "Entré", "Vendu", "Reste"].map((t, k) => (
-                                <th key={k} style={{ padding: "6px 7px", textAlign: k > 2 ? "right" : "left", fontSize: 10, textTransform: "uppercase", letterSpacing: ".05em", color: C.soft, fontWeight: 700, borderBottom: `1.5px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>
+                                <th key={k} style={{ padding: "6px 7px", textAlign: k > 2 ? "right" : "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".05em", color: C.soft, fontWeight: 700, borderBottom: `1.5px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>
                               ))}
                             </tr></thead>
                             <tbody>
@@ -7100,13 +7119,13 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                             </tbody>
                           </table>
                         </div>
-                        <div style={{ marginTop: 8, fontSize: 11.5, color: C.soft, lineHeight: 1.5 }}>
+                        <div style={{ marginTop: 8, fontSize: 12.5, color: C.soft, lineHeight: 1.5 }}>
                           <b style={{ color: C.ink }}>{L.restant}</b> unité(s) tracée(s) par lot, pour un stock affiché de <b style={{ color: C.ink }}>{L.stockFiche}</b>.
                           {L.ecart !== 0 && <> <span style={{ color: C.caramel }}>Écart de {L.ecart > 0 ? "+" : ""}{L.ecart}</span> : {L.ecart > 0 ? "une partie du stock vient d'avant la mise en place du suivi par lot, ou d'une saisie à la main." : "plus d'unités vendues que de lots enregistrés — il manque une fournée validée."} Le stock affiché en boutique reste celui de la fiche ; le registre ne le corrige pas tout seul.</>}
                           {L.sansLot > 0 && <> <span style={{ color: C.caramel }}>{L.sansLot} lot(s) sans numéro</span> : remplissez le contrôle hygiène de la fournée, le n° est proposé automatiquement.</>}
                           {L.perimes.length > 0 && <> <span style={{ color: PF.warn, fontWeight: 700, display: "inline-flex", alignItems: "center", gap: 4 }}><AlertTriangle size={12} /> {L.perimes.length} lot(s) encore en stock ont dépassé leur DLC.</span></>}
                         </div>
-                        <div style={{ marginTop: 7, fontSize: 10.5, color: C.soft, fontStyle: "italic", lineHeight: 1.45 }}>
+                        <div style={{ marginTop: 7, fontSize: 12.5, color: C.soft, fontStyle: "italic", lineHeight: 1.45 }}>
                           La DLC affichée est celle saisie sur la fiche de fabrication. C&apos;est votre guide de bonnes pratiques et la DDPP qui font foi, pas l&apos;application.
                         </div>
                       </div>
@@ -7119,7 +7138,7 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                     {histo === p.id && (fifo[p.id] || {}).lots && (
                       <div style={{ marginTop: 10, background: C.paper, border: `1px solid ${PF.navy}33`, borderRadius: 11, padding: "10px 12px", minWidth: 0, maxWidth: "100%", overflow: "hidden" }}>
                         <div style={{ fontSize: 12.5, fontWeight: 700, color: PF.navy, marginBottom: 2 }}>Historique des prix d&apos;achat — premier entré, premier sorti</div>
-                        <div style={{ fontSize: 11.5, color: C.soft, lineHeight: 1.45, marginBottom: 8 }}>
+                        <div style={{ fontSize: 12.5, color: C.soft, lineHeight: 1.45, marginBottom: 8 }}>
                           Une ligne par fournée. Les ventes écoulent les lots du plus ancien au plus récent : le prix d&apos;achat retenu est celui du <b style={{ color: C.ink }}>plus ancien lot encore en stock</b>.
                           {fifo[p.id].vendu > 0 ? ` ${pfNum(fifo[p.id].vendu)} ${p.unit && /plaque|part/.test(p.unit) ? "unité(s)" : "unité(s)"} vendue(s) à ce jour.` : " Aucune vente enregistrée pour ce produit."}
                         </div>
@@ -7127,7 +7146,7 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, minWidth: 430 }}>
                             <thead><tr>
                               {["Fournée", "Produit", "Vendu", "Reste", "Coût/kg", "Prix d'achat"].map((t, k) => (
-                                <th key={k} style={{ padding: "6px 7px", textAlign: k > 0 ? "right" : "left", fontSize: 10, textTransform: "uppercase", letterSpacing: ".05em", color: C.soft, fontWeight: 700, borderBottom: `1.5px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>
+                                <th key={k} style={{ padding: "6px 7px", textAlign: k > 0 ? "right" : "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".05em", color: C.soft, fontWeight: 700, borderBottom: `1.5px solid ${C.line}`, whiteSpace: "nowrap" }}>{t}</th>
                               ))}
                             </tr></thead>
                             <tbody>
@@ -7155,13 +7174,13 @@ function ProProducts({ products, setProducts, pass, batches, rendement, sales, o
                           </table>
                         </div>
                         {fifo[p.id].etat === "bloque" ? (
-                          <div style={{ marginTop: 8, fontSize: 11.5, color: PF.warn, lineHeight: 1.45 }}>
+                          <div style={{ marginTop: 8, fontSize: 12.5, color: PF.warn, lineHeight: 1.45 }}>
                             {fifo[p.id].suspect
                               ? <><Warn /> Aucun lot exploitable : dans ces fournées, les ingrédients pesés font moins de la moitié du poids fini — on ne fabrique pas 5 kg de confiture avec 4 g de fruit. Une quantité a sans doute été saisie <b>en grammes au lieu de kilos</b>. Corrigez-la dans l&apos;onglet Production et la ligne se remplira toute seule.</>
                               : <><Warn /> Le lot retenu ne peut pas être chiffré : <b>{fifo[p.id].manquants.join(", ")}</b> n&apos;a pas de prix au kilo dans sa fournée et pèse {Math.round((fifo[p.id].part || 0) * 100)} % de la recette. Un coût calculé sans lui serait faux. Saisissez ce prix dans l&apos;onglet Production et la ligne se remplira toute seule.</>}
                           </div>
                         ) : (
-                          <div style={{ marginTop: 8, fontSize: 11.5, color: C.soft, lineHeight: 1.45 }}>
+                          <div style={{ marginTop: 8, fontSize: 12.5, color: C.soft, lineHeight: 1.45 }}>
                             Prix d&apos;achat retenu : <b style={{ color: PF.navy }}>{eur2(fifo[p.id].cout)}</b> — lot du {jourCourt(fifo[p.id].courant.date)}
                             {fifo[p.id].epuise ? ", tous les lots étant écoulés c'est la dernière fournée qui donne la valeur de remplacement" : ""}.
                             {fifo[p.id].ecart >= 0.01 && <> Écart entre la fournée la moins chère et la plus chère : <b style={{ color: C.caramel }}>{eur2(fifo[p.id].ecart)}</b>.</>}
@@ -7253,7 +7272,7 @@ function FicheCrm({ c, os, onClose, onEdit, inline }) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 14 }}>
         <AvatarCrm c={c} s={52} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 26, color: C.jam, lineHeight: 1.1, overflowWrap: "anywhere" }}>{capNom(c.prenom)} {capNom(c.nom)}</div>
+          <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 26, color: C.jam, lineHeight: 1.1, overflowWrap: "anywhere" }}>{capNom(c.prenom)} {capNom(c.nom)}</div>
           <div style={{ fontSize: 12.5, color: C.soft, marginTop: 3, ...NUM }}>Client depuis le <b>{c.created_at ? new Date(c.created_at).toLocaleDateString("fr-FR") : "—"}</b>{os.length > 0 && <> · 1ère commande le <b>{new Date(Math.min(...os.map((o) => o.ts))).toLocaleDateString("fr-FR")}</b></>}</div>
         </div>
         <button onClick={onClose} aria-label="Fermer la fiche" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0, alignSelf: "flex-start" }}><X size={20} /></button>
@@ -7271,7 +7290,7 @@ function FicheCrm({ c, os, onClose, onEdit, inline }) {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 14 }}>
         {[["Commandes", String(os.length)], ["Dépensé", eur(totalP)], ["Panier moy.", eur(os.length ? totalP / os.length : 0)]].map(([l, v]) => (
           <div key={l} style={{ border: `1px solid ${C.line}`, borderRadius: 12, padding: "10px 11px", background: "#fff", minWidth: 0 }}>
-            <div style={{ fontSize: 10.5, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft, fontWeight: 600 }}>{l}</div>
+            <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft, fontWeight: 600 }}>{l}</div>
             <div style={{ fontSize: 19, fontWeight: 700, color: C.ink, marginTop: 3, whiteSpace: "nowrap", ...NUM }}>{v}</div>
           </div>
         ))}
@@ -7294,7 +7313,7 @@ function FicheCrm({ c, os, onClose, onEdit, inline }) {
                 <div style={{ fontSize: 12, color: C.soft }}>{(o.lines || []).map((l) => `${l.qty}× ${l.name}`).join(", ") || `${o.items} art.`}</div>
               </div>
               <span style={{ fontSize: 15, fontWeight: 700, color: C.ink, flexShrink: 0, ...NUM }}>{eur(o.total)}</span>
-              <span style={{ fontSize: 10, fontWeight: 700, color: "#fff", background: o.status === "Remise" ? C.ok : C.caramel, borderRadius: 5, padding: "2px 6px", flexShrink: 0 }}>{o.status}</span>
+              <span style={{ fontSize: 12, fontWeight: 700, color: "#fff", background: o.status === "Remise" ? C.ok : C.caramel, borderRadius: 5, padding: "2px 6px", flexShrink: 0 }}>{o.status}</span>
             </div>
           </div>
         ))}
@@ -7360,7 +7379,7 @@ function ProClients({ clients, orders, pass }) {
   const fleche = (k) => <span style={{ opacity: sort.k === k ? 1 : .3 }}>{sort.k === k ? (sort.dir === 1 ? "▲" : "▼") : "↕"}</span>;
   const th = (k, label, align, cls) => (
     <th className={cls} onClick={() => setSort((s) => ({ k, dir: s.k === k ? -s.dir : 1 }))} aria-sort={sort.k === k ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
-      style={{ padding: "9px 8px", textAlign: align || "left", fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em", color: sort.k === k ? C.jam : C.soft, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", borderBottom: `1.5px solid ${C.line}`, background: "transparent", userSelect: "none" }}>
+      style={{ padding: "9px 8px", textAlign: align || "left", fontSize: 13, textTransform: "uppercase", letterSpacing: ".08em", color: sort.k === k ? C.jam : C.soft, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", borderBottom: `1.5px solid ${C.line}`, background: "transparent", userSelect: "none" }}>
       {label} {fleche(k)}
     </th>
   );
@@ -7386,7 +7405,7 @@ function ProClients({ clients, orders, pass }) {
     <div className="ca-anim">
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 12, flexWrap: "wrap" }}>
         <div style={{ minWidth: 0 }}>
-          <h2 style={{ fontFamily: SCRIPT, fontSize: 30, margin: 0, color: C.jam, lineHeight: 1.2 }}>Clients · CRM</h2>
+          <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 30, margin: 0, color: C.jam, lineHeight: 1.2 }}>Clients · CRM</h2>
           <div style={{ fontSize: 14, color: C.soft, marginTop: 3 }}>Votre fichier client, alimenté par le QR du stand et les commandes. {nTot} contacts · triez en cliquant sur les colonnes.</div>
         </div>
         <button onClick={exportCsv} disabled={!rows.length} className="ca-tap" style={{ background: rows.length ? C.board : C.line, color: C.chalk, border: "none", borderRadius: 10, padding: "10px 14px", fontWeight: 600, cursor: rows.length ? "pointer" : "default", display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, whiteSpace: "nowrap" }}><Send size={14} /> Export CSV</button>
@@ -7439,7 +7458,7 @@ function ProClients({ clients, orders, pass }) {
               </tbody>
             </table>
           </div>
-          <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>Touchez une ligne pour ouvrir la fiche client.</div>
+          <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>Touchez une ligne pour ouvrir la fiche client.</div>
         </div>
         {large && (fiche || <div style={{ background: C.paper, border: `1px dashed ${C.line}`, borderRadius: 18, padding: "26px 18px", color: C.soft, fontSize: 13.5, textAlign: "center" }}>Touchez un client pour ouvrir sa fiche.</div>)}
       </div>
@@ -7449,7 +7468,7 @@ function ProClients({ clients, orders, pass }) {
         <div onClick={() => !busy && setEdit(null)} style={{ position: "fixed", inset: 0, zIndex: 101, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 480, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam }}>Modifier la fiche</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 21, color: C.jam }}>Modifier la fiche</div>
               <button onClick={() => setEdit(null)} style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", lineHeight: 0 }}><X size={20} /></button>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
@@ -7462,7 +7481,7 @@ function ProClients({ clients, orders, pass }) {
               <div style={{ flexBasis: "100%" }}><Lbl>Notes</Lbl><textarea value={edit.notes || ""} onChange={(e) => setEdit({ ...edit, notes: e.target.value })} rows={2} style={{ ...inp(), marginTop: 4, resize: "vertical" }} /></div>
             </div>
             {String(edit.email || "").trim() ? (
-              <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>L&apos;email ({edit.email}) identifie le client, il n&apos;est pas modifiable.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>L&apos;email ({edit.email}) identifie le client, il n&apos;est pas modifiable.</div>
             ) : (
               <div style={{ background: "#faece5", border: `1px solid ${PF.warn}44`, borderRadius: 11, padding: "10px 12px", marginTop: 10, fontSize: 12, color: C.ink, lineHeight: 1.5 }}>
                 <b style={{ color: PF.warn }}>Fiche sans email — enregistrement impossible.</b> Cette fiche vient d&apos;un contact laissé sans email : elle est identifiée par son téléphone. L&apos;enregistrement passe par l&apos;email, en saisir un ici créerait une <b>deuxième</b> fiche au lieu de corriger celle-ci. Le reste de l&apos;écran fonctionne normalement.
@@ -7521,7 +7540,7 @@ function ProMail({ clients }) {
         <input value={obj} onChange={(e) => setObj(e.target.value)} placeholder="Les confitures de mûre sont arrivées" style={{ ...inp(), margin: "6px 0 12px" }} />
         <MiniLabel>Message</MiniLabel>
         <textarea value={msg} onChange={(e) => setMsg(e.target.value)} rows={5} placeholder="Bonjour {prenom}, cette semaine au marché…" style={{ ...inp(), margin: "6px 0 6px", resize: "vertical", lineHeight: 1.5 }} />
-        <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 14 }}>Astuce : <b>{"{prenom}"}</b> est remplacé par le prénom du client dans les messages WhatsApp.</div>
+        <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 14 }}>Astuce : <b>{"{prenom}"}</b> est remplacé par le prénom du client dans les messages WhatsApp.</div>
 
         <div style={{ display: "flex", gap: 8, marginBottom: 14 }}>
           {[["email", "Email groupé", Mail], ["whatsapp", "WhatsApp", MessageCircle]].map(([k, l, Ic]) => (<button key={k} onClick={() => setChan(k)} className="ca-tap" style={{ flex: 1, border: `1.5px solid ${chan === k ? C.jam : C.line}`, background: chan === k ? "#7A2B330d" : C.cream, borderRadius: 10, padding: "10px", fontWeight: 600, fontSize: 12.5, cursor: "pointer", color: C.ink, display: "flex", alignItems: "center", justifyContent: "center", gap: 7 }}><Ic size={15} /> {l}</button>))}
@@ -7532,11 +7551,11 @@ function ProMail({ clients }) {
         ) : (
           <div>
             <button onClick={copyMsg} className="ca-tap" style={{ width: "100%", marginBottom: 10, border: `1.5px solid ${C.line}`, background: "transparent", color: C.jam, borderRadius: 12, padding: "11px", fontWeight: 600, fontSize: 13, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{copied ? <><Check size={15} /> Message copié</> : <><Copy size={15} /> Copier le message</>}</button>
-            <div style={{ fontSize: 11.5, color: C.soft, marginBottom: 8, lineHeight: 1.4 }}>WhatsApp n'autorise pas l'envoi en masse par lien : ouvrez chaque conversation (message pré-rempli) ou créez une <b>Liste de diffusion</b> dans WhatsApp et collez le message.</div>
+            <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 8, lineHeight: 1.4 }}>WhatsApp n'autorise pas l'envoi en masse par lien : ouvrez chaque conversation (message pré-rempli) ou créez une <b>Liste de diffusion</b> dans WhatsApp et collez le message.</div>
             <div style={{ display: "grid", gap: 6, maxHeight: 220, overflowY: "auto" }}>
               {withTel.length === 0 ? <div style={{ fontSize: 13, color: C.soft }}>Aucun contact avec téléphone.</div> : withTel.map((c) => (
                 <a key={c.email || c.tel} href={msg ? waLink(c) : undefined} target="_blank" rel="noreferrer" className="ca-tap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, border: `1px solid ${C.line}`, background: C.cream, borderRadius: 10, padding: "9px 12px", textDecoration: "none", color: C.ink, pointerEvents: msg ? "auto" : "none", opacity: msg ? 1 : .5 }}>
-                  <span style={{ minWidth: 0 }}><b style={{ fontSize: 13 }}>{c.prenom} {c.nom}</b><span style={{ display: "block", fontSize: 11.5, color: C.soft, fontVariantNumeric: "lining-nums tabular-nums" }}>{formatTel(c.tel)}</span></span>
+                  <span style={{ minWidth: 0 }}><b style={{ fontSize: 13 }}>{c.prenom} {c.nom}</b><span style={{ display: "block", fontSize: 12.5, color: C.soft, fontVariantNumeric: "lining-nums tabular-nums" }}>{formatTel(c.tel)}</span></span>
                   <span style={{ display: "flex", alignItems: "center", gap: 5, color: "#1FA855", fontWeight: 600, fontSize: 12, flexShrink: 0 }}><MessageCircle size={14} /> Envoyer</span>
                 </a>
               ))}
@@ -7562,7 +7581,7 @@ function ProPromos({ promos, setPromos }) {
       </div>
       {promos.map((p) => (
         <div key={p.code} style={{ ...card(), display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 11 }}><Tag size={17} color={C.caramel} /><div><div style={{ fontFamily: SCRIPT, fontSize: 16, color: C.jam }}>{p.code}</div><div style={{ fontSize: 12, color: C.soft }}>−{p.pct}% sur le panier</div></div></div>
+          <div style={{ display: "flex", alignItems: "center", gap: 11 }}><Tag size={17} color={C.caramel} /><div><div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 16, color: C.jam }}>{p.code}</div><div style={{ fontSize: 12, color: C.soft }}>−{p.pct}% sur le panier</div></div></div>
           <span style={{ fontSize: 12, fontWeight: 600, color: C.ok, background: "#3F7A4B14", padding: "5px 11px", borderRadius: 8 }}>actif</span>
         </div>
       ))}
@@ -7611,11 +7630,11 @@ function CoffretVisuel({ nom, visuel, compact }) {
   const v = COFFRET_VISUELS[visuel] || {};
   const court = String(nom || "").replace(/^coffret\s*/i, "").toUpperCase();
   return (
-    <div style={{ background: "#F6EFDD", position: "relative", overflow: "hidden", minHeight: compact ? 140 : 200, fontFamily: "'Work Sans', sans-serif" }}>
+    <div style={{ background: "#F6EFDD", position: "relative", overflow: "hidden", minHeight: compact ? 140 : 200, fontFamily: SANS }}>
       <div style={{ background: "#123A52", borderBottom: "3px solid #F4B32C", color: "#F6EFDD", fontWeight: 600, fontSize: 9, letterSpacing: 2.4, textAlign: "center", padding: "7px 0 6px" }}>FAIT MAIN · VENCE</div>
-      <div style={{ fontFamily: "'Anton', sans-serif", fontSize: compact ? 20 : 26, color: "#123A52", textAlign: "center", marginTop: compact ? 10 : 16, lineHeight: 1 }}>LE COFFRET</div>
-      <div style={{ fontFamily: "'Anton', sans-serif", fontSize: compact ? 16 : 21, color: "#C65A35", textAlign: "center", marginTop: 3, lineHeight: 1.1, padding: "0 10px" }}>{court}</div>
-      {v.sub && <div style={{ fontFamily: "'Fraunces', serif", fontStyle: "italic", fontWeight: 900, fontSize: compact ? 10 : 12, color: "#6D6252", textAlign: "center", marginTop: 9, padding: "0 10px" }}>{v.sub}</div>}
+      <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: compact ? 20 : 26, color: "#123A52", textAlign: "center", marginTop: compact ? 10 : 16, lineHeight: 1 }}>LE COFFRET</div>
+      <div style={{ fontFamily: SANS, fontWeight: 900, fontSize: compact ? 16 : 21, color: "#C65A35", textAlign: "center", marginTop: 3, lineHeight: 1.1, padding: "0 10px" }}>{court}</div>
+      {v.sub && <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: compact ? 10 : 12, color: "#6D6252", textAlign: "center", marginTop: 9, padding: "0 10px" }}>{v.sub}</div>}
       {v.k && <div style={{ fontWeight: 600, fontSize: 9, letterSpacing: 2.2, color: "#C65A35", textAlign: "center", marginTop: 8 }}>{v.k}</div>}
       <div style={{ position: "absolute", left: 12, bottom: 8, fontWeight: 600, fontSize: 8, letterSpacing: 1.1, color: "#123A52" }}>VENCE · CÔTE D'AZUR</div>
     </div>
@@ -7648,7 +7667,7 @@ function CompoRow({ p, pass, onChanged }) {
         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
           <input value={recu} onChange={(e) => setRecu(e.target.value)} placeholder="+ reçu" inputMode="numeric" style={{ ...inp(), padding: "8px 10px", fontSize: 13, minWidth: 0 }} />
           <button onClick={recevoir} className="ca-tap" style={{ border: "none", background: C.jam, color: "#fff", borderRadius: 9, padding: "0 12px", height: 35, fontWeight: 700, cursor: "pointer", fontSize: 12.5, flexShrink: 0 }}>OK</button>
-          {msg && <span style={{ fontSize: 11, fontWeight: 600, color: msg.bad ? "#a6482a" : C.ok, flexShrink: 0 }}>{msg.bad ? <><Warn size={12} /> {msg.t}</> : <Ok size={13} />}</span>}
+          {msg && <span style={{ fontSize: 12, fontWeight: 600, color: msg.bad ? "#a6482a" : C.ok, flexShrink: 0 }}>{msg.bad ? <><Warn size={12} /> {msg.t}</> : <Ok size={13} />}</span>}
         </div>
       </div>
     </div>
@@ -7669,16 +7688,16 @@ function CoffretAssembler({ coffret, lignes, pass, onClose, onDone }) {
     <div onClick={onClose} style={{ position: "fixed", inset: 0, background: "#16140fa8", zIndex: 200, display: "grid", placeItems: "center", padding: 14 }}>
       <div onClick={(e) => e.stopPropagation()} className="ca-anim" style={{ background: "#fff", borderRadius: 16, padding: 20, width: "min(640px,100%)", maxHeight: "92vh", overflow: "auto" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 21, color: C.jam }}>{coffret.name}</div>
+          <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 21, color: C.jam }}>{coffret.name}</div>
           <button onClick={onClose} aria-label="Fermer" style={{ border: "none", background: "transparent", cursor: "pointer" }}><X size={20} /></button>
         </div>
         <div style={{ margin: "10px 0", fontSize: 14 }}>J'ai fabriqué <input value={n} onChange={(e) => setN(e.target.value)} inputMode="numeric" style={{ ...inp(), width: 80, display: "inline-block", margin: "0 6px" }} /> coffret(s) <span style={{ color: C.soft, fontSize: 12 }}>(un nombre négatif défait une fabrication)</span></div>
         <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-          <thead><tr style={{ textAlign: "left", color: C.soft, fontSize: 10.5, letterSpacing: ".08em", textTransform: "uppercase" }}><th style={{ padding: "6px 4px" }}>Stock concerné</th><th style={{ textAlign: "right" }}>Avant</th><th style={{ textAlign: "right" }}>Mouvement</th><th style={{ textAlign: "right" }}>Après</th></tr></thead>
+          <thead><tr style={{ textAlign: "left", color: C.soft, fontSize: 13.5, letterSpacing: ".08em", textTransform: "uppercase" }}><th style={{ padding: "6px 4px" }}>Stock concerné</th><th style={{ textAlign: "right" }}>Avant</th><th style={{ textAlign: "right" }}>Mouvement</th><th style={{ textAlign: "right" }}>Après</th></tr></thead>
           <tbody>
             <tr style={{ borderTop: `1px solid ${C.line}` }}><td style={{ padding: "7px 4px" }}><b>{coffret.name}</b></td><td style={{ textAlign: "right" }}>{coffret.stock}</td><td style={{ textAlign: "right", color: C.ok, fontWeight: 700 }}>{q >= 0 ? "+" : ""}{q}</td><td style={{ textAlign: "right", fontWeight: 700 }}>{coffret.stock + q}</td></tr>
             {deduct && lignes.map((l) => { const apres = l.stock - Math.round(l.qty * q); return (
-              <tr key={l.pid} style={{ borderTop: `1px solid ${C.line}` }}><td style={{ padding: "7px 4px" }}>{l.name} <span style={{ color: C.soft }}>· {l.unit}</span></td><td style={{ textAlign: "right" }}>{l.stock}</td><td style={{ textAlign: "right", color: "#a6482a", fontWeight: 700 }}>{q > 0 ? "−" : "+"}{Math.abs(Math.round(l.qty * q))}</td><td style={{ textAlign: "right", fontWeight: 700, color: apres < 0 ? "#a6482a" : C.ink }}>{apres}{apres < 0 && <span style={{ fontSize: 11 }}> <Warn size={11} /> négatif</span>}</td></tr>
+              <tr key={l.pid} style={{ borderTop: `1px solid ${C.line}` }}><td style={{ padding: "7px 4px" }}>{l.name} <span style={{ color: C.soft }}>· {l.unit}</span></td><td style={{ textAlign: "right" }}>{l.stock}</td><td style={{ textAlign: "right", color: "#a6482a", fontWeight: 700 }}>{q > 0 ? "−" : "+"}{Math.abs(Math.round(l.qty * q))}</td><td style={{ textAlign: "right", fontWeight: 700, color: apres < 0 ? "#a6482a" : C.ink }}>{apres}{apres < 0 && <span style={{ fontSize: 12 }}> <Warn size={11} /> négatif</span>}</td></tr>
             ); })}
           </tbody>
         </table>
@@ -7777,7 +7796,7 @@ function CoffretEditeur({ coffret, all, pass, onBack, onSaved, onAssembled, onAj
   const catRef = useRef(null);
   const ouvrirCatalogue = () => { setCatOuvert(true); setTimeout(() => { if (catRef.current) catRef.current.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60); };
   const fmt2 = (x) => (Number(x) > 0 ? (Math.round(Number(x) * 100) / 100).toFixed(2).replace(".", ",") : "");
-  const h2k = { fontSize: 11, letterSpacing: ".16em", textTransform: "uppercase", color: C.soft, fontWeight: 700 };
+  const h2k = { fontSize: 13, letterSpacing: ".16em", textTransform: "uppercase", color: C.soft, fontWeight: 700 };
   const subtitre = actif ? "Visible en Caisse et en boutique" : pv > 0 ? "Masqué pour l'instant — cochez « Visible » puis validez le coffret" : "Masqué tant que le prix de vente n'est pas saisi";
   const manquantsTxt = manquants.map((m) => "+ " + (byId[m] ? byId[m].name : m)).join(" ");
   return (
@@ -7808,7 +7827,7 @@ function CoffretEditeur({ coffret, all, pass, onBack, onSaved, onAssembled, onAj
               </div>
               <div style={{ display: "flex", gap: 6, overflowX: "auto", width: "100%", maxWidth: "100%", padding: "10px 0 6px" }}>
                 {["Tous", ...Array.from(new Set(catalogue.map((c) => c.cat).filter(Boolean)))].map((c) => (
-                  <button key={c} onClick={() => setFiltreCat(c)} className="ca-tap" style={{ flex: "none", border: `1px solid ${filtreCat === c ? C.jam : C.line}`, background: filtreCat === c ? C.jam : "#fff", color: filtreCat === c ? "#fff" : C.ink, borderRadius: 999, padding: "5px 11px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{c}</button>
+                  <button key={c} onClick={() => setFiltreCat(c)} className="ca-tap" style={{ flex: "none", border: `1px solid ${filtreCat === c ? C.jam : C.line}`, background: filtreCat === c ? C.jam : "#fff", color: filtreCat === c ? "#fff" : C.ink, borderRadius: 999, padding: "5px 11px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap" }}>{c}</button>
                 ))}
               </div>
               <div className="cof2-list">
@@ -7826,7 +7845,7 @@ function CoffretEditeur({ coffret, all, pass, onBack, onSaved, onAssembled, onAj
                   </div>
                 ); })}
               </div>
-              <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>masqué = pas visible en Caisse ni en boutique</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>masqué = pas visible en Caisse ni en boutique</div>
               {nvP ? (
                 <form onSubmit={(e) => { e.preventDefault(); creerProduit(); }} style={{ background: C.cream, borderRadius: 12, padding: 12, marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "flex-end" }}>
                   <div style={{ flex: "2 1 140px", minWidth: 0 }}><Lbl>Nom</Lbl><input autoFocus value={nvP.nom} onChange={(e) => setNvP({ ...nvP, nom: e.target.value })} placeholder="ex. Tapenade" style={inp()} /></div>
@@ -7939,7 +7958,7 @@ function CoffretEditeur({ coffret, all, pass, onBack, onSaved, onAssembled, onAj
               <div style={h2}>Stock</div>
               <div style={{ fontSize: 28, fontWeight: 700, ...nomVal }}>{coffret.stock} <span style={{ fontSize: 13, color: C.soft, fontWeight: 600 }}>coffret(s)</span></div>
               <div style={{ fontSize: 12.5, color: C.soft, marginTop: 4 }}>Fabricables maintenant : <b style={{ color: C.ink }}>{asb.n}</b>{asb.limite && asb.n === 0 && <> · limité par <b>{asb.limite}</b></>}</div>
-              <div style={{ fontSize: 11.5, color: C.soft, marginTop: 8 }}>Même geste à la main ou dans le logiciel : le stock des composants baisse, celui du coffret monte. Une vente ne baisse ensuite que le stock du coffret.</div>
+              <div style={{ fontSize: 12.5, color: C.soft, marginTop: 8 }}>Même geste à la main ou dans le logiciel : le stock des composants baisse, celui du coffret monte. Une vente ne baisse ensuite que le stock du coffret.</div>
             </div>
           </div>
           {total > 0 && (
@@ -8014,11 +8033,11 @@ function ProCoffrets({ pass, products, setProducts, batches }) {
           <div key={c.id} onClick={() => setSel(c.id)} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter") setSel(c.id); }} className="ca-tap" style={{ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 14, overflow: "hidden", cursor: "pointer" }}>
             <CoffretVisuel nom={c.name} visuel={c.composition.visuel} compact />
             <div style={{ padding: "10px 14px 14px" }}>
-              <div style={{ fontWeight: 700, fontSize: 15 }}>{c.name} {!c.active && <span style={{ fontSize: 11, color: C.soft, fontWeight: 600 }}>· masqué</span>}</div>
+              <div style={{ fontWeight: 700, fontSize: 15 }}>{c.name} {!c.active && <span style={{ fontSize: 12, color: C.soft, fontWeight: 600 }}>· masqué</span>}</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: 8, marginTop: 10 }}>
                 {[["Coût", eur2(total)], ["Vente", c.price > 0 ? eur2(c.price) : "à saisir"], ["Stock", String(c.stock)]].map(([k, v]) => (
                   <div key={k} style={{ background: C.cream, borderRadius: 10, padding: "7px 10px" }}>
-                    <div style={{ fontSize: 10, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft, fontWeight: 600 }}>{k}</div>
+                    <div style={{ fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft, fontWeight: 600 }}>{k}</div>
                     <div style={{ fontWeight: 700, fontSize: 14, fontVariantNumeric: "lining-nums tabular-nums", whiteSpace: "nowrap" }}>{v}</div>
                   </div>
                 ))}
@@ -8034,7 +8053,7 @@ function ProCoffrets({ pass, products, setProducts, batches }) {
         <div style={{ ...card(), marginTop: 16 }}>
           <div style={h2}>Composants ajoutés pour les coffrets (masqués du catalogue)</div>
           <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 6 }}>Renseigne le prix d'achat HT et saisis ce que tu reçois : le stock s'ajoute (il ne s'écrase jamais).</div>
-          <div className="cof-c cof-h2" style={{ borderTop: "none", fontSize: 10.5, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft, fontWeight: 600, padding: "0 0 6px" }}><div>Article</div><div>Achat HT</div><div style={{ textAlign: "right" }}>Stock</div><div>Réception</div></div>
+          <div className="cof-c cof-h2" style={{ borderTop: "none", fontSize: 13.5, letterSpacing: ".08em", textTransform: "uppercase", color: C.soft, fontWeight: 600, padding: "0 0 6px" }}><div>Article</div><div>Achat HT</div><div style={{ textAlign: "right" }}>Stock</div><div>Réception</div></div>
           {composants.map((p) => <CompoRow key={p.id} p={p} pass={pass} onChanged={maj} />)}
         </div>
       )}
@@ -8308,7 +8327,7 @@ function ProSettings({ paymentEnabled, setPaymentEnabled, pass }) {
             <Switch on={pm[m.k]} onClick={() => setPm((s) => ({ ...s, [m.k]: !s[m.k] }))} />
           </div>
         ))}
-        <div style={{ fontSize: 11, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Les pastilles sont des repères visuels ; les logos officiels (Wero, CB…) pourront être importés ensuite.</div>
+        <div style={{ fontSize: 12, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Les pastilles sont des repères visuels ; les logos officiels (Wero, CB…) pourront être importés ensuite.</div>
       </div>
       <div style={card()}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16 }}>
@@ -8324,7 +8343,7 @@ function ProSettings({ paymentEnabled, setPaymentEnabled, pass }) {
         <div>
           <div style={{ fontWeight: 600, fontSize: 15 }}>QR code du stand</div>
           <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.5, marginTop: 4 }}>À imprimer et poser sur le stand. Il ouvre votre boutique à l'adresse :</div>
-          <div style={{ marginTop: 8, fontFamily: SCRIPT, fontSize: 16, color: C.jam }}>confiture-et-gourmandise.vercel.app</div>
+          <div style={{ marginTop: 8, fontFamily: TITRE, fontWeight: 800, fontSize: 16, color: C.jam }}>confiture-et-gourmandise.vercel.app</div>
         </div>
       </div>
 
@@ -8333,7 +8352,7 @@ function ProSettings({ paymentEnabled, setPaymentEnabled, pass }) {
         <div style={{ fontSize: 13, color: C.soft, lineHeight: 1.5, marginTop: 6 }}>Télécharge un classeur Excel complet sur cet appareil : clients, commandes (et détail par article), produits avec prix d'achat / vente / marge, ventes caisse, avis et une synthèse. Une copie qui vous appartient, indépendante du cloud.</div>
         <button onClick={exportExcel} disabled={bk.busy} className="ca-tap" style={{ marginTop: 12, width: "100%", background: bk.busy ? C.soft : C.jam, color: "#fff", border: "none", borderRadius: 13, padding: "14px", fontWeight: 700, fontSize: 15, cursor: bk.busy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Download size={18} /> {bk.busy ? "Préparation…" : "Télécharger la sauvegarde Excel"}</button>
         {bk.msg && !bk.busy && <div style={{ fontSize: 12.5, color: bk.msg.includes("Erreur") ? C.jam : C.ok, fontWeight: 600, marginTop: 8, textAlign: "center" }}>{bk.msg}</div>}
-        <div style={{ fontSize: 11, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Conseil : faites-le régulièrement (par ex. chaque semaine). Le fichier contient des données personnelles — gardez-le en lieu sûr (RGPD).</div>
+        <div style={{ fontSize: 12, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Conseil : faites-le régulièrement (par ex. chaque semaine). Le fichier contient des données personnelles — gardez-le en lieu sûr (RGPD).</div>
       </div>
 
       <div style={card()}>
@@ -8342,7 +8361,7 @@ function ProSettings({ paymentEnabled, setPaymentEnabled, pass }) {
         <input ref={fileRef} type="file" accept=".xlsx,.xls" onChange={onImportFile} style={{ display: "none" }} />
         <button onClick={() => fileRef.current && fileRef.current.click()} disabled={imp.busy} className="ca-tap" style={{ marginTop: 12, width: "100%", background: imp.busy ? C.soft : "#fff", color: C.jam, border: `1.5px solid ${C.jam}`, borderRadius: 13, padding: "13px", fontWeight: 700, fontSize: 15, cursor: imp.busy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Package size={18} /> {imp.busy ? "Import en cours…" : "Importer un fichier Excel"}</button>
         {imp.msg && !imp.busy && <div style={{ fontSize: 12.5, color: (imp.msg.includes("illisible") || imp.msg.includes("introuvable")) ? C.jam : C.ok, fontWeight: 600, marginTop: 8, textAlign: "center", lineHeight: 1.4 }}>{imp.msg}</div>}
-        <div style={{ fontSize: 11, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Astuce : ne modifiez pas la colonne ID. Pour créer un produit, ajoutez une ligne en laissant l'ID vide.</div>
+        <div style={{ fontSize: 12, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Astuce : ne modifiez pas la colonne ID. Pour créer un produit, ajoutez une ligne en laissant l'ID vide.</div>
       </div>
 
       <div style={{ ...card(), border: `1.5px solid ${C.jam}44` }}>
@@ -8351,7 +8370,7 @@ function ProSettings({ paymentEnabled, setPaymentEnabled, pass }) {
         <input ref={restoreRef} type="file" accept=".xlsx,.xls" onChange={onRestoreFile} style={{ display: "none" }} />
         <button onClick={() => restoreRef.current && restoreRef.current.click()} disabled={rst.busy} className="ca-tap" style={{ marginTop: 12, width: "100%", background: rst.busy ? C.soft : "#fff", color: C.jam, border: `1.5px solid ${C.jam}`, borderRadius: 13, padding: "13px", fontWeight: 700, fontSize: 15, cursor: rst.busy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Database size={18} /> {rst.busy ? "Restauration en cours…" : "Restaurer depuis un fichier Excel"}</button>
         {rst.msg && !rst.busy && <div style={{ fontSize: 12.5, color: rst.msg.includes("illisible") ? C.jam : C.ok, fontWeight: 600, marginTop: 8, textAlign: "center", lineHeight: 1.4 }}>{rst.msg}</div>}
-        <div style={{ fontSize: 11, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Utilise les colonnes techniques (ID, Date ISO) du fichier pour tout remettre fidèlement. Ne pas modifier ces colonnes dans Excel.</div>
+        <div style={{ fontSize: 12, color: C.soft, marginTop: 10, lineHeight: 1.4 }}>Utilise les colonnes techniques (ID, Date ISO) du fichier pour tout remettre fidèlement. Ne pas modifier ces colonnes dans Excel.</div>
       </div>
 
       <div style={{ ...card(), background: "#FBF6EA" }}>
@@ -8411,7 +8430,7 @@ function ProProfile({ profile, setProfile, onLogout, pass }) {
           <Field label="Téléphone" value={draft.tel} onChange={set("tel")} type="tel" />
           <Field label="WhatsApp" value={draft.wa} onChange={set("wa")} type="tel" />
         </div>
-        <div style={{ fontSize: 11, color: C.soft, margin: "-4px 0 10px", lineHeight: 1.4 }}>WhatsApp au format international sans « + » ni espaces — ex. 33613545224.</div>
+        <div style={{ fontSize: 12, color: C.soft, margin: "-4px 0 10px", lineHeight: 1.4 }}>WhatsApp au format international sans « + » ni espaces — ex. 33613545224.</div>
         <Field label="Email" value={draft.email} onChange={set("email")} type="email" />
         <Field label="Site internet" value={draft.site || ""} onChange={set("site")} />
       </div>
@@ -8453,13 +8472,13 @@ function ProLogin({ pin, onOk }) {
     <div style={{ padding: "56px 24px", display: "grid", placeItems: "center", background: C.cream, minHeight: 620 }}>
       <div style={{ width: "100%", maxWidth: 350, background: C.paper, border: `1px solid ${C.line}`, borderRadius: 18, padding: 28, textAlign: "center" }}>
         <div style={{ width: 56, height: 56, borderRadius: 16, background: C.board, display: "grid", placeItems: "center", margin: "0 auto 14px" }}><Lock size={26} color={C.chalk} /></div>
-        <h2 style={{ fontFamily: SCRIPT, fontSize: 26, margin: "0 0 4px", color: C.jam }}>Espace commerçant</h2>
+        <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 26, margin: "0 0 4px", color: C.jam }}>Espace commerçant</h2>
         <p style={{ fontSize: 13, color: C.soft, lineHeight: 1.5, margin: "0 0 18px" }}>Réservé à l'enseigne. Les clients qui scannent le QR code n'y ont pas accès.</p>
-        <input type="password" value={code} onChange={(e) => { setCode(e.target.value); setErr(""); }} onKeyDown={(e) => e.key === "Enter" && submit()} placeholder="Mot de passe" style={{ ...inp(), textAlign: "center", letterSpacing: ".12em" }} />
+        <input type="password" value={code} onChange={(e) => { setCode(e.target.value); setErr(""); }} onKeyDown={(e) => e.key === "Enter" && submit()} placeholder="Mot de passe" style={{ ...inp(), textAlign: "center", letterSpacing: ".05em" }} />
         {err && <div style={{ fontSize: 12.5, color: C.jam, fontWeight: 600, margin: "8px 0 0" }}>{err}</div>}
         <button onClick={() => setRester((v) => !v)} className="ca-tap" style={{ width: "100%", marginTop: 12, display: "flex", alignItems: "center", gap: 9, background: "transparent", border: "none", cursor: "pointer", textAlign: "left", padding: 0 }}>
           <span style={{ width: 19, height: 19, borderRadius: 6, border: `2px solid ${rester ? C.jam : C.soft}`, background: rester ? C.jam : "transparent", display: "grid", placeItems: "center", flexShrink: 0 }}>{rester && <Check size={12} color="#fff" />}</span>
-          <span style={{ fontSize: 12.5, color: C.ink, fontWeight: 600 }}>Rester connecté sur cet appareil<span style={{ display: "block", fontSize: 11, color: C.soft, fontWeight: 400 }}>À n'activer que sur votre téléphone ou tablette. « Se déconnecter » (onglet Enseigne) annule.</span></span>
+          <span style={{ fontSize: 12.5, color: C.ink, fontWeight: 600 }}>Rester connecté sur cet appareil<span style={{ display: "block", fontSize: 12, color: C.soft, fontWeight: 400 }}>À n'activer que sur votre téléphone ou tablette. « Se déconnecter » (onglet Enseigne) annule.</span></span>
         </button>
         <div style={{ marginTop: 12 }}><BigBtn onClick={submit}>{busy ? "Connexion…" : <>Entrer <ChevronRight size={16} /></>}</BigBtn></div>
       </div>
@@ -8469,13 +8488,13 @@ function ProLogin({ pin, onOk }) {
 
 /* ---------------- Helpers ---------------- */
 const card = () => ({ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 14, padding: 16, marginBottom: 11 });
-const h2 = { fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 12 };
+const h2 = { fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 12 };
 // Une valeur saisie doit se lire d'un coup d'oeil : noir, gras. Le gris est reserve aux
 // placeholders (::placeholder reste gris et maigre), sinon on ne distingue plus rempli et vide.
 const inp = () => ({ width: "100%", padding: "10px 12px", borderRadius: 10, border: `1.5px solid ${C.jam}22`, background: "#ffffff", fontSize: 14, color: C.ink, fontWeight: 600, boxShadow: "inset 0 1px 2px #241f1708" });
 const sel = (s) => ({ padding: "8px 10px", borderRadius: 9, border: `1px solid ${C.line}`, background: s === "Livrée" || s === "Retirée" ? "#3F7A4B14" : C.cream, fontSize: 12.5, fontWeight: 600, color: C.ink, cursor: "pointer" });
 const backBtn = () => ({ display: "inline-flex", alignItems: "center", gap: 4, border: "none", background: "transparent", color: C.soft, fontSize: 12.5, fontWeight: 600, cursor: "pointer", padding: 0 });
-function Sq({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: 30, height: 30, borderRadius: 7, border: "none", background: "transparent", display: "grid", placeItems: "center", cursor: "pointer" }}>{children}</button>; }
+function Sq({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: 38, height: 38, borderRadius: 9, border: "none", background: "transparent", display: "grid", placeItems: "center", cursor: "pointer" }}>{children}</button>; }
 // Pictogrammes a la place des symboles et emojis (regle du proprietaire : jamais d'emoji)
 function Warn({ size = 13 }) { return <AlertTriangle size={size} style={{ verticalAlign: "-2px", flexShrink: 0 }} />; }
 function Ok({ size = 13 }) { return <Check size={size} style={{ verticalAlign: "-2px", flexShrink: 0 }} />; }
@@ -8485,7 +8504,7 @@ function Stars({ value, size = 16, onChange, color }) {
     <span key={n} onClick={onChange ? () => onChange(n) : undefined} style={{ cursor: onChange ? "pointer" : "default", color: n <= value ? (color || C.jam) : (color ? "#ffffff44" : "#DDD3C1"), fontSize: size, lineHeight: 1, transition: "color .15s" }}>♥</span>
   ))}</span>;
 }
-function ShareBtn({ cust, label = "Partager Comme Avant" }) {
+function ShareBtn({ cust, label = "Partager Comme Avant", tile }) {
   const ref = cust?.email ? "?ref=" + encodeURIComponent(cust.email) : "";
   const url = "https://confiture-et-gourmandise.vercel.app/" + ref;
   const msg = `J'ai découvert cette petite fabrique locale, Comme Avant\nIl faut que tu essayes, c'est trop bon !\nConfitures, gourmandises & produits locaux : ${url}`;
@@ -8493,6 +8512,7 @@ function ShareBtn({ cust, label = "Partager Comme Avant" }) {
     try { if (navigator.share) { await navigator.share({ title: "Comme Avant", text: msg, url }); return; } } catch (e) { return; }
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
   };
+  if (tile) return <ActionTile icon={<Send size={20} />} label="Partager" onClick={share} color="#2F6E8F" />;
   return <GhostBtn onClick={share}><Send size={15} /> {label}</GhostBtn>;
 }
 function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
@@ -8512,7 +8532,7 @@ function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
   const ReviewList = () => (reviews && reviews.length > 0) ? (
     <div style={{ marginTop: 22 }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
-        <span style={{ fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700 }}>Ils ont aimé</span>
+        <span style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", color: C.caramel, fontWeight: 700 }}>Ils ont aimé</span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13.5, color: C.soft2 }}><Stars value={Math.round(avg)} size={13} /> {avg.toFixed(1)} · {reviews.length} avis</span>
       </div>
       {reviews.slice(0, 20).map((r) => (
@@ -8531,14 +8551,14 @@ function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
       <StepHead onBack={() => setStep("welcome")} title="Votre avis" />
       {!registered ? (
         <div style={{ textAlign: "center", padding: "14px 0 4px" }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, marginBottom: 8 }}>Faisons connaissance</div>
+          <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam, marginBottom: 8 }}>Faisons connaissance</div>
           <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, margin: "0 0 14px" }}>Pour laisser un avis, créez d'abord votre fiche (prénom et contact). C'est rapide, et ça nous permet de vous reconnaître à chaque visite.</p>
           <BigBtn onClick={() => { if (setIntent) setIntent("lead"); setStep("coords"); }}>M'inscrire <ChevronRight size={16} /></BigBtn>
           <ReviewList />
         </div>
       ) : done ? (
         <div style={{ textAlign: "center", padding: "10px 0 4px" }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 25, color: C.jam, marginBottom: 6 }}>Merci {prenom} !</div>
+          <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 25, color: C.jam, marginBottom: 6 }}>Merci {prenom} !</div>
           <p style={{ fontSize: 15, color: C.ink, lineHeight: 1.5, margin: "0 0 4px" }}>Votre avis nous touche. Découvrez nos <b>saveurs et compositions du moment</b> :</p>
           <div style={{ marginTop: 14 }}><BigBtn onClick={() => setStep("shop")}>Commander nos saveurs du moment <ChevronRight size={16} /></BigBtn></div>
           <button onClick={() => setDone(false)} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", border: `1.5px solid ${C.line}`, color: C.ink, borderRadius: 13, padding: "11px", fontWeight: 600, fontSize: 14, cursor: "pointer" }}>Laisser un autre avis</button>
@@ -8548,7 +8568,7 @@ function Reviews({ setStep, setIntent, reviews, addReview, cust }) {
       ) : (
         <>
           <div style={{ textAlign: "center", margin: "6px 0 18px" }}>
-            <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam, marginBottom: 12 }}>Votre niveau de plaisir</div>
+            <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam, marginBottom: 12 }}>Votre niveau de plaisir</div>
             <Stars value={rating} size={40} onChange={setRating} />
           </div>
           <div style={{ background: C.cream, border: `1px solid ${C.line}`, borderRadius: 11, padding: "10px 14px", marginBottom: 14, fontSize: 15 }}>Avis publié au nom de <b style={{ color: C.jam }}>{prenom}</b></div>
@@ -8566,10 +8586,10 @@ function ReviewsCarousel({ reviews, setStep, title = "Ils ont aimé" }) {
   const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0;
   return (
     <div style={{ marginTop: 30, background: C.board, padding: "26px 0 24px", position: "relative", overflow: "hidden" }}>
-      <div style={{ position: "absolute", top: -18, left: 18, fontFamily: SCRIPT, fontSize: 110, color: C.jam, opacity: .22, lineHeight: 1, pointerEvents: "none" }}>&ldquo;</div>
+      <div style={{ position: "absolute", top: -18, left: 18, fontFamily: TITRE, fontWeight: 800, fontSize: 110, color: C.jam, opacity: .22, lineHeight: 1, pointerEvents: "none" }}>&ldquo;</div>
       <div style={{ padding: "0 22px", marginBottom: 16, textAlign: "center", position: "relative" }}>
-        <div style={{ fontSize: 12.5, letterSpacing: ".22em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 4 }}>Paroles de gourmands</div>
-        <div style={{ fontFamily: SCRIPT, fontSize: 28, color: C.chalk, lineHeight: 1.15 }}>{title}</div>
+        <div style={{ fontSize: 13.5, letterSpacing: ".22em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 4 }}>Paroles de gourmands</div>
+        <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 28, color: C.chalk, lineHeight: 1.15 }}>{title}</div>
         {list.length > 0 ? (
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginTop: 10, background: C.jam, borderRadius: 999, padding: "7px 16px" }}>
             <Stars value={Math.round(avg)} size={15} color="#fff" />
@@ -8584,7 +8604,7 @@ function ReviewsCarousel({ reviews, setStep, title = "Ils ont aimé" }) {
         {list.map((r) => (
           <div key={r.id} style={{ flex: "0 0 78%", maxWidth: 292, scrollSnapAlign: "start", background: C.paper, borderRadius: 16, padding: "15px 16px", boxShadow: "0 10px 28px -12px #000" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 8 }}>
-              <div style={{ width: 33, height: 33, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", fontFamily: SCRIPT, fontSize: 15, flexShrink: 0, paddingTop: 2 }}>{(r.prenom || "C").charAt(0).toUpperCase()}</div>
+              <div style={{ width: 33, height: 33, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", fontFamily: TITRE, fontWeight: 800, fontSize: 15, flexShrink: 0, paddingTop: 2 }}>{(r.prenom || "C").charAt(0).toUpperCase()}</div>
               <div style={{ minWidth: 0 }}>
                 <b style={{ fontSize: 15, display: "block", color: C.ink }}>{r.prenom || "Client"}</b>
                 <Stars value={r.rating} size={12} />
@@ -8600,21 +8620,21 @@ function ReviewsCarousel({ reviews, setStep, title = "Ils ont aimé" }) {
     </div>
   );
 }
-function BigBtn({ children, onClick, disabled }) { return <button onClick={onClick} disabled={disabled} className="ca-tap" style={{ width: "100%", background: disabled ? C.line : C.board, color: disabled ? C.soft2 : C.chalk, border: "none", borderRadius: 13, padding: "15px 18px", fontWeight: 700, fontSize: 15, cursor: disabled ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
+function BigBtn({ children, onClick, disabled }) { return <button onClick={onClick} disabled={disabled} className="ca-tap" style={{ width: "100%", background: disabled ? C.line : C.board, color: disabled ? C.soft2 : C.chalk, border: "none", borderRadius: 14, padding: "17px 18px", fontWeight: 800, fontSize: 17, cursor: disabled ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
 function GhostBtn({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: "100%", marginTop: 10, background: "transparent", color: C.jam, border: `1.5px solid ${C.line}`, borderRadius: 13, padding: "13px 18px", fontWeight: 600, fontSize: 15.5, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
 function JamBtn({ children, onClick }) { return <button onClick={onClick} className="ca-tap" style={{ width: "100%", marginTop: 10, background: C.jam, color: "#fff", border: "none", borderRadius: 13, padding: "14px 18px", fontWeight: 600, fontSize: 15, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>{children}</button>; }
 function StepHead({ onBack, title, sub }) {
   return (
     <div style={{ padding: "6px 0 14px" }}>
       <button onClick={onBack} className="ca-tap" style={{ ...backBtn(), marginBottom: 10 }}><ChevronLeft size={16} /> Retour</button>
-      <h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2>
+      <h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2>
       {sub ? <div style={{ fontSize: 13.5, color: C.soft2, marginTop: 2 }}>{sub}</div> : null}
     </div>
   );
 }
-function ProHead({ title, sub }) { return <div style={{ marginBottom: 18 }}><h2 style={{ fontFamily: SCRIPT, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2><div style={{ fontSize: 14, color: C.soft2, marginTop: 3 }}>{sub}</div></div>; }
-function Section({ children }) { return <div style={{ fontSize: 12.5, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 10 }}>{children}</div>; }
-function Lbl({ children, htmlFor }) { return <label htmlFor={htmlFor} style={{ display: "block", marginBottom: 4, fontSize: 12.5, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600, color: C.soft2 }}>{children}</label>; }
+function ProHead({ title, sub }) { return <div style={{ marginBottom: 18 }}><h2 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, margin: 0, color: C.jam }}>{title}</h2><div style={{ fontSize: 14, color: C.soft2, marginTop: 3 }}>{sub}</div></div>; }
+function Section({ children }) { return <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 10 }}>{children}</div>; }
+function Lbl({ children, htmlFor }) { return <label htmlFor={htmlFor} style={{ display: "block", marginBottom: 4, fontSize: 13.5, letterSpacing: ".06em", textTransform: "uppercase", fontWeight: 600, color: C.soft2 }}>{children}</label>; }
 function Field({ label, value, onChange, type = "text", ph, autoComplete, name, error, onBlur, enterKeyHint, autoFocus }) {
   const email = type === "email";
   const tel = type === "tel";
@@ -8643,13 +8663,13 @@ function Field({ label, value, onChange, type = "text", ph, autoComplete, name, 
     </div>
   );
 }
-function MiniLabel({ children }) { return <div style={{ fontSize: 10.5, letterSpacing: ".05em", textTransform: "uppercase", fontWeight: 600, color: C.soft, marginBottom: 4 }}>{children}</div>; }
+function MiniLabel({ children }) { return <div style={{ fontSize: 13.5, letterSpacing: ".05em", textTransform: "uppercase", fontWeight: 600, color: C.soft, marginBottom: 4 }}>{children}</div>; }
 function Totals({ sub, discount, total }) {
   return (
     <div style={{ background: C.cream, borderRadius: 13, padding: 14, border: `1px solid ${C.line}` }}>
       <Row l="Sous-total" v={eur(sub)} />
       {discount > 0 && <Row l="Remise" v={"−" + eur(discount)} c={C.ok} />}
-      <div style={{ borderTop: `1px solid ${C.line}`, marginTop: 8, paddingTop: 8 }}><Row l={<b>Total</b>} v={<span style={{ fontFamily: SCRIPT, fontSize: 18, color: C.jam }}>{eur(total)}</span>} /></div>
+      <div style={{ borderTop: `1px solid ${C.line}`, marginTop: 8, paddingTop: 8 }}><Row l={<b>Total</b>} v={<span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 18, color: C.jam }}>{eur(total)}</span>} /></div>
     </div>
   );
 }
@@ -8687,8 +8707,8 @@ function Header({ profile, badge }) {
       <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: 1 }}>
         <div style={{ width: 32, height: 32, borderRadius: 9, background: C.board, display: "grid", placeItems: "center", flexShrink: 0 }}><Store size={16} color={C.chalk} /></div>
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontFamily: SCRIPT, fontSize: 22, lineHeight: 1.1, color: C.jam, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{profile.name}</div>
-          <div style={{ fontSize: 12, fontWeight: 600, letterSpacing: ".05em", lineHeight: 1.35, marginTop: 3, textTransform: "uppercase", color: C.soft2, maxWidth: 290 }}>{profile.tag}</div>
+          <div style={{ fontFamily: LOGOFONT, fontSize: 22, lineHeight: 1.1, color: C.jam, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{profile.name}</div>
+          <div className="hdr-tag" style={{ fontSize: 13, fontWeight: 600, letterSpacing: ".04em", lineHeight: 1.35, marginTop: 3, textTransform: "uppercase", color: C.soft2, maxWidth: 290 }}>{profile.tag}</div>
         </div>
       </div>
       {badge && <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13.5, fontWeight: 600, color: C.soft2, flexShrink: 0, whiteSpace: "nowrap", marginLeft: 10 }}><Lock size={13} /> {badge}</span>}
@@ -8911,7 +8931,7 @@ function useMounted() {
   return m;
 }
 
-function WhatsAppBtn({ profile }) {
+function WhatsAppBtn({ profile, tile }) {
   const mounted = useMounted();
   const [open, setOpen] = useState(true);
   useEffect(() => {
@@ -8921,6 +8941,7 @@ function WhatsAppBtn({ profile }) {
     return () => clearInterval(id);
   }, []);
   if (!mounted) return null;
+  if (tile) return <ActionTile icon={<MessageCircle size={20} />} label={open ? "WhatsApp" : "9h-18h"} color="#1FA855" href={open ? `https://wa.me/${profile.wa}?text=${encodeURIComponent(profile.name + " — Bonjour ! J'ai une question au sujet de vos confitures et gourmandises.")}` : undefined} onClick={() => {}} />;
   if (open) {
     return (
       <a href={`https://wa.me/${profile.wa}?text=${encodeURIComponent(profile.name + " — Bonjour ! J'ai une question au sujet de vos confitures et gourmandises.")}`} target="_blank" rel="noreferrer" className="ca-tap"
@@ -9064,7 +9085,7 @@ function InstallBanner({ admin = false }) {
         <div onClick={() => setSteps(false)} style={{ position: "fixed", inset: 0, zIndex: 80, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, color: C.ink, borderRadius: 20, padding: "20px 18px", boxShadow: "0 24px 60px -16px #000" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{admin ? "Raccourci Espace Pro" : "Installer"} · {plat === "ios" ? "iPhone" : "Android"}</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>{admin ? "Raccourci Espace Pro" : "Installer"} · {plat === "ios" ? "iPhone" : "Android"}</div>
               <button onClick={() => setSteps(false)} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft2, cursor: "pointer", padding: 2, lineHeight: 0 }}><X size={20} /></button>
             </div>
             {stepsList.map((row, i) => (
@@ -9456,14 +9477,14 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
   const dayRows = histTout ? dayRowsTous : dayRowsTous.slice(0, 7);
 
   const card = { background: C.paper, border: `1px solid ${C.line}`, borderRadius: 14, padding: 16, marginBottom: 14 };
-  const h2 = { fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 10 };
+  const h2 = { fontSize: 13, letterSpacing: ".05em", textTransform: "uppercase", color: C.caramel, fontWeight: 700, marginBottom: 10 };
   const jourLabel = retro && saleDate ? new Date(saleDate + "T12:00:00").toLocaleDateString("fr-FR", { day: "2-digit", month: "long" }) : "aujourd'hui";
   const pastille = (actif, accent) => ({ display: "inline-flex", alignItems: "center", gap: 6, border: `1px solid ${actif ? (accent || C.jam) : C.line}`, background: actif ? "#fff" : C.paper, color: accent || C.ink, borderRadius: 999, padding: "8px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap", minHeight: 36 });
   const chev = (ouvert) => <ChevronDown size={14} color={C.soft} style={{ transform: ouvert ? "rotate(180deg)" : "none", transition: "transform .2s", flexShrink: 0 }} />;
 
   return (
     <div className="ca-anim caisse-root" style={{ paddingBottom: 24 }}>
-      <div style={{ fontFamily: SCRIPT, fontSize: 40, color: C.jam, lineHeight: 1.15 }}>Caisse</div>
+      <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 40, color: C.jam, lineHeight: 1.15 }}>Caisse</div>
       <div className="caisse-sub" style={{ fontSize: 15, color: C.soft, marginBottom: 4, fontVariantNumeric: "lining-nums tabular-nums" }}>{focusIsToday ? "Aujourd'hui" : todayK} · <b style={{ fontWeight: 700 }}>{caJour.nbVentes} vente{caJour.nbVentes > 1 ? "s" : ""}</b> · <b style={{ fontWeight: 700 }}>{eur(todayTotal)}</b> <span style={{ fontSize: 12.5 }}>({caJour.articles} art.)</span></div>
       <div style={{ fontSize: 12, color: C.soft, marginBottom: 6, fontVariantNumeric: "lining-nums tabular-nums" }}>Caisse {eurF(caJour.caisse)} + commandes retirées {eurF(caJour.enLigne)}</div>
       <div className="caisse-hint" style={{ fontSize: 13, color: C.soft, marginBottom: 14 }}>Touchez les produits, puis « Encaisser » pour enregistrer la vente.</div>
@@ -9472,13 +9493,30 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
 
       <div className="caisse-work">
         <div className="caisse-products">
-          <div className="caisse-seg" role="tablist">
-            <button role="tab" aria-selected={!activeCat} className={"ca-tap" + (!activeCat ? " on" : "")} onClick={() => setCat(null)}>Tout</button>
-            {cats.map((c) => (
-              <button key={c} role="tab" aria-selected={c === activeCat} className={"ca-tap" + (c === activeCat ? " on" : "")} onClick={() => setCat(c)}>{c}</button>
-            ))}
-          </div>
-          <div className="caisse-grid" style={{ marginBottom: 14 }}>
+          {!activeCat ? (
+            <div className="caisse-cats" role="list">
+              {cats.map((c) => {
+                const items = sellable.filter((p) => p.cat === c);
+                const nSel = items.reduce((a, p) => a + (ticket[p.id] ? ticket[p.id].qty : 0), 0);
+                return (
+                  <button key={c} role="listitem" className="ccat ca-tap" onClick={() => setCat(c)} aria-label={`Ouvrir ${c}`}>
+                    {nSel > 0 && <span className="ccat-badge">{nSel}</span>}
+                    <span className="ccat-img"><Illu k={illuDe(items[0])} col={couleurDe(items[0])} s={128} /></span>
+                    <span className="ccat-name">{c}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="caisse-seg" role="tablist">
+              <button role="tab" aria-selected="false" className="ca-tap" onClick={() => setCat(null)}><LayoutGrid size={16} />Catégories</button>
+              {cats.map((c) => (
+                <button key={c} role="tab" aria-selected={c === activeCat} className={"ca-tap" + (c === activeCat ? " on" : "")} onClick={() => setCat(c)}><Illu k={illuDe(sellable.find((p) => p.cat === c))} col={couleurDe(sellable.find((p) => p.cat === c))} s={22} />{c}</button>
+              ))}
+            </div>
+          )}
+          {tCount > 0 && <button className="caisse-bar ca-tap" onClick={() => ticketRef.current && ticketRef.current.scrollIntoView({ behavior: "smooth", block: "start" })}><span>Vente en cours · {tCount} art.</span><span>{eur(tTotal)}</span></button>}
+          {activeCat && <div className="caisse-grid" style={{ marginBottom: 14 }}>
             {catItems.map((p) => {
               const stockVal = p.stock == null ? null : Number(p.stock);
               const epuise = stockVal === 0;
@@ -9486,12 +9524,12 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
               return (
                 <div key={p.id} className={q ? "cprod cprod-sel" : "cprod"}>
                   <button onClick={() => add(p)} className="cprod-main ca-tap" aria-label={`Ajouter ${p.name}`}>
-                    <span className="cprod-img"><Illu k={illuDe(p)} col={couleurDe(p)} s={92} /></span>
+                    <span className="cprod-img"><Illu k={illuDe(p)} col={couleurDe(p)} s={104} /></span>
                     <span className="cprod-name">{p.name}</span>
                     <span className="cprod-unit">
                       {(p.unit || "").split(/(\d+)/).map((t, i) => (i % 2 ? <b key={i}>{t}</b> : t))}
                       {/* le stock ne s'affiche que lorsqu'il compte : 5 ou moins */}
-                      {stockVal != null && stockVal <= 5 && <span style={{ color: "#a6482a", fontWeight: 700 }}>{p.unit ? " · " : ""}{epuise ? "stock 0 · sur commande" : `stock ${stockVal}`}</span>}
+                      {stockVal != null && stockVal <= 5 && <span style={{ color: "#a6482a", fontWeight: 800, display: "inline-flex", alignItems: "center", gap: 3 }}><AlertTriangle size={13} />{epuise ? "sur commande" : `reste ${stockVal}`}</span>}
                     </span>
                     <span className="cprod-price">{p.price > 0 ? eur(p.price) : "—"}</span>
                   </button>
@@ -9507,7 +9545,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
                 </div>
               );
             })}
-          </div>
+          </div>}
 
           {/* Gestion repliée : les produits d'abord. Un toucher ouvre le tiroir correspondant. */}
           <div className="caisse-pills" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
@@ -9522,10 +9560,10 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
               {aRefaire.slice(0, 12).map((p) => (
                 <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 10, padding: "7px 0", borderTop: `1px solid ${C.line}` }}>
                   <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name} <span style={{ color: C.soft }}>· {p.unit}</span></span>
-                  <span style={{ fontSize: 11.5, fontWeight: 800, color: "#fff", background: (Number(p.stock) || 0) === 0 ? C.jam : C.caramel, borderRadius: 6, padding: "3px 8px", flexShrink: 0 }}>{(Number(p.stock) || 0) === 0 ? "épuisé" : `reste ${p.stock}`}</span>
+                  <span style={{ fontSize: 12.5, fontWeight: 800, color: "#fff", background: (Number(p.stock) || 0) === 0 ? C.jam : C.caramel, borderRadius: 6, padding: "3px 8px", flexShrink: 0 }}>{(Number(p.stock) || 0) === 0 ? "épuisé" : `reste ${p.stock}`}</span>
                 </div>
               ))}
-              {aRefaire.length > 12 && <div style={{ fontSize: 11.5, color: C.soft, paddingTop: 8 }}>+ {aRefaire.length - 12} autre(s) — voir l'onglet Produits.</div>}
+              {aRefaire.length > 12 && <div style={{ fontSize: 12.5, color: C.soft, paddingTop: 8 }}>+ {aRefaire.length - 12} autre(s) — voir l'onglet Produits.</div>}
             </div>
           )}
 
@@ -9552,15 +9590,15 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
               <div style={{ fontSize: 12, color: C.soft, marginBottom: 6 }}>Par date. « Modifier » pour ajouter/retirer un article ; « Valider le retrait » quand le client repart (remise + payée).</div>
               {Object.keys(pendingByDate).map((d) => (
                 <div key={d} style={{ marginBottom: 6 }}>
-                  <div style={{ fontFamily: SCRIPT, fontSize: 16, color: C.jam, textTransform: "capitalize", margin: "6px 0 2px" }}>{d}</div>
+                  <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 16, color: C.jam, textTransform: "capitalize", margin: "6px 0 2px" }}>{d}</div>
                   {pendingByDate[d].map((o) => (
                     <div key={o.id} style={{ padding: "9px 0", borderBottom: `1px solid ${C.line}` }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
-                          <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink }}>{o.name} <span style={{ color: C.soft, fontWeight: 500 }}>· {o.id}</span>{o.waSent === false && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 700, color: "#fff", background: C.caramel, borderRadius: 5, padding: "2px 5px", verticalAlign: "middle" }}>NON TRANSMISE</span>}</div>
+                          <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink }}>{o.name} <span style={{ color: C.soft, fontWeight: 500 }}>· {o.id}</span>{o.waSent === false && <span style={{ marginLeft: 6, fontSize: 12, fontWeight: 700, color: "#fff", background: C.caramel, borderRadius: 5, padding: "2px 5px", verticalAlign: "middle" }}>NON TRANSMISE</span>}</div>
                           <div style={{ fontSize: 12, color: C.soft, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{o.lines && o.lines.length ? o.lines.map((l) => `${l.qty}× ${l.name}`).join(", ") : `${o.items} art.`}</div>
                         </div>
-                        <span style={{ fontFamily: SCRIPT, fontSize: 16, color: C.jam, flexShrink: 0 }}>{eur(o.total)}</span>
+                        <span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 16, color: C.jam, flexShrink: 0 }}>{eur(o.total)}</span>
                       </div>
                       <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
                         <button onClick={() => oOpen(o)} className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.line}`, color: C.jam, borderRadius: 9, padding: "7px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "flex", alignItems: "center", gap: 5 }}><Settings size={13} /> Modifier</button>
@@ -9576,7 +9614,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
 
         <div className="caisse-ticket" ref={ticketRef}>
           <div className="caisse-tkt">
-            <div className="caisse-tkt-h"><span>Vente en cours</span>{tCount > 0 && <span style={{ fontSize: 11, fontWeight: 600, color: C.ok, display: "inline-flex", alignItems: "center", gap: 4, textTransform: "none", letterSpacing: 0 }}><Check size={12} /> sauvegardée</span>}</div>
+            <div className="caisse-tkt-h"><span>Vente en cours</span>{tCount > 0 && <span style={{ fontSize: 12, fontWeight: 600, color: C.ok, display: "inline-flex", alignItems: "center", gap: 4, textTransform: "none", letterSpacing: 0 }}><Check size={12} /> sauvegardée</span>}</div>
             {tCount === 0 && <div style={{ fontSize: 13, color: C.soft, padding: "10px 0 2px" }}>Touchez un produit pour commencer une vente.</div>}
             {lines.map(([pid, l]) => (
               <div key={pid} className="caisse-tkt-l">
@@ -9584,7 +9622,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
                   {l.custom ? (
                     <input value={l.name || ""} onChange={(e) => setLineName(pid, e.target.value)} placeholder="Nom de l'article" style={{ flex: 1, minWidth: 0, fontSize: 14, fontWeight: 600, color: C.ink, border: `1px solid ${C.line}`, borderRadius: 7, padding: "5px 7px", background: "#fff" }} />
                   ) : (
-                    <span style={{ flex: 1, fontSize: 15, color: C.ink, minWidth: 0 }}><b style={{ fontWeight: 700 }}>{l.qty}</b> × {l.name}{l.offert && <span style={{ marginLeft: 6, fontSize: 10, fontWeight: 800, color: "#fff", background: PF.good, borderRadius: 5, padding: "2px 6px", verticalAlign: "middle" }}>OFFERT</span>}</span>
+                    <span style={{ flex: 1, fontSize: 15, color: C.ink, minWidth: 0 }}><b style={{ fontWeight: 700 }}>{l.qty}</b> × {l.name}{l.offert && <span style={{ marginLeft: 6, fontSize: 12, fontWeight: 800, color: "#fff", background: PF.good, borderRadius: 5, padding: "2px 6px", verticalAlign: "middle" }}>OFFERT</span>}</span>
                   )}
                   <span style={{ fontWeight: 700, fontSize: 15, color: l.offert ? C.soft : C.ink, flexShrink: 0 }}>{eur(l.offert ? 0 : l.qty * pfNum(l.price))}</span>
                 </div>
@@ -9592,10 +9630,10 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
                   <button onClick={() => dec(pid)} aria-label="Retirer un" className="ca-tap" style={{ width: 28, height: 28, borderRadius: 8, border: `1px solid ${C.line}`, background: "#fff", cursor: "pointer", display: "grid", placeItems: "center" }}><Minus size={13} /></button>
                   <span style={{ minWidth: 16, textAlign: "center", fontWeight: 700, fontSize: 13.5 }}>{l.qty}</span>
                   <button onClick={() => add({ id: pid, name: l.name, unit: l.unit, price: l.price }, l.offert)} aria-label="Ajouter un" className="ca-tap" style={{ width: 28, height: 28, borderRadius: 8, border: `1px solid ${C.line}`, background: "#fff", cursor: "pointer", display: "grid", placeItems: "center" }}><Plus size={13} /></button>
-                  <span style={{ fontSize: 11.5, color: C.soft, marginLeft: 4 }}>Prix unitaire</span>
+                  <span style={{ fontSize: 12.5, color: C.soft, marginLeft: 4 }}>Prix unitaire</span>
                   <input inputMode="decimal" disabled={l.offert} value={l.price == null ? "" : String(l.price).replace(".", ",")} onChange={(e) => setLinePrice(pid, e.target.value.replace(",", "."))} aria-label="Prix unitaire" style={{ width: 54, minWidth: 0, border: `1px solid ${C.line}`, borderRadius: 7, padding: "4px 6px", fontSize: 13, fontWeight: 700, color: l.offert ? C.soft : C.ink, background: l.offert ? "#f3ede0" : "#fff", textDecoration: l.offert ? "line-through" : "none" }} />
-                  <span style={{ fontSize: 11.5, color: C.soft }}>€</span>
-                  <button onClick={() => toggleOffert(pid)} className="ca-tap" style={{ marginLeft: "auto", background: l.offert ? PF.good : "#fff", color: l.offert ? "#fff" : C.soft, border: `1px solid ${l.offert ? PF.good : C.line}`, borderRadius: 7, padding: "4px 9px", fontSize: 11.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}>{l.offert && <Check size={12} />}{l.offert ? "Offert" : "Offrir"}</button>
+                  <span style={{ fontSize: 12.5, color: C.soft }}>€</span>
+                  <button onClick={() => toggleOffert(pid)} className="ca-tap" style={{ marginLeft: "auto", background: l.offert ? PF.good : "#fff", color: l.offert ? "#fff" : C.soft, border: `1px solid ${l.offert ? PF.good : C.line}`, borderRadius: 7, padding: "4px 9px", fontSize: 12.5, fontWeight: 700, cursor: "pointer", display: "inline-flex", alignItems: "center", gap: 4 }}>{l.offert && <Check size={12} />}{l.offert ? "Offert" : "Offrir"}</button>
                   <button onClick={() => removeLine(pid)} aria-label="Retirer la ligne" className="ca-tap" style={{ background: "#fff", border: `1px solid ${C.jam}`, color: C.jam, borderRadius: 8, padding: "4px 7px", cursor: "pointer", display: "flex", alignItems: "center" }}><X size={12} /></button>
                 </div>
               </div>
@@ -9673,7 +9711,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
         <div onClick={() => !ebusy && setEdit(null)} style={{ position: "fixed", inset: 0, zIndex: 100, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto", boxShadow: "0 24px 60px -16px #000" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>Modifier la vente</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>Modifier la vente</div>
               <button onClick={() => !ebusy && setEdit(null)} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", padding: 2, lineHeight: 0 }}><X size={20} /></button>
             </div>
             <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
@@ -9686,7 +9724,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
                 <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13.5, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i.name}</div>
-                    <div style={{ fontSize: 11.5, color: C.soft }}>{eur(i.price)} l'unité · {eur(i.price * i.qty)}</div>
+                    <div style={{ fontSize: 12.5, color: C.soft }}>{eur(i.price)} l'unité · {eur(i.price * i.qty)}</div>
                   </div>
                   <button onClick={() => eQty(k, -1)} className="ca-tap" style={{ width: 30, height: 30, borderRadius: 8, border: `1px solid ${C.line}`, background: "#fff", color: C.jam, cursor: "pointer", fontSize: 17, lineHeight: 1 }}>−</button>
                   <span style={{ minWidth: 20, textAlign: "center", fontWeight: 700 }}>{i.qty}</span>
@@ -9700,7 +9738,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
               {sellable.map((p) => <option key={p.id} value={p.id} style={{ color: C.ink, fontWeight: 400 }}>{p.name} · {p.unit} · {eur(p.price)}</option>)}
             </select>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "14px 0", fontSize: 15 }}>
-              <span style={{ color: C.soft }}>Total</span><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(eTotal)}</span>
+              <span style={{ color: C.soft }}>Total</span><span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>{eur(eTotal)}</span>
             </div>
             <button onClick={eSave} disabled={ebusy} className="ca-tap" style={{ width: "100%", background: C.ok, color: "#fff", border: "none", borderRadius: 13, padding: "14px", fontWeight: 700, fontSize: 15, cursor: ebusy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Check size={18} /> {ebusy ? "…" : "Valider les modifications"}</button>
           </div>
@@ -9710,7 +9748,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
         <div onClick={() => !obusy && setOEdit(null)} style={{ position: "fixed", inset: 0, zIndex: 100, background: "#16140fcc", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px 12px", overflowY: "auto" }}>
           <div className="ca-anim" onClick={(e) => e.stopPropagation()} style={{ width: "100%", maxWidth: 460, background: C.paper, borderRadius: 20, padding: "18px 16px", maxHeight: "min(90vh, 880px)", margin: "auto", overflowY: "auto", boxShadow: "0 24px 60px -16px #000" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 4 }}>
-              <div style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>Modifier la commande</div>
+              <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>Modifier la commande</div>
               <button onClick={() => !obusy && setOEdit(null)} aria-label="Fermer" style={{ background: "transparent", border: "none", color: C.soft, cursor: "pointer", padding: 2, lineHeight: 0 }}><X size={20} /></button>
             </div>
             <div style={{ fontSize: 12.5, color: C.soft, marginBottom: 12 }}>{oEdit.name} · {oEdit.id}</div>
@@ -9720,7 +9758,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
                 <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 0", borderBottom: `1px solid ${C.line}` }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: 13.5, color: C.ink, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{i.name}{i.unit ? <span style={{ color: C.soft }}> · {i.unit}</span> : null}</div>
-                    <div style={{ fontSize: 11.5, color: C.soft }}>{eur(i.price)} l'unité · {eur(i.price * i.qty)}</div>
+                    <div style={{ fontSize: 12.5, color: C.soft }}>{eur(i.price)} l'unité · {eur(i.price * i.qty)}</div>
                   </div>
                   <button onClick={() => oQ(k, -1)} className="ca-tap" style={{ width: 30, height: 30, borderRadius: 8, border: `1px solid ${C.line}`, background: "#fff", color: C.jam, cursor: "pointer", fontSize: 17, lineHeight: 1 }}>−</button>
                   <span style={{ minWidth: 20, textAlign: "center", fontWeight: 700 }}>{i.qty}</span>
@@ -9735,7 +9773,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
             </select>
             <div style={{ marginTop: 14 }}><Lbl>Jour de retrait</Lbl><input value={oEdit.pickup} onChange={(e) => setOEdit({ ...oEdit, pickup: e.target.value })} placeholder="ex. Samedi 14 juin" style={{ ...inp(), marginTop: 4 }} /></div>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "14px 0", fontSize: 15 }}>
-              <span style={{ color: C.soft }}>Total</span><span style={{ fontFamily: SCRIPT, fontSize: 22, color: C.jam }}>{eur(oTotal)}</span>
+              <span style={{ color: C.soft }}>Total</span><span style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 22, color: C.jam }}>{eur(oTotal)}</span>
             </div>
             <button onClick={oSave} disabled={obusy} className="ca-tap" style={{ width: "100%", background: C.ok, color: "#fff", border: "none", borderRadius: 13, padding: "14px", fontWeight: 700, fontSize: 15, cursor: obusy ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}><Check size={18} /> {obusy ? "…" : "Enregistrer la commande"}</button>
           </div>
@@ -9750,7 +9788,7 @@ function HubVignette({ href, titre, sous, Ic, fonce }) {
   return (
     <a href={href} className="ca-tap" style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", textDecoration: "none", borderRadius: 22, padding: "22px 12px 18px", background: fonce ? C.board : C.paper, color: fonce ? C.chalk : C.ink, border: `1px solid ${fonce ? C.board : C.line}`, boxShadow: "0 14px 34px -22px #16140f88", minWidth: 0 }}>
       <div style={{ width: 72, height: 72, borderRadius: 22, background: fonce ? "#F3D9A8" : C.jam, display: "grid", placeItems: "center" }}><Ic size={36} color={fonce ? C.board : "#fff"} strokeWidth={1.8} /></div>
-      <div style={{ fontFamily: SCRIPT, fontSize: 24, lineHeight: 1.2, marginTop: 12, color: fonce ? "#F3D9A8" : C.jam }}>{titre}</div>
+      <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 24, lineHeight: 1.2, marginTop: 12, color: fonce ? "#F3D9A8" : C.jam }}>{titre}</div>
       <div style={{ fontSize: 14, lineHeight: 1.35, marginTop: 4, color: fonce ? "#D9CFB8" : C.soft2 }}>{sous}</div>
     </a>
   );
@@ -9766,7 +9804,7 @@ function HubPartage() {
   };
   return (
     <div style={{ marginTop: 16, background: C.paper, border: `1px solid ${C.line}`, borderRadius: 22, padding: "18px 18px 20px", textAlign: "center", boxShadow: "0 14px 34px -22px #16140f88" }}>
-      <div style={{ fontFamily: SCRIPT, fontSize: 26, color: C.jam, lineHeight: 1.2 }}>Partager la boutique</div>
+      <div style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 26, color: C.jam, lineHeight: 1.2 }}>Partager la boutique</div>
       <div style={{ fontSize: 15, color: C.soft2, marginTop: 4, lineHeight: 1.4 }}>Faites scanner ce QR code à vos clients, ou envoyez-leur le lien.</div>
       <img src="/qr-boutique.svg" alt="QR code de la boutique Comme Avant" width={210} height={210} style={{ display: "block", margin: "14px auto 10px", width: 210, height: 210, borderRadius: 12, background: "#fff", padding: 8, border: `1px solid ${C.line}` }} />
       <div style={{ fontSize: 15, fontWeight: 600, color: C.ink, wordBreak: "break-all" }}>confiture-et-gourmandise.vercel.app</div>
@@ -9785,11 +9823,11 @@ export function Hub() {
       <div style={{ maxWidth: 460, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 22 }}>
           <div style={{ width: 78, height: 78, borderRadius: "50%", background: C.jam, color: "#fff", display: "grid", placeItems: "center", margin: "0 auto 12px", boxShadow: "0 3px 10px #7A2B3340" }}>
-            <span style={{ fontFamily: SCRIPT, fontSize: 27, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.5px", transform: "translate(-2px, -3px)" }}>C&amp;G</span>
+            <span style={{ fontFamily: LOGOFONT, fontSize: 27, lineHeight: 1, whiteSpace: "nowrap", letterSpacing: "-.5px", transform: "translate(-2px, -3px)" }}>C&amp;G</span>
           </div>
           <div style={{ fontSize: 12, color: C.caramel }}>✦ &nbsp; ✦ &nbsp; ✦</div>
-          <h1 style={{ fontFamily: SCRIPT, fontSize: 38, lineHeight: 1.22, margin: "6px 0 0", color: C.jam }}>Comme Avant</h1>
-          <div style={{ fontSize: 12.5, fontWeight: 700, letterSpacing: ".1em", textTransform: "uppercase", color: C.soft2, marginTop: 4 }}>Choisissez votre accès</div>
+          <h1 style={{ fontFamily: TITRE, fontWeight: 800, fontSize: 38, lineHeight: 1.22, margin: "6px 0 0", color: C.jam }}>Comme Avant</h1>
+          <div style={{ fontSize: 13.5, fontWeight: 700, letterSpacing: ".05em", textTransform: "uppercase", color: C.soft2, marginTop: 4 }}>Choisissez votre accès</div>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
           <HubVignette href="/" titre="Client" sous="La boutique, les box, la commande" Ic={ShoppingBag} />
