@@ -16,6 +16,8 @@
 6. Aucun email exigé côté client. Le stock n'est jamais affiché au client.
 7. Rien ne sort à l'extérieur (mail, SMS, réseaux) sans validation de Romain.
 8. Jamais de secret ni de PIN dans le dépôt.
+9. Travail en parallèle : plusieurs sessions poussent sur ce dépôt. Avant tout push ou fusion : `git fetch origin` puis `git log origin/main --oneline -10` ; si `main` a bougé, fusionner `main` dans ta branche et relancer lint et build. Une branche par session : `claude/<section>-<sujet>`, jamais la branche d'une autre session.
+10. Tout visuel validé (maquette, capture) est copié dans `docs/maquettes/` le jour même.
 
 ## Retours de Romain
 Il écrit `[Section] écran — problème — capture`. La session « Entrée » classe dans `A-FAIRE.md` ; elle ne corrige rien.
