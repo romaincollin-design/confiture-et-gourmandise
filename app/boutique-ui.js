@@ -506,6 +506,7 @@ function Illu({ k, col, s = 46 }) {
   if (k === "mure") return wrap(<>{leaf}<g>{[[18, 18], [24, 16], [30, 18], [15, 24], [21, 23], [27, 23], [33, 24], [19, 30], [25, 31], [31, 30]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.6" fill={i % 2 ? "#7B1FA2" : col} />)}</g></>);
   if (k === "caramel") return wrap(<><path d="M9 20 L14 25 L9 30 Z" fill={col} opacity=".7" /><path d="M37 20 L32 25 L37 30 Z" fill={col} opacity=".7" /><rect x="13" y="16" width="20" height="18" rx="5" fill={col} /><rect x="17" y="20" width="6" height="4" rx="2" fill={hl} /></>);
   if (k === "cake") return wrap(<><path d="M10 30 L23 13 L36 30 Z" fill={col} /><circle cx="21" cy="25" r="2" fill="#5b2150" /><circle cx="27" cy="26" r="2" fill="#C0392B" /><circle cx="24" cy="20" r="1.8" fill="#E3B100" /></>);
+  if (k === "coffret") return wrap(<><rect x="8" y="20" width="30" height="18" rx="2.5" fill={col} /><rect x="6" y="15" width="34" height="7" rx="2" fill={col} /><rect x="6" y="15" width="34" height="7" rx="2" fill="#00000014" /><rect x="21" y="15" width="4" height="23" fill="#E9C46A" /><path d="M23 15 q-8 -10 -11 -4 q2 5 11 4 q9 1 11 -4 q-3 -6 -11 4" fill="#E9C46A" /><path d="M11 24 v10" stroke={hl} strokeWidth="2" strokeLinecap="round" /></>);
   if (k === "loaf") return wrap(<><path d="M9 33 V23 q0 -7 14 -7 q14 0 14 7 v10 q0 1.6 -1.6 1.6 H10.6 Q9 34.6 9 33 z" fill={col} /><path d="M9 31 h28 v2 q0 1.6 -1.6 1.6 H10.6 Q9 34.6 9 31 z" fill="#5E3717" /><path d="M12 21 q11 -4 22 0" stroke={hl} strokeWidth="2.2" fill="none" strokeLinecap="round" /><g stroke="#F3ECD6" strokeWidth="1.3" strokeLinecap="round" opacity=".92" fill="none"><path d="M14 22 q1.6 4 -0.5 8" /><path d="M21 20.5 q1.6 5 -0.5 10" /><path d="M28 21 q1.6 4 -0.5 9" /></g><g fill="#3a2410"><circle cx="17" cy="29" r=".7" /><circle cx="25" cy="30" r=".7" /><circle cx="31" cy="28" r=".7" /></g></>);
   if (k === "pissa") return wrap(<><rect x="6" y="15" width="34" height="16" rx="3.5" fill="#E0AE55" /><rect x="8.5" y="17.2" width="29" height="11.6" rx="2.5" fill="#E9CE94" /><g stroke="#CDA663" strokeWidth=".8" strokeLinecap="round" opacity=".8" fill="none"><path d="M10 20 q6 -1.5 13 0 t14 0" /><path d="M10 26 q7 1.5 13 0 t13 0" /></g><g stroke="#9C6B45" strokeWidth="1.7" strokeLinecap="round"><line x1="12" y1="17.5" x2="19" y2="28.5" /><line x1="19" y1="17.5" x2="26" y2="28.5" /><line x1="26" y1="17.5" x2="33" y2="28.5" /><line x1="19" y1="17.5" x2="12" y2="28.5" /><line x1="26" y1="17.5" x2="19" y2="28.5" /><line x1="33" y1="17.5" x2="26" y2="28.5" /></g><g fill="#2B2620"><circle cx="15.5" cy="23" r="1.7" /><circle cx="23" cy="20" r="1.7" /><circle cx="23" cy="26" r="1.7" /><circle cx="30.5" cy="23" r="1.7" /></g></>);
   if (k === "potpissa") return wrap(<>
@@ -595,7 +596,7 @@ function Illu({ k, col, s = 46 }) {
 // 25 produits sur 60 portaient l'illustration "orange" par defaut (valeur de seed, jamais choisie) :
 // fraises, peche, figues, prunes, melon, cerises et oignons s'affichaient tous en rond orange identique.
 const ILLU_PAR_NOM = [
-  [/pissalad/, "pissa"], [/oignon/, "oignon"],
+  [/pissalad|pizza/, "pissa"], [/kit gourmand/, "loaf"], [/duo|coffret|\bbox\b|kit/, "coffret"], [/oignon/, "oignon"],
   [/clafouti|cake/, "cake"], [/pain\s*d.?\s*[ée]pice/, "loaf"],
   [/caramel/, "caramel"], [/miel/, "miel"], [/marron|ch[aâ]taigne/, "marron"],
   [/fraise/, "fraise"], [/m[uû]re/, "mure"], [/framboise|cassis|myrtille/, "berry"],
@@ -619,7 +620,7 @@ const illuDe = (p) => ((!p || !p.illu || p.illu === "orange") && illuAuto(p && p
 const COUL_PAR_ILLU = {
   fraise: "#C0392B", berry: "#8E2749", mure: "#5B2150", cerise: "#A4243B", figue: "#6B3B6E",
   peche: "#E08A5B", apricot: "#E0922E", plum: "#5B2A4A", melon: "#E4A23B", orange: "#E07A1F",
-  lemon: "#E3B100", apple: "#B23A2E", quince: "#D8A93A", oignon: "#C08A5A",
+  lemon: "#E3B100", apple: "#B23A2E", quince: "#D8A93A", oignon: "#C08A5A", coffret: "#7A2B33", loaf: "#8A5320",
 };
 const COUL_SEED = "#c25e1e";
 const couleurDe = (p) => {
