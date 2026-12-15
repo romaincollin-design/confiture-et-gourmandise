@@ -5,7 +5,7 @@ import {
   Users, Settings, ChevronRight, ChevronLeft, ChevronDown, QrCode, Send, CreditCard,
   Smartphone, Power, Store, Sparkles, Trash2, X, MessageCircle, Copy, Lock, Globe,
   Calendar, BarChart3, TrendingUp, Percent, Wallet, Phone, Download, Database,
-  Search, Printer, AlertTriangle, Info, ArrowRight, MoreHorizontal, Boxes
+  Search, Printer, AlertTriangle, Info, ArrowRight, MoreHorizontal, Boxes, LayoutGrid
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -174,6 +174,14 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .caisse-seg { display: flex; gap: 4px; padding: 5px; background: #E9E0CB; border-radius: 16px; overflow-x: auto; max-width: 100%; margin-bottom: 14px; -webkit-overflow-scrolling: touch; }
 .caisse-seg button { flex: 1 0 auto; border: none; background: transparent; color: #8C8068; border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; min-height: 40px; font-family: inherit; }
 .caisse-seg button.on { background: #7A2B33; color: #fff; font-weight: 700; }
+.caisse-cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.ccat { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 168px; padding: 14px 10px; background: #FBF6E9; border: 1px solid #E4D9BF; border-radius: 16px; cursor: pointer; font-family: inherit; color: #3A2A22; }
+.ccat:active { transform: scale(.98); }
+.ccat-img { width: 92px; height: 92px; background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+.ccat-name { font-size: 16px; font-weight: 700; color: #7A2B33; text-align: center; }
+.ccat-n { font-size: 12.5px; color: #8C8068; }
+.ccat-badge { position: absolute; top: 8px; right: 8px; background: #7A2B33; color: #fff; border-radius: 999px; min-width: 24px; height: 24px; padding: 0 7px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.caisse-bar { position: sticky; bottom: 70px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #7A2B33; color: #fff; border: none; border-radius: 14px; padding: 12px 16px; width: 100%; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 14px; box-shadow: 0 6px 18px #7A2B3340; font-family: inherit; }
 .caisse-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; align-items: stretch; }
 .cprod { display: flex; flex-direction: column; align-items: stretch; background: #FBF6EA; border: 1.5px solid #241F1718; border-radius: 16px; padding: 10px 8px 12px; gap: 6px; min-width: 0; }
 .cprod-sel { background: #fff; border-color: #7A2B33; }
@@ -195,6 +203,8 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
 .caisse-encaisser:disabled { opacity: .45; cursor: default; }
 @media (min-width: 721px) {
   .caisse-grid { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 12px; }
+  .caisse-cats { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+  .caisse-bar { display: none; }
   .cprod { padding: 12px 10px 14px; }
 }
 @media (min-width: 1000px) {
@@ -9472,13 +9482,31 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
 
       <div className="caisse-work">
         <div className="caisse-products">
-          <div className="caisse-seg" role="tablist">
-            <button role="tab" aria-selected={!activeCat} className={"ca-tap" + (!activeCat ? " on" : "")} onClick={() => setCat(null)}>Tout</button>
-            {cats.map((c) => (
-              <button key={c} role="tab" aria-selected={c === activeCat} className={"ca-tap" + (c === activeCat ? " on" : "")} onClick={() => setCat(c)}>{c}</button>
-            ))}
-          </div>
-          <div className="caisse-grid" style={{ marginBottom: 14 }}>
+          {!activeCat ? (
+            <div className="caisse-cats" role="list">
+              {cats.map((c) => {
+                const items = sellable.filter((p) => p.cat === c);
+                const nSel = items.reduce((a, p) => a + (ticket[p.id] ? ticket[p.id].qty : 0), 0);
+                return (
+                  <button key={c} role="listitem" className="ccat ca-tap" onClick={() => setCat(c)} aria-label={`Ouvrir ${c}`}>
+                    {nSel > 0 && <span className="ccat-badge">{nSel}</span>}
+                    <span className="ccat-img"><Illu k={illuDe(items[0])} col={couleurDe(items[0])} s={72} /></span>
+                    <span className="ccat-name">{c}</span>
+                    <span className="ccat-n">{items.length} produit{items.length > 1 ? "s" : ""}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="caisse-seg" role="tablist">
+              <button role="tab" aria-selected="false" className="ca-tap" onClick={() => setCat(null)}><LayoutGrid size={14} style={{ verticalAlign: -2, marginRight: 6 }} />Catégories</button>
+              {cats.map((c) => (
+                <button key={c} role="tab" aria-selected={c === activeCat} className={"ca-tap" + (c === activeCat ? " on" : "")} onClick={() => setCat(c)}>{c}</button>
+              ))}
+            </div>
+          )}
+          {tCount > 0 && <button className="caisse-bar ca-tap" onClick={() => ticketRef.current && ticketRef.current.scrollIntoView({ behavior: "smooth", block: "start" })}><span>Vente en cours · {tCount} art.</span><span>{eur(tTotal)}</span></button>}
+          {activeCat && <div className="caisse-grid" style={{ marginBottom: 14 }}>
             {catItems.map((p) => {
               const stockVal = p.stock == null ? null : Number(p.stock);
               const epuise = stockVal === 0;
@@ -9507,7 +9535,7 @@ function ProCaisse({ products, setProducts, sales, setSales, pass, orders, setOr
                 </div>
               );
             })}
-          </div>
+          </div>}
 
           {/* Gestion repliée : les produits d'abord. Un toucher ouvre le tiroir correspondant. */}
           <div className="caisse-pills" style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
