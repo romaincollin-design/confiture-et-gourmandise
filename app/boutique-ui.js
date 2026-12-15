@@ -274,6 +274,17 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
   .pro-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; width: 100%; box-sizing: border-box; display: flex; gap: 2px; overflow-x: hidden; border-right: none; border-bottom: none; border-top: 1px solid #241F1718; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 22px -14px #00000066; }
   /* 4 onglets fixes + « Plus » (les autres sont dans la grille .pro-plus) : cinq colonnes égales, jamais de défilement */
   .pro-nav .nav-extra, .lbl-d, .pro-logo { display: none !important; }
+  /* Alignement téléphone : onglets en grille (plus de texte coupé), tableau de marge utile, jours lisibles, cartes de caisse compactes */
+  .crm-seg { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .crm-seg button { white-space: normal; font-size: 13.5px !important; padding: 10px 6px !important; }
+  .caisse-seg { flex-wrap: wrap; overflow: visible; }
+  .caisse-seg button { flex: 1 1 28%; padding: 10px 8px; }
+  .m-hide { display: none; }
+  .st-marge { min-width: 0 !important; }
+  .st-dow { display: none; }
+  .vente-l { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+  .caisse-grid { grid-auto-rows: auto; }
+  .cprod-img { max-width: 96px; }
   .pro-tab .ic-nav { display: inline-block; }
   .lbl-m { display: inline; }
   .nav-plus { display: flex; }
@@ -339,7 +350,8 @@ input:focus, textarea:focus, select:focus { outline: 2px solid #7A2B3333; outlin
   .stk-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .stk-tuile { min-height: 132px; padding: 14px; }
   .stk-tv { font-size: 28px; }
-  .stk-f { padding: 10px 14px; font-size: 14px; }
+  .stk-filtres { display: grid; grid-template-columns: 1fr 1fr; width: 100%; overflow: visible; }
+  .stk-f { padding: 10px 6px; font-size: 14px; text-align: center; white-space: normal; }
   .stk-head { display: none; }
   .stk-liste { padding: 4px 14px 12px; }
   .stk-cat { margin: 0 -14px; padding: 10px 14px; font-size: 14px; }
@@ -1347,7 +1359,7 @@ function ProAujourdhui({ sales, orders, products, onGo }) {
           return (
             <div key={s.id || i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "9px 0", borderTop: `1px solid ${C.line}`, marginTop: i === 0 ? 6 : 0, fontSize: 13 }}>
               <span style={{ color: C.soft, flexShrink: 0 }}>{heure(s.ts)}</span>
-              <span title={txt} style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{txt || `${s.count || 0} article(s)`}</span>
+              <span title={txt} className="vente-l" style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{txt || `${s.count || 0} article(s)`}</span>
               <b style={{ flexShrink: 0, fontWeight: 600 }}>{eurF(s.total)}</b>
             </div>
           );
@@ -5533,7 +5545,7 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
                   <div style={{ width: "100%", height: `${Math.max(s.ca ? 4 : 1, (s.ca / sMax) * 82)}%`, background: s.ca === sMax && s.ca > 0 ? C.jam : C.caramel, opacity: s.ca ? 1 : .16, borderRadius: "4px 4px 0 0", transition: "height .25s, filter .15s" }} />
                   {gran === "mois" ? (
                     <div style={{ marginTop: 4, textAlign: "center", lineHeight: 1.15 }}>
-                      <div style={{ fontSize: 12, color: isMonday ? PF.navy : C.soft2, fontWeight: isMonday ? 800 : 600 }}>{JN[s.dow][0]}</div>
+                      <div className={isMonday ? "" : "st-dow"} style={{ fontSize: 12, color: isMonday ? PF.navy : C.soft2, fontWeight: isMonday ? 800 : 600 }}>{JN[s.dow][0]}</div>
                       {isMonday && <div style={{ fontSize: 8.5, color: PF.navy, fontWeight: 800 }}>{s.lab}</div>}
                     </div>
                   ) : (
@@ -5584,9 +5596,9 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
         <div style={{ ...h2 }}>Marge par produit — achat converti en coût par unité vendue</div>
         {prods.length === 0 ? <div style={{ fontSize: 15, color: C.soft2 }}>Aucune vente sur cette période.</div> : (
           <div style={{ width: "100%", maxWidth: "100%", overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, fontVariantNumeric: "tabular-nums", minWidth: 560 }}>
+            <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 15, fontVariantNumeric: "tabular-nums", minWidth: 560 }} className="st-marge">
               <thead><tr style={{ textAlign: "right", color: C.soft2, fontSize: 12.5, letterSpacing: ".1em", textTransform: "uppercase" }}>
-                <th style={{ textAlign: "left", padding: "6px 4px", fontWeight: 600 }}>Produit</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Coût/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Vente/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Vendus</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>CA</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge</th>
+                <th style={{ textAlign: "left", padding: "6px 4px", fontWeight: 600 }}>Produit</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Coût/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Vente/u.</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge/u.</th><th className="m-hide" style={{ padding: "6px 4px", fontWeight: 600 }}>Vendus</th><th className="m-hide" style={{ padding: "6px 4px", fontWeight: 600 }}>CA</th><th style={{ padding: "6px 4px", fontWeight: 600 }}>Marge</th>
               </tr></thead>
               <tbody>
                 {prods.slice(0, 8).map((p, i) => {
@@ -5604,8 +5616,8 @@ function ProStats({ sales, orders, visits, clients, products, batches, rendement
                       <td style={{ padding: "8px 4px", fontWeight: 700 }}>{cu != null ? eur2(cu) : <span style={{ color: "#C9C0AE" }}>—</span>}</td>
                       <td style={{ padding: "8px 4px", fontWeight: 700 }}>{eur2(pv)}</td>
                       <td style={{ padding: "8px 4px", fontWeight: 700, color: cu != null ? C.ok : "#C9C0AE" }}>{cu != null ? "+" + eur2(pv - cu) : "—"}</td>
-                      <td style={{ padding: "8px 4px", fontWeight: 700 }}>{p.qty}</td>
-                      <td style={{ padding: "8px 4px", fontWeight: 700 }}>{eur(p.ca)}</td>
+                      <td className="m-hide" style={{ padding: "8px 4px", fontWeight: 700 }}>{p.qty}</td>
+                      <td className="m-hide" style={{ padding: "8px 4px", fontWeight: 700 }}>{eur(p.ca)}</td>
                       <td style={{ padding: "8px 4px", fontWeight: 700, color: p.coutConnu ? C.ok : "#C9C0AE" }}>{p.coutConnu ? "+" + eur(p.marge) : "—"}</td>
                     </tr>
                   );
@@ -7390,7 +7402,7 @@ function ProClients({ clients, orders, pass }) {
       <div className="crm-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 360px", gap: 14, alignItems: "start" }}>
         <div style={{ background: C.paper, border: `1px solid ${C.line}`, borderRadius: 16, padding: 14, minWidth: 0 }}>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Rechercher : nom, email, téléphone, ville…" style={{ ...inp(), marginBottom: 10 }} />
-          <div role="tablist" style={{ display: "flex", gap: 4, background: "#E8DFC9", borderRadius: 14, padding: 5, marginBottom: 8 }}>
+          <div role="tablist" className="crm-seg" style={{ display: "flex", gap: 4, background: "#E8DFC9", borderRadius: 14, padding: 5, marginBottom: 8 }}>
             {FILTRES.map(([k, l]) => (
               <button key={k} role="tab" aria-selected={filtre === k} onClick={() => setFiltre(k)} className="ca-tap" style={{ flex: 1, minWidth: 0, border: "none", borderRadius: 10, padding: "9px 4px", fontSize: 13, fontWeight: 600, lineHeight: 1.25, cursor: "pointer", background: filtre === k ? C.jam : "transparent", color: filtre === k ? "#fff" : C.soft, ...NUM }}>
                 {l} · {cats[k]}
