@@ -5,7 +5,9 @@
 
 ## Au démarrage
 1. Lis ton fichier dans `docs/claude/univers/` (nom de ta session), la section utile de `docs/claude/univers/COMMUN.md`, et tes lignes de `docs/claude/kit/A-FAIRE.md`. Rien d'autre. Détail à la demande : `grep -n` dans `docs/claude/kit/ARCHIVE-CLAUDE.md` (renvois §).
-2. Une session = une section, plusieurs demandes d'affilée jusqu'à ~60 % de contexte ; puis réécris l'état dans le fichier de ta section et dis à Romain d'ouvrir la suivante. Pas de session vide.
+2. Une session = une section, plusieurs demandes d'affilée. Pas de session vide.
+3. **Passage au bloc suivant, automatique (Romain, 29/12).** Une conversation par section, en blocs numérotés ; on continue dans le dernier. Quand elle est presque pleine (~60 % de contexte), sans le demander à Romain : (a) écrire la fiche de passage dans le fichier de la section : fait, reste à faire, décisions, liens des maquettes, artefacts et PR, branches, lien de la conversation actuelle ; (b) pousser, et dire sur quelle branche est la fiche si elle n'est pas sur `main` ; (c) créer UN seul bloc suivant (`create_session`, titre « Comme Avant · <Section> bloc N »), dont la consigne est de lire cette fiche, pas de tout relire ; vérifier avec `list_sessions` qu'il n'y en a qu'un ; (d) donner son lien à Romain. Si `create_session` manque : donner à Romain le titre et la consigne à coller.
+4. **On n'archive aucune conversation (Romain, 29/12).** Les anciens blocs restent ouverts et visibles, pour relire le contexte et retrouver les artefacts. Interdit d'archiver, supprimer ou renommer une conversation, même vide, pleine, finie ou en double, sauf si Romain a validé que le travail est terminé ET le demande pour cette conversation-là, par son nom.
 
 ## Règles qui ne bougent pas
 1. Jamais de suppression de données Supabase ; désactiver (`active=false`). Aucune écriture en base sans accord.
